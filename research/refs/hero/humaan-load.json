@@ -1,0 +1,46 @@
+{
+ "name": "humaan",
+ "url": "https://humaan.com",
+ "action": "load",
+ "at": "2026-12-14T20:11:37.330Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "times are ms after navigation start, on this machine and connection",
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "paint": {
+  "fcp": 6680,
+  "domContentLoaded": 6794,
+  "load": 0
+ },
+ "covers": [],
+ "stack": {
+  "gsap": false,
+  "lenis": true,
+  "locomotive": false,
+  "next": true,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 1,
+  "inBundles": [
+   "lenis"
+  ]
+ },
+ "film": {
+  "framesCaught": 71,
+  "sheetOffsets": [
+   "0ms",
+   "7290ms"
+  ]
+ }
+}

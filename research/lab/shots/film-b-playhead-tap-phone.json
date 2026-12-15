@@ -1,0 +1,380 @@
+{
+ "name": "film-b-playhead",
+ "url": "http://127.0.0.1:8765/research/lab/navbar/b-playhead.html",
+ "action": "tap=#menu-btn",
+ "at": "2026-12-14T20:38:11.137Z",
+ "viewport": [
+  390,
+  844
+ ],
+ "phone": true,
+ "reducedMotion": false,
+ "rate": 4,
+ "mode": "headless shell",
+ "notes": [
+  "filmed 4x slower; times on the sheet are real-speed ms. Script-driven motion (GSAP, per-frame JS) is NOT slowed",
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "target": {
+  "selector": "#menu-btn",
+  "matches": 1,
+  "usedVisible": true
+ },
+ "record": {
+  "timedFromAction": true,
+  "frames": 712,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "el": "span.tl",
+    "seen": 14,
+    "dur": 220,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.7, 0, 0.2, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "none -> translateX(17px)"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "dialog#pm.pm.is-in",
+    "seen": 30,
+    "dur": 380,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.7, 0, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "background-color",
+    "props": {
+     "backgroundColor": "rgba(0, 0, 0, 0) -> rgba(14, 15, 18, 0.3)"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "div.pm-in",
+    "seen": 30,
+    "dur": 520,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.7, 0, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "translateY(100%) -> none"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "li",
+    "seen": 30,
+    "dur": 420,
+    "delay": 380,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "opacity",
+    "props": {
+     "opacity": "0 -> 1"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "li",
+    "seen": 30,
+    "dur": 520,
+    "delay": 380,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "translateY(16px) -> none"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "li",
+    "seen": 30,
+    "dur": 420,
+    "delay": 420,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "opacity",
+    "props": {
+     "opacity": "0 -> 1"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "li",
+    "seen": 30,
+    "dur": 520,
+    "delay": 420,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "translateY(16px) -> none"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "li",
+    "seen": 30,
+    "dur": 420,
+    "delay": 460,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "opacity",
+    "props": {
+     "opacity": "0 -> 1"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "li",
+    "seen": 30,
+    "dur": 520,
+    "delay": 460,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "translateY(16px) -> none"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "li",
+    "seen": 30,
+    "dur": 420,
+    "delay": 500,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "opacity",
+    "props": {
+     "opacity": "0 -> 1"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "li",
+    "seen": 30,
+    "dur": 520,
+    "delay": 500,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "translateY(16px) -> none"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "li",
+    "seen": 30,
+    "dur": 420,
+    "delay": 540,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "opacity",
+    "props": {
+     "opacity": "0 -> 1"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "li",
+    "seen": 30,
+    "dur": 520,
+    "delay": 540,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "translateY(16px) -> none"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "span.w",
+    "seen": 30,
+    "dur": 420,
+    "delay": 340,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "opacity",
+    "props": {
+     "opacity": "0 -> 1"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "span.w",
+    "seen": 30,
+    "dur": 520,
+    "delay": 340,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "translateY(24px) -> none"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "span.w",
+    "seen": 30,
+    "dur": 420,
+    "delay": 300,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "opacity",
+    "props": {
+     "opacity": "0 -> 1"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "span.w",
+    "seen": 30,
+    "dur": 520,
+    "delay": 300,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "translateY(24px) -> none"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "span.w",
+    "seen": 30,
+    "dur": 420,
+    "delay": 260,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "opacity",
+    "props": {
+     "opacity": "0 -> 1"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "span.w",
+    "seen": 30,
+    "dur": 520,
+    "delay": 260,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "translateY(24px) -> none"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "span.w",
+    "seen": 30,
+    "dur": 420,
+    "delay": 220,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "opacity",
+    "props": {
+     "opacity": "0 -> 1"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "span.w",
+    "seen": 30,
+    "dur": 520,
+    "delay": 220,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "translateY(24px) -> none"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "div.pm-foot",
+    "seen": 30,
+    "dur": 400,
+    "delay": 180,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "opacity",
+    "props": {
+     "opacity": "0 -> 1"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "span.tl",
+    "seen": 66,
+    "dur": 24.482643368750036,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.7, 0, 0.2, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "translateX(1.89184px) -> none"
+    }
+   }
+  ],
+  "samples": {}
+ },
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": []
+ },
+ "film": {
+  "framesCaught": 199,
+  "sheetOffsets": [
+   "0ms",
+   "62ms",
+   "120ms",
+   "174ms",
+   "245ms",
+   "349ms",
+   "499ms",
+   "699ms",
+   "999ms",
+   "1008ms"
+  ]
+ }
+}

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navbar A: Two halves (lab)</title>
+<link rel="stylesheet" href="../lab-base.css">
+<style>
+/* ===== Direction A: "Two halves". The mark's construction is the system: the dropdown's preview frame is a 9:16
+   frame wiped on its own diagonal; the phone menu is two ink halves that slip along the cut and lock. ===== */
+.nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav-h);background:var(--paper);
+  transition:transform 420ms var(--ease-out),box-shadow var(--dur-hover) var(--ease-out)}
+.nav.is-hidden{transform:translateY(-100%);transition:transform 300ms var(--ease-in)}
+.nav.is-scrolled{box-shadow:0 1px 0 var(--line)}
+.nav-in{height:100%;display:flex;align-items:center;gap:32px}
+
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px;margin-right:auto;border-radius:6px}
+.brand .mark{height:34px;width:auto}
+.brand .word{font:700 22px/1 var(--f-display);letter-spacing:-.01em;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){
+  .brand:hover .mark .hu{transform:translate(-2.7px,4.8px)}
+  .brand:hover .mark .hl{transform:translate(2.7px,-4.8px)}
+}
+.brand:focus-visible .mark .hu,.brand.is-tapped .mark .hu{transform:translate(-2.7px,4.8px)}
+.brand:focus-visible .mark .hl,.brand.is-tapped .mark .hl{transform:translate(2.7px,-4.8px)}
+.brand:active{transform:scale(.97);transition:transform var(--dur-press) var(--ease-out)}
+
+.links > ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nl{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;background:none;border:0;cursor:pointer;
+  font:600 15px/1 var(--f-text);color:var(--ink);text-decoration:none;border-radius:6px;transition:transform var(--dur-press) var(--ease-out)}
+.nl:active{transform:scale(.97)}
+.nl .t{position:relative}
+.nl .t::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--ink);
+  clip-path:polygon(0 0,0 0,0 100%,0 100%);transition:clip-path var(--dur-hover) var(--ease-cut)}
+.nl[aria-current="page"] .t::after{background:var(--cut);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+@media (hover:hover) and (pointer:fine){.nl:hover .t::after{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+.nl:focus-visible .t::after,.nl.is-tapped .t::after,.dd.is-open .nl .t::after{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.chev{width:10px;height:10px;transition:transform var(--dur-hover) var(--ease-out)}
+.dd.is-open .chev{transform:rotate(180deg)}
+
+/* Services dropdown: list + one 9:16 preview frame showing her real work for that service */
+.dd{position:relative}
+.panel{position:absolute;top:calc(100% + 10px);left:50%;width:600px;margin-left:-240px;padding:12px;
+  display:grid;grid-template-columns:minmax(0,1fr) 196px;gap:12px;background:var(--white);border-radius:var(--r-panel);box-shadow:var(--shadow-float);
+  opacity:0;transform:translateY(-6px);transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out)}
+.panel::before{content:"";position:absolute;inset:-12px 0 auto;height:12px} /* hover bridge */
+.panel.is-in{opacity:1;transform:none;transition-duration:var(--dur-polite)}
+.svc{list-style:none;margin:0;padding:0;display:grid}
+.svc a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;padding:12px 14px;border-radius:var(--r-card);text-decoration:none;
+  opacity:0;transform:translateY(8px);transition:background var(--dur-hover) var(--ease-out),opacity 300ms var(--ease-out),transform 300ms var(--ease-out)}
+.panel.is-in .svc a{opacity:1;transform:none}
+.panel.is-in .svc li:nth-child(2) a{transition-delay:0ms,40ms,40ms}
+.panel.is-in .svc li:nth-child(3) a{transition-delay:0ms,80ms,80ms}
+.panel.is-in .svc li:nth-child(4) a{transition-delay:0ms,120ms,120ms}
+.panel.is-in .svc li:nth-child(5) a{transition-delay:0ms,160ms,160ms}
+.svc .n{font:600 16px/1.25 var(--f-text)}
+.svc .p{grid-column:1;font-size:14px;line-height:1.4;color:var(--muted);}
+.svc .go{grid-row:1/3;grid-column:2;width:14px;height:14px;opacity:0;transform:translateX(-4px);transition:opacity var(--dur-hover) var(--ease-out),transform var(--dur-hover) var(--ease-out)}
+.svc a.is-on{background:var(--paper)}
+.svc a.is-on .go{opacity:1;transform:none}
+.svc a:focus-visible{outline-offset:-2px}
+.svc a:active{transform:scale(.985)}
+.all{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin:4px 2px 0;padding:12px 12px 4px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.all a{font-weight:600;color:var(--ink)}
+.prev{margin:0;position:relative;aspect-ratio:9/16;border-radius:var(--r-card);overflow:hidden;background:var(--ink);align-self:start}
+.prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  /* the frame's own diagonal: a 9:16 frame's cut leans exactly one frame-width, so the wipe edge spans it */
+  clip-path:polygon(-100% 0,0% 0,-100% 100%,-100% 100%);transition:clip-path var(--dur-polite) var(--ease-cut)}
+.prev img.whole{object-fit:contain}
+.prev img.is-on{clip-path:polygon(-100% 0,200% 0,100% 100%,-100% 100%);z-index:2}
+.prev img.was{clip-path:polygon(-100% 0,200% 0,100% 100%,-100% 100%);z-index:1;transition:none}
+.prev figcaption{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:28px 10px 10px;font:12px/1.35 var(--f-mono);color:#fff;
+  background:linear-gradient(transparent,rgb(14 15 18/.72))}
+
+/* phone bar */
+.wa,.menu-btn{display:none}
+@media (max-width:960px){
+  :root{--nav-h:64px}
+  .links,.nav .cta{display:none}
+  .nav-in{gap:8px}
+  .brand .word{display:none}
+  .brand .mark{height:32px}
+  .wa,.menu-btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:var(--r-btn);font:600 15px/1 var(--f-text);text-decoration:none;cursor:pointer}
+  .wa{box-shadow:inset 0 0 0 1px var(--line);background:var(--white)}
+  .menu-btn{background:var(--ink);color:var(--paper);border:0}
+}
+@media (min-width:421px) and (max-width:960px){.brand .word{display:inline;font-size:20px}}
+.wa:active,.menu-btn:active{transform:scale(.97)}
+.wa,.menu-btn{transition:transform var(--dur-press) var(--ease-out),box-shadow var(--dur-hover) var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.wa:hover{box-shadow:inset 0 0 0 1px var(--ink)}}
+.wa.is-tapped{box-shadow:inset 0 0 0 1px var(--ink)}
+/* two-bar glyph: the mark's halves as bars, slipped; they slip further on press */
+.bars{display:grid;gap:4px;width:18px}
+.bars i{display:block;height:2px;background:currentColor;border-radius:1px;transition:transform var(--dur-hover) var(--ease-cut)}
+.bars i:first-child{transform:translateX(-2px)}
+.bars i:last-child{transform:translateX(2px)}
+.menu-btn:hover .bars i:first-child,.menu-btn.is-tapped .bars i:first-child{transform:translateX(-4px)}
+.menu-btn:hover .bars i:last-child,.menu-btn.is-tapped .bars i:last-child{transform:translateX(4px)}
+.menu-btn{--fill:var(--cut)} .menu-btn.btn{height:44px}
+
+/* ===== phone menu: two ink halves slip along the cut and lock ===== */
+.pm{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--paper);overflow:hidden}
+.pm::backdrop{background:transparent}
+.pm .half{position:absolute;inset:0;background:var(--ink);transition:transform var(--dur-menu-close) var(--ease-surface)}
+/* the seam runs through the centre at 29.36deg from vertical: x shifts 0.5625 x height */
+.pm .up{clip-path:polygon(0 0,calc(50% + 28.125dvh + 1px) 0,calc(50% - 28.125dvh + 1px) 100%,0 100%);transform:translate(56.25dvh,-100dvh)}
+.pm .lo{clip-path:polygon(calc(50% + 28.125dvh - 1px) 0,100% 0,100% 100%,calc(50% - 28.125dvh - 1px) 100%);transform:translate(-56.25dvh,100dvh)}
+.pm.is-in .half{transform:none;transition-duration:var(--dur-menu-open)}
+/* once locked, one solid ink layer so no seam hairline stays between the halves */
+.pm.is-in .pm-in{background:var(--ink);transition:background 0s var(--dur-menu-open)}
+.pm-in{position:relative;height:100%;display:flex;flex-direction:column;padding:0 20px max(20px,env(safe-area-inset-bottom));overflow-y:auto}
+.pm-top{height:64px;flex:none;display:flex;align-items:center;justify-content:space-between;opacity:0;transition:opacity 200ms var(--ease-out)}
+.pm.is-in .pm-top{opacity:1;transition-delay:260ms}
+.pm-top .brand .mark{height:32px}
+.pm-top .brand .word{display:inline;font-size:20px;color:var(--paper)}
+.close-btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:var(--r-btn);background:var(--paper);color:var(--ink);border:0;font:600 15px/1 var(--f-text);cursor:pointer;transition:transform var(--dur-press) var(--ease-out)}
+.close-btn:active{transform:scale(.97)}
+.close-btn .bars i{transform:none!important}
+.pm :focus-visible{outline-color:var(--cut-ink)}
+
+.pm-links{list-style:none;margin:auto 0 0;padding:32px 0 0}
+.pm-links > li{border-top:1px solid rgb(244 245 247/.12)}
+.pm-links .row{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:68px;background:none;border:0;padding:0;color:inherit;text-decoration:none;cursor:pointer;text-align:left}
+.pm-links .mask{display:block;overflow:hidden;padding-bottom:.06em}
+.pm-links .w{display:block;font:600 44px/1.05 var(--f-display);letter-spacing:-.01em;transform:translateY(105%);transition:transform 160ms var(--ease-in)}
+.pm.is-in .pm-links .w{transform:none;transition:transform 560ms var(--ease-out)}
+.pm.is-in .pm-links li:nth-child(1) .w{transition-delay:240ms}
+.pm.is-in .pm-links li:nth-child(2) .w{transition-delay:280ms}
+.pm.is-in .pm-links li:nth-child(3) .w{transition-delay:320ms}
+.pm.is-in .pm-links li:nth-child(4) .w{transition-delay:360ms}
+.pm-links .row[aria-current="page"] .w{color:var(--cut-ink)}
+.pm-links .row:active .w{transform:translateX(6px)!important;transition:transform var(--dur-press) var(--ease-out)!important}
+.pm-links .plus{width:20px;height:20px;position:relative;opacity:0;transition:opacity 300ms var(--ease-out) 420ms}
+.pm.is-in .pm-links .plus{opacity:1}
+.pm-links .plus::before,.pm-links .plus::after{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:currentColor;transition:transform var(--dur-state) var(--ease-out)}
+.pm-links .plus::after{transform:rotate(90deg)}
+.pm-links [aria-expanded="true"] .plus::after{transform:rotate(0)}
+.sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-state) var(--ease-out)}
+.sub.is-open{grid-template-rows:1fr}
+.sub > ul{overflow:hidden;list-style:none;margin:0;padding:0}
+.sub a{display:flex;align-items:center;min-height:44px;font:500 17px/1.3 var(--f-text);color:rgb(244 245 247/.78);text-decoration:none;padding-left:2px}
+.sub li:last-child a{margin-bottom:12px}
+.sub a:active{color:var(--paper)}
+
+.pm-foot{display:grid;gap:10px;padding-top:24px;opacity:0;transform:translateY(16px);transition:opacity 160ms var(--ease-in),transform 160ms var(--ease-in)}
+.pm.is-in .pm-foot{opacity:1;transform:none;transition:opacity 500ms var(--ease-out) 400ms,transform 500ms var(--ease-out) 400ms}
+.pm-foot .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pm-foot .btn{justify-content:center;width:100%}
+.pm-foot .btn.red{background:var(--cut-ink);color:var(--ink);--fill:var(--paper)}
+.pm-foot .btn-line{color:var(--paper);box-shadow:inset 0 0 0 1px rgb(244 245 247/.4);--fill:var(--paper)}
+.pm-foot .btn-line.is-tapped{color:var(--ink)}
+.copy{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font:13px/1.3 var(--f-mono);color:rgb(244 245 247/.78)}
+.copy-btn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;border:0;border-radius:var(--r-input);background:rgb(244 245 247/.08);color:var(--paper);font:600 14px/1 var(--f-text);cursor:pointer;min-width:92px;justify-content:center;transition:transform var(--dur-press) var(--ease-out),background var(--dur-hover) var(--ease-out)}
+.copy-btn:active{transform:scale(.97)}
+.copy-btn [data-label]{display:inline-block}
+.copy-btn .tick{width:14px;height:14px;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset var(--dur-state) var(--ease-out);display:none}
+.copy-btn[data-state="copied"] .tick{display:block;stroke-dashoffset:0}
+.copy-btn[data-state="copied"]{background:rgb(255 90 60/.18)}
+
+@media (prefers-reduced-motion:reduce){
+  .pm .half{transform:none!important}
+  .pm{opacity:0;transition:opacity 200ms linear!important}
+  .pm.is-in{opacity:1}
+  .pm-links .w{transform:none!important}
+  .pm-top,.pm-foot,.pm-links .plus{opacity:1!important;transform:none!important;transition:none!important}
+  .prev img{transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="nav-in wrap">
+    <a class="brand" href="#home" aria-label="Samra Arshad, home" data-tap>
+      <svg id="nav-mark" class="mark" viewBox="-8 -8 106 176" aria-hidden="true"><defs><clipPath id="fa"><rect width="90" height="160" rx="12"/></clipPath></defs><g class="hu"><polygon points="0,0 90,0 90,40 41.25,40 30,60 54.05,60 31.55,100 0,100" fill="currentColor" clip-path="url(#fa)"/></g><g class="hl"><polygon points="90,160 0,160 0,120 48.75,120 60,100 35.95,100 58.45,60 90,60" fill="var(--cut)" clip-path="url(#fa)"/></g></svg>
+      <span class="word">Samra Arshad</span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <ul>
+        <li><a class="nl" href="#work" aria-current="page"><span class="t">Work</span></a></li>
+        <li class="dd">
+          <button class="nl" type="button" aria-expanded="false" aria-controls="svc-panel" id="svc-btn"><span class="t">Services</span>
+            <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <div class="panel" id="svc-panel" hidden>
+            <ul class="svc">
+              <li><a href="#services/digital-marketing" data-i="0"><span class="n">Digital marketing &amp; Meta ads</span><svg class="go" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="p">Ads built to bring messages, not just reach.</span></a></li>
+              <li><a href="#services/video-editing" data-i="1"><span class="n">Video editing &amp; reels</span><svg class="go" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="p">Raw phone clips in, finished reels out.</span></a></li>
+              <li><a href="#services/content-writing" data-i="2"><span class="n">Content writing</span><svg class="go" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="p">Hooks, scripts, captions and ad copy.</span></a></li>
+              <li><a href="#services/social-media" data-i="3"><span class="n">Social media management</span><svg class="go" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="p">A month of content, planned and posted.</span></a></li>
+              <li><a href="#services/graphic-design" data-i="4"><span class="n">Graphic design</span><svg class="go" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="p">Posts, ad creatives, menus and offers.</span></a></li>
+            </ul>
+            <figure class="prev" aria-hidden="true">
+              <img src="../../../_old-site/media/quran.jpg" alt="" class="is-on">
+              <img src="../../../_old-site/media/re-dream-home.jpg" alt="">
+              <img src="../../../_old-site/media/re-3-mistakes.jpg" alt="">
+              <img src="../../../_old-site/media/tfq-make-time.jpg" alt="">
+              <img src="../../../_old-site/media/menu.jpg" alt="" class="whole">
+              <figcaption>Online Quran Academy, service ad</figcaption>
+            </figure>
+            <p class="all"><span>Five services, one person.</span><a class="ul" href="#services">All services</a></p>
+          </div>
+        </li>
+        <li><a class="nl" href="#pricing"><span class="t">Pricing</span></a></li>
+        <li><a class="nl" href="#about"><span class="t">About</span></a></li>
+      </ul>
+    </nav>
+    <a class="btn cta" href="#contact">Start a project <svg class="arr" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+    <a class="wa" href="https://wa.me/923204138296?text=Hi%20Samra%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20my%20page." data-tap>WhatsApp</a>
+    <button class="menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="pm" id="menu-btn" data-tap><span class="bars" aria-hidden="true"><i></i><i></i></span>Menu</button>
+  </div>
+</header>
+
+<dialog class="pm" id="pm" aria-label="Menu">
+  <div class="half up" aria-hidden="true"></div><div class="half lo" aria-hidden="true"></div>
+  <div class="pm-in">
+    <div class="pm-top">
+      <a class="brand" href="#home" aria-label="Samra Arshad, home">
+        <svg class="mark" viewBox="-8 -8 106 176" aria-hidden="true"><defs><clipPath id="fa2"><rect width="90" height="160" rx="12"/></clipPath></defs><g class="hu"><polygon points="0,0 90,0 90,40 41.25,40 30,60 54.05,60 31.55,100 0,100" fill="#f4f5f7" clip-path="url(#fa2)"/></g><g class="hl"><polygon points="90,160 0,160 0,120 48.75,120 60,100 35.95,100 58.45,60 90,60" fill="#ff5a3c" clip-path="url(#fa2)"/></g></svg>
+        <span class="word">Samra Arshad</span>
+      </a>
+      <button class="close-btn" type="button" data-close><span class="bars" aria-hidden="true"><i></i><i></i></span>Close</button>
+    </div>
+    <nav aria-label="Main">
+      <ul class="pm-links">
+        <li><a class="row" href="#work" aria-current="page"><span class="mask"><span class="w">Work</span></span></a></li>
+        <li><button class="row" type="button" aria-expanded="false" aria-controls="pm-sub" id="pm-svc"><span class="mask"><span class="w">Services</span></span><span class="plus" aria-hidden="true"></span></button>
+          <div class="sub" id="pm-sub"><ul>
+            <li><a href="#services/digital-marketing">Digital marketing &amp; Meta ads</a></li>
+            <li><a href="#services/video-editing">Video editing &amp; reels</a></li>
+            <li><a href="#services/content-writing">Content writing</a></li>
+            <li><a href="#services/social-media">Social media management</a></li>
+            <li><a href="#services/graphic-design">Graphic design</a></li>
+            <li><a href="#services">All services</a></li>
+          </ul></div></li>
+        <li><a class="row" href="#pricing"><span class="mask"><span class="w">Pricing</span></span></a></li>
+        <li><a class="row" href="#about"><span class="mask"><span class="w">About</span></span></a></li>
+      </ul>
+    </nav>
+    <div class="pm-foot">
+      <div class="row2">
+        <a class="btn red" href="#contact">Start a project</a>
+        <a class="btn btn-line" href="https://wa.me/923204138296?text=Hi%20Samra%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20my%20page.">WhatsApp</a>
+      </div>
+      <div class="copy">
+        <span data-email>samra29810@gmail.com</span>
+        <button class="copy-btn" type="button" data-copy="samra29810@gmail.com" aria-label="Copy email address"><svg class="tick" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.2 3L12 3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-label>Copy</span></button>
+        <span class="sr-only" data-status aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<main class="filler wrap" id="home">
+  <h1>Lab page for the navbar</h1>
+  <p class="lede">Scroll down to hide the bar, up to bring it back. Hover or tab to Services. Below 960px the bar becomes the phone bar with WhatsApp and the menu.</p>
+  <p class="labnote">Filler content: her real posters, only so the page scrolls.</p>
+  <div class="grid">
+    <img src="../../../_old-site/media/tfq-tajweed.jpg" alt=""><img src="../../../_old-site/media/re-next-home.jpg" alt=""><img src="../../../_old-site/media/nilam.jpg" alt=""><img src="../../../_old-site/media/dopamine-trap.jpg" alt="">
+    <img src="../../../_old-site/media/tfq-teach.jpg" alt=""><img src="../../../_old-site/media/re-3-mistakes.jpg" alt=""><img src="../../../_old-site/media/quran.jpg" alt=""><img src="../../../_old-site/media/tfq-make-time.jpg" alt="">
+  </div>
+</main>
+
+<script src="../lab.js"></script>
+<script>
+const nav = document.getElementById("nav");
+const dd = Lab.dropdown(document.getElementById("svc-btn"), document.getElementById("svc-panel"));
+Lab.hideOnScroll(nav, { keep: () => dd.isOpen() });
+Lab.tapStates();
+Lab.menu(document.getElementById("pm"), document.getElementById("menu-btn"), { openMs: 520, closeMs: 380 });
+document.querySelectorAll(".copy-btn").forEach(Lab.copyEmail);
+
+// preview frame: the hovered or focused service's real piece wipes in on the frame's own diagonal
+const caps = ["Online Quran Academy, service ad", "Dream Home, lifestyle reel", "3 Mistakes Before Buying a Home, scripted reel", "Make Time for the Quran, promo reel", "Café menu design"];
+const imgs = [...document.querySelectorAll(".prev img")], cap = document.querySelector(".prev figcaption");
+const rows = [...document.querySelectorAll(".svc a")];
+let cur = 0;
+function show(i) {
+  rows.forEach((r, k) => r.classList.toggle("is-on", k === i));
+  if (i === cur) return;
+  imgs.forEach((im) => im.classList.remove("was"));
+  imgs[cur].classList.remove("is-on"); imgs[cur].classList.add("was");
+  imgs[i].classList.add("is-on"); cap.textContent = caps[i]; cur = i;
+}
+rows.forEach((r, i) => { r.addEventListener("pointerenter", () => show(i)); r.addEventListener("focus", () => show(i)); });
+rows[0].classList.add("is-on");
+
+// phone menu: Services expands in place
+const ps = document.getElementById("pm-svc"), sub = document.getElementById("pm-sub");
+ps.addEventListener("click", () => { const v = ps.getAttribute("aria-expanded") !== "true"; ps.setAttribute("aria-expanded", v); sub.classList.toggle("is-open", v); sub.inert = !v; });
+sub.inert = true;
+</script>
+</body>
+</html>

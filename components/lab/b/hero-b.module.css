@@ -1,0 +1,108 @@
+/* Direction B · hero. Motion values from MOTION.md via tokens. */
+
+.stage { height: 200svh; }
+.sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+
+.copy {
+  height: 100%;
+  max-width: 1288px;
+  margin-inline: auto;
+  padding: 112px 24px 40px;
+  display: grid;
+  align-content: center;
+  gap: clamp(32px, 4vw, 56px);
+  will-change: opacity, transform;
+}
+
+/* the title card: one size above the floor, a reel set in the line */
+.title {
+  font-size: clamp(3rem, 1.2rem + 6.6vw, 7.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  max-width: 13ch;
+}
+.word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.word > span { display: inline-block; animation: rise var(--dur-heading) var(--ease-out) both; }
+@keyframes rise { from { transform: translateY(105%); } }
+
+.slot {
+  display: inline-block;
+  height: 0.84em;
+  aspect-ratio: 9 / 16;
+  vertical-align: -0.04em;
+  margin-inline: 0.04em 0.02em;
+}
+
+.reel {
+  position: absolute;
+  overflow: hidden;
+  background: var(--color-ink);
+  z-index: 2;
+  pointer-events: none;
+  animation: reelIn var(--dur-move) var(--ease-cut) 200ms both;
+}
+/* arrival: the frame opens on the brand's diagonal */
+@keyframes reelIn {
+  from { clip-path: polygon(200% 0, 400% 0, 400% 100%, 100% 100%); }
+  to { clip-path: polygon(-100% 0, 400% 0, 400% 100%, -200% 100%); }
+}
+.frame { position: absolute; left: 50%; top: 50%; translate: -50% -50%; overflow: hidden; border-radius: 10px; }
+.video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 42ch) auto;
+  justify-content: space-between;
+  align-items: end;
+  gap: 32px;
+  animation: up var(--dur-enter) var(--ease-out) 600ms both;
+}
+.actions { display: flex; gap: 12px; }
+.fact { animation: up var(--dur-enter) var(--ease-out) 700ms both; }
+@keyframes up { from { opacity: 0; transform: translateY(16px); } }
+
+/* buttons: the fill arrives on the cut (same family as A) */
+.primary, .secondary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: var(--radius-btn);
+  font: 600 var(--text-ui) / 1 var(--font-sans);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform var(--dur-press) var(--ease-out), color var(--dur-hover) var(--ease-out);
+}
+.primary { background: var(--color-ink); color: var(--color-paper); }
+.secondary { box-shadow: inset 0 0 0 1px var(--color-ink); color: var(--color-ink); }
+.primary::before, .secondary::before {
+  content: "";
+  position: absolute;
+  inset: 0 -40%;
+  z-index: -1;
+  transform: translateX(-105%) skewX(calc(var(--angle-cut) * -1));
+  transition: transform var(--dur-polite) var(--ease-cut);
+}
+.primary::before { background: var(--color-cut); }
+.secondary::before { background: var(--color-ink); }
+.primary:hover::before, .primary:focus-visible::before,
+.secondary:hover::before, .secondary:focus-visible::before { transform: translateX(0) skewX(calc(var(--angle-cut) * -1)); }
+.secondary:hover, .secondary:focus-visible { color: var(--color-paper); }
+.primary:active, .secondary:active { transform: scale(0.97); }
+
+@media (max-width: 860px) {
+  .copy { padding-top: 96px; align-content: center; gap: 28px; }
+  .title { font-size: clamp(2.875rem, 1.2rem + 7.4vw, 4rem); line-height: 1.02; }
+  .row { grid-template-columns: 1fr; }
+  .actions > * { flex: 1; padding: 0 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage { height: auto; }
+  .sticky { position: relative; height: auto; min-height: 100svh; }
+  .reel { animation: none; }
+}

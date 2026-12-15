@@ -1,0 +1,130 @@
+/* Footer A, End card polished. LAB ONLY. MOTION.md: heading words rise from 105% in a clip, 800ms, 45ms apart;
+   the mark's halves arrive along the cut 900ms (cut curve); hover 220-380, press 150. */
+.ft { background: var(--color-paper); color: var(--color-ink); padding: clamp(96px, 9vw, 136px) 0 0; overflow: hidden; border-top: 1px solid var(--color-line); }
+.wrap { width: min(1312px, 100% - 64px); margin-inline: auto; }
+
+/* ---- the closing line ---- */
+.close { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
+.h { grid-column: 1 / 9; margin: 0; font: 600 clamp(3rem, 1.5rem + 5.8vw, 7rem) / 0.95 var(--font-display); letter-spacing: -0.02em; max-width: 11ch; }
+.wm { display: inline-block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; vertical-align: top; }
+.w { display: inline-block; transition: transform var(--dur-heading) var(--ease-out); }
+.close[data-armed]:not([data-in]) .w { transform: translateY(105%); }
+.act { grid-column: 9 / 13; display: grid; gap: 28px; padding-bottom: 10px; }
+.lede { margin: 0; font-size: var(--text-body); color: var(--color-muted); max-width: 34ch; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---- contact rows: each answers with an ink flood arriving along the cut ---- */
+.rows { list-style: none; margin: clamp(80px, 8vw, 120px) 0 0; padding: 0; border-bottom: 1px solid var(--color-line); }
+.row {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: 160px minmax(0, 1.4fr) minmax(0, 1fr) 56px; align-items: center; column-gap: 24px;
+  min-height: 108px; padding: 0 16px; border-top: 1px solid var(--color-line);
+  transition: color var(--dur-polite) var(--ease-out);
+}
+.flood { position: absolute; inset: 0 -20%; z-index: -1; background: var(--color-ink); transform: translateX(-102%) skewX(calc(var(--angle-cut) * -1)); transition: transform var(--dur-polite) var(--ease-cut); }
+.label { font: 600 var(--text-ui) / 1.2 var(--font-sans); color: var(--color-muted); transition: color var(--dur-polite) var(--ease-out); }
+.value { grid-column: 2; justify-self: start; font: 600 clamp(1.625rem, 1.1rem + 1.6vw, 2.75rem) / 1.1 var(--font-display); letter-spacing: -0.01em; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+/* the whole row is the link's target */
+.value::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.value:focus-visible { outline: none; }
+.row:has(.value:focus-visible) { outline: 2px solid var(--color-cut); outline-offset: -2px; }
+.meta { grid-column: 3; font: var(--text-meta) / 1.45 var(--font-mono); color: var(--color-muted); transition: color var(--dur-polite) var(--ease-out); }
+.go { grid-column: 4; justify-self: end; display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-btn); box-shadow: inset 0 0 0 1px var(--color-line); transition: box-shadow var(--dur-polite) var(--ease-out), transform var(--dur-polite) var(--ease-cut), background-color var(--dur-polite) var(--ease-out); }
+.goGlyph { width: 18px; height: 18px; }
+.row:active { transform: scale(0.995); transition: transform var(--dur-press) var(--ease-out), color var(--dur-polite) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .row:hover { color: var(--color-paper); }
+  .row:hover .flood { transform: translateX(0) skewX(calc(var(--angle-cut) * -1)); }
+  .row:hover .label, .row:hover .meta { color: var(--color-ink-muted); }
+  .row:hover .go { box-shadow: none; background: var(--color-cut-on-ink); color: var(--color-ink); transform: translateX(-6px); }
+}
+.row:has(.value:focus-visible), .row:has(.tapped) { color: var(--color-paper); }
+.row:has(.value:focus-visible) .flood, .row:has(.tapped) .flood { transform: translateX(0) skewX(calc(var(--angle-cut) * -1)); }
+.row:has(.value:focus-visible) .label, .row:has(.value:focus-visible) .meta, .row:has(.tapped) .label, .row:has(.tapped) .meta { color: var(--color-ink-muted); }
+.row:has(.value:focus-visible) .go, .row:has(.tapped) .go { box-shadow: none; background: var(--color-cut-on-ink); color: var(--color-ink); }
+
+/* email row: the address is the mailto target; Copy sits above it as its own control */
+.copy { display: contents; }
+.copyBtn {
+  grid-column: 4; justify-self: end; position: relative; z-index: 2; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 96px; height: 48px; padding: 0 16px; border: 0; border-radius: var(--radius-btn); background: var(--color-white); color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-line); font: 600 14px / 1 var(--font-sans); cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out), background-color var(--dur-state) var(--ease-out);
+}
+.row:has(.copyBtn) { grid-template-columns: 160px minmax(0, 1.4fr) minmax(0, 1fr) 96px; }
+@media (hover: hover) and (pointer: fine) { .copyBtn:hover { box-shadow: inset 0 0 0 1px var(--color-ink); } }
+.copyBtn:active { transform: scale(0.97); }
+.copyBtn:focus-visible { outline: 2px solid var(--color-cut-on-ink); outline-offset: 2px; }
+.copyBtn[data-state="copied"] { background: var(--color-cut-on-ink); box-shadow: none; }
+.tick { stroke-dasharray: 20; stroke-dashoffset: 20; animation: draw var(--dur-state) var(--ease-out) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* ---- credits ---- */
+.credits { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px; margin-top: 72px; }
+.credits > :nth-child(1) { grid-column: 1 / 5; }
+.credits > :nth-child(2) { grid-column: 5 / 8; }
+.credits > :nth-child(3) { grid-column: 9 / 13; }
+.credits h3 { margin: 0 0 16px; font: 600 var(--text-ui) / 1.2 var(--font-sans); color: var(--color-muted); }
+.credits ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.credits li a { display: inline-flex; align-items: center; min-height: 36px; font: 500 16px / 1.3 var(--font-sans); }
+.clock { margin: 0; font: 600 var(--text-h3) / 1.15 var(--font-sans); }
+.digits { font-family: var(--font-mono); font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.note { margin: 8px 0 0; font-size: 15px; color: var(--color-muted); max-width: 28ch; }
+
+.ul { position: relative; color: var(--color-ink); text-decoration: none; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.ul::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1.5px; background: currentColor; clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); transition: clip-path var(--dur-hover) var(--ease-cut); }
+@media (hover: hover) and (pointer: fine) { .ul:hover::after { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } }
+.ul:focus-visible::after, .ul.tapped::after { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.ul:active { opacity: 0.7; }
+
+/* ---- the closing lockup: the mark and the wordmark on the last line of paper ---- */
+.end { display: flex; align-items: flex-end; gap: clamp(20px, 2.4vw, 40px); margin-top: clamp(96px, 10vw, 152px); }
+.markBtn { flex: none; display: block; background: none; border: 0; padding: 0; cursor: pointer; border-radius: var(--radius-card); color: var(--color-ink); transition: transform var(--dur-press) var(--ease-out); }
+.markBtn:active { transform: scale(0.985); }
+.mark { display: block; height: clamp(150px, 17vw, 260px); width: auto; overflow: visible; }
+.mark [data-half] { transition: transform 900ms var(--ease-cut), opacity 300ms var(--ease-out); }
+.mark [data-half="upper"] { transform: translate(-1.08px, 1.92px); }
+.mark [data-half="lower"] { transform: translate(1.08px, -1.92px); }
+.end[data-armed]:not([data-in]) [data-half="upper"] { transform: translate(18.5px, -33px); opacity: 0; }
+.end[data-armed]:not([data-in]) [data-half="lower"] { transform: translate(-18.5px, 33px); opacity: 0; }
+.end[data-done] [data-half] { transition: transform var(--dur-polite) var(--ease-cut); }
+@media (hover: hover) and (pointer: fine) {
+  .end[data-done] .markBtn:hover [data-half="upper"] { transform: translate(-2.7px, 4.8px); }
+  .end[data-done] .markBtn:hover [data-half="lower"] { transform: translate(2.7px, -4.8px); }
+}
+.end[data-done] .markBtn:focus-visible [data-half="upper"], .end[data-done] .markBtn.tapped [data-half="upper"] { transform: translate(-2.7px, 4.8px); }
+.end[data-done] .markBtn:focus-visible [data-half="lower"], .end[data-done] .markBtn.tapped [data-half="lower"] { transform: translate(2.7px, -4.8px); }
+.wordWrap { margin: 0; overflow: hidden; padding-bottom: 0.04em; }
+.word { display: block; font: 700 clamp(3rem, 0.6rem + 9.6vw, 9.75rem) / 0.82 var(--font-display); letter-spacing: -0.02em; white-space: nowrap; transition: transform var(--dur-heading) var(--ease-out) 600ms; }
+.end[data-armed]:not([data-in]) .word { transform: translateY(105%); }
+
+.small { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 28px; padding: 20px 0 28px; border-top: 1px solid var(--color-line); font-size: 14px; color: var(--color-muted); }
+.smallLinks { display: flex; gap: 24px; }
+.smallLinks .ul { font-weight: 500; }
+.top { display: inline-flex; align-items: center; gap: 8px; }
+.up { transition: transform var(--dur-hover) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .top:hover .up { transform: translateY(-4px); } }
+
+@media (max-width: 900px) {
+  .wrap { width: calc(100% - 40px); }
+  .close { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .h, .act { grid-column: 1 / -1; }
+  .btns > * { flex: 1 1 100%; justify-content: space-between; }
+  .row, .row:has(.copyBtn) { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto; row-gap: 4px; min-height: 0; padding: 20px 4px; }
+  .label { grid-column: 1; grid-row: 1; }
+  .value { grid-column: 1; grid-row: 2; }
+  .meta { grid-column: 1; grid-row: 3; }
+  .go, .copyBtn { grid-column: 2; grid-row: 1 / 4; }
+  .credits { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 56px; }
+  .credits > :nth-child(1), .credits > :nth-child(2) { grid-column: auto; }
+  .credits > :nth-child(3) { grid-column: 1 / -1; }
+  .end { flex-direction: column; align-items: flex-start; gap: 20px; margin-top: 80px; }
+  .small { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .close[data-armed]:not([data-in]) .w, .end[data-armed]:not([data-in]) .word { transform: none; }
+  .end[data-armed]:not([data-in]) [data-half] { opacity: 1; }
+  .end [data-half="upper"] { transform: translate(-1.08px, 1.92px) !important; }
+  .end [data-half="lower"] { transform: translate(1.08px, -1.92px) !important; }
+  .word { transition-delay: 0ms; }
+}

@@ -1,0 +1,19 @@
+{
+ "name": "tendril",
+ "url": "https://tendril.studio",
+ "action": "load",
+ "at": "2026-12-14T20:08:48.342Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "goto: page.goto: Timeout 45000ms exceeded."
+ ],
+ "status": null,
+ "error": "page.evaluate: Execution context was destroyed, most likely because of a navigation"
+}

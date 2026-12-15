@@ -1,0 +1,36 @@
+{
+ "name": "cuberto-gpu",
+ "url": "https://cuberto.com",
+ "action": "scroll",
+ "at": "2026-12-14T20:17:53.653Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "full Chromium, new headless, GPU",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 13217,
+ "sticky": [],
+ "endScrollY": 12317,
+ "stack": {
+  "gsap": false,
+  "lenis": true,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": [
+   "gsap",
+   "lenis"
+  ]
+ }
+}

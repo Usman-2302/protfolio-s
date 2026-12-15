@@ -1,0 +1,45 @@
+{
+ "name": "onepagelove-portfolio",
+ "url": "https://onepagelove.com/genre/portfolio",
+ "action": "scroll",
+ "at": "2026-12-14T18:37:13.835Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 2774,
+ "sticky": [
+  {
+   "el": "header",
+   "top": "0px",
+   "size": [
+    1440,
+    86
+   ],
+   "pageY": 0,
+   "travelPx": 2688,
+   "travelScreens": 2.99
+  }
+ ],
+ "endScrollY": 2994,
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": []
+ }
+}

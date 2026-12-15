@@ -1,0 +1,81 @@
+/* The S window. Motion values from MOTION.md via tokens. */
+.window {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 13.33% / 7.5%; /* 12 of 90 × 160 units */
+  overflow: hidden;
+  background: var(--color-ink);
+  isolation: isolate;
+}
+.shot, .video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.video { object-fit: cover; display: block; }
+
+/* split edit: an edge parallel to the cut sweeps from top-left to bottom-right and holds on the seam.
+   In a 9:16 box a line at the cut's angle spans the full width over the full height. */
+.cutIn { animation: splitEdit 1000ms var(--ease-in-out) both; }
+@keyframes splitEdit {
+  0% { clip-path: polygon(-200% 0, 0% 0, -100% 100%, -200% 100%); }
+  42% { clip-path: polygon(-200% 0, 97.56% 0, -2.44% 100%, -200% 100%); }
+  62% { clip-path: polygon(-200% 0, 97.56% 0, -2.44% 100%, -200% 100%); }
+  100% { clip-path: polygon(-200% 0, 200% 0, 100% 100%, -200% 100%); }
+}
+
+.solid { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.solidUpper { background: var(--color-ink); }
+.solidLower { background: var(--color-cut); }
+/* opening: the upper half lifts off along the cut first, the lower follows (same split-edit rhythm) */
+.isOpen .solidUpper { animation: offUpper 700ms var(--ease-cut) both; }
+.isOpen .solidLower { animation: offLower 700ms var(--ease-cut) 160ms both; }
+@keyframes offUpper { to { transform: translate(100%, -100%); } }
+@keyframes offLower { to { transform: translate(-100%, 100%); } }
+
+.slots { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; fill: var(--color-paper); pointer-events: none; }
+
+.hit { position: absolute; inset: 0; z-index: 4; border: 0; padding: 0; background: none; cursor: pointer; border-radius: inherit; }
+.hit:focus-visible { outline: 2px solid var(--color-cut); outline-offset: 6px; }
+.soundChip {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  translate: -50% 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-input);
+  background: var(--color-chip);
+  color: var(--color-ink);
+  font: 500 12px / 1 var(--font-sans);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--dur-hover) var(--ease-out), transform var(--dur-hover) var(--ease-out);
+}
+.isOpen .hit:hover .soundChip, .hit:focus-visible .soundChip, .hit[aria-pressed="true"] .soundChip { opacity: 1; transform: none; }
+.hit:active .soundChip { transform: scale(0.96); }
+@media (hover: none) { .isOpen .soundChip { opacity: 1; transform: none; } }
+
+.pause {
+  position: absolute;
+  top: 4%;
+  right: 6%;
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-btn);
+  background: none;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--dur-hover) var(--ease-out);
+}
+.isOpen:hover .pause, .pause:focus-visible { opacity: 1; }
+@media (hover: none) { .isOpen .pause { opacity: 1; } }
+.pause::before { content: ""; position: absolute; inset: 8px; border-radius: var(--radius-input); background: var(--color-chip); transition: transform var(--dur-press) var(--ease-out); }
+.pause:active::before { transform: scale(0.92); }
+.pause:focus-visible { outline: 2px solid var(--color-cut); outline-offset: 2px; }
+.iconPause, .iconPlay { position: absolute; inset: 0; margin: auto; width: 10px; height: 12px; background: var(--color-ink); }
+.iconPause { clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0); }
+.iconPlay { clip-path: polygon(0 0, 100% 50%, 0 100%); translate: 1px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cutIn, .isOpen .solidUpper, .isOpen .solidLower { animation: none; }
+  .isOpen .solid { display: none; }
+}

@@ -1,0 +1,110 @@
+/* Direction B · the edit bay. Ink chapter where work plays (DESIGN-BAR conviction 5). */
+
+.bay { background: var(--color-ink); color: var(--color-paper); padding: clamp(72px, 9vw, 128px) 24px; }
+.inner { max-width: 1288px; margin-inline: auto; }
+.head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: clamp(28px, 4vw, 56px); }
+
+.all { position: relative; padding: 12px 0; font: 600 var(--text-ui) / 1 var(--font-sans); color: var(--color-paper); text-decoration: none; }
+.all::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 1.5px;
+  background: var(--color-cut-on-ink);
+  transform: scaleX(0) skewX(calc(var(--angle-cut) * -1)); transform-origin: right;
+  transition: transform var(--dur-hover) var(--ease-cut);
+}
+.all:hover::after, .all:focus-visible::after { transform: scaleX(1) skewX(calc(var(--angle-cut) * -1)); transform-origin: left; }
+
+.desk { display: grid; grid-template-columns: auto 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+
+.player {
+  position: relative;
+  margin: 0;
+  height: min(74svh, 700px);
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--color-ink-raise);
+}
+.layer { position: absolute; inset: 0; }
+/* the incoming piece arrives on the brand's diagonal (9:16 frame: the slant spans its full width) */
+.cutIn { animation: cutIn var(--dur-page) var(--ease-cut) both; }
+@keyframes cutIn {
+  from { clip-path: polygon(200% 0, 400% 0, 400% 100%, 100% 100%); }
+  to { clip-path: polygon(-100% 0, 400% 0, 400% 100%, -200% 100%); }
+}
+.cover, .contain { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cover { object-fit: cover; }
+.contain { object-fit: contain; }
+
+.cap {
+  position: absolute; inset: auto 0 0; z-index: 2;
+  display: flex; justify-content: space-between;
+  padding: 40px 16px 16px;
+  font: 400 var(--text-meta) / 1.4 var(--font-mono);
+  background: linear-gradient(transparent, var(--color-ink-scrim));
+}
+
+/* the list: editorial rows, the playhead in cut red marks the piece on screen */
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-ink-line); }
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.5rem 1fr auto;
+  align-items: baseline;
+  gap: 16px;
+  padding: clamp(16px, 1.6vw, 24px) 0;
+  border-bottom: 1px solid var(--color-ink-line);
+  color: var(--color-ink-muted);
+  text-decoration: none;
+  transition: color var(--dur-hover) var(--ease-out);
+}
+.row::before {
+  content: "";
+  position: absolute; left: 0; top: -1px; height: 2px; width: 100%;
+  background: var(--color-cut-on-ink);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform var(--dur-polite) var(--ease-cut);
+}
+.row:hover, .row:focus-visible, .on { color: var(--color-paper); }
+.on::before { transform: scaleX(1); }
+.row:active { transform: translateX(2px); }
+.row:focus-visible { outline: 2px solid var(--color-cut-on-ink); outline-offset: 4px; }
+.num { font: 400 var(--text-meta) / 1 var(--font-mono); }
+.name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 0.9rem + 1.6vw, 2.5rem);
+  line-height: 1.05;
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+.row:hover .name, .on .name { transform: translateX(8px); }
+.kind { font: 400 var(--text-meta) / 1.4 var(--font-mono); color: var(--color-ink-muted); }
+
+.phone { display: none; }
+
+@media (max-width: 860px) {
+  .desk { display: none; }
+  .phone {
+    display: flex; gap: 16px; list-style: none;
+    margin: 0 -24px; padding: 0 24px 8px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none;
+  }
+  .card { flex: 0 0 64vw; scroll-snap-align: start; display: grid; gap: 8px; align-content: start; }
+  .cardMedia { position: relative; color: var(--color-paper); border-radius: var(--radius-card); overflow: hidden; background: var(--color-ink-raise); margin-bottom: 8px; }
+  .cardName { color: var(--color-paper); font-weight: 600; text-decoration: none; padding: 4px 0; }
+  .tap { position: absolute; inset: 0; border: 0; background: none; padding: 0; }
+  .tapIcon {
+    position: absolute; left: 12px; bottom: 12px; width: 44px; height: 44px;
+    border-radius: var(--radius-btn); background: var(--color-chip);
+    transition: transform var(--dur-press) var(--ease-out);
+  }
+  .tapIcon::before {
+    content: ""; position: absolute; inset: 0; margin: auto; width: 12px; height: 14px;
+    background: var(--color-ink); clip-path: polygon(0 0, 100% 50%, 0 100%); translate: 2px 0;
+  }
+  .tapOn::before { width: 12px; height: 12px; clip-path: inset(0 round 2px); translate: 0 0; }
+  .tap:active .tapIcon { transform: scale(0.94); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cutIn { animation: none; }
+}

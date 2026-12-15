@@ -1,0 +1,74 @@
+{
+ "name": "basic-nav",
+ "url": "https://www.basicagency.com",
+ "action": "hover=header a >> nth=1",
+ "at": "2026-12-14T21:01:39.500Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "cookies": [
+  "ACCEPT COOKIES"
+ ],
+ "target": {
+  "selector": "header a >> nth=1",
+  "matches": 1,
+  "usedVisible": true
+ },
+ "record": {
+  "timedFromAction": true,
+  "frames": 70,
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "el": "a",
+    "seen": 47,
+    "dur": 250,
+    "delay": 0,
+    "iter": 1,
+    "easing": "linear",
+    "kfEasing": "cubic-bezier(0.28, 0.44, 0.49, 1)",
+    "name": "trace-in",
+    "props": {
+     "transform": "translate3d(-101%, 0px, 0px) -> translateZ(0px)"
+    }
+   }
+  ],
+  "samples": {}
+ },
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": true,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": []
+ },
+ "film": {
+  "framesCaught": 50,
+  "sheetOffsets": [
+   "3ms",
+   "36ms",
+   "103ms",
+   "186ms",
+   "253ms",
+   "353ms",
+   "503ms",
+   "686ms",
+   "970ms",
+   "1370ms"
+  ]
+ }
+}

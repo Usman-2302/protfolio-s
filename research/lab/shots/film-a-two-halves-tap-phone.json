@@ -1,0 +1,221 @@
+{
+ "name": "film-a-two-halves",
+ "url": "http://127.0.0.1:8765/research/lab/navbar/a-two-halves.html",
+ "action": "tap=#menu-btn",
+ "at": "2026-12-14T20:37:50.433Z",
+ "viewport": [
+  390,
+  844
+ ],
+ "phone": true,
+ "reducedMotion": false,
+ "rate": 4,
+ "mode": "headless shell",
+ "notes": [
+  "filmed 4x slower; times on the sheet are real-speed ms. Script-driven motion (GSAP, per-frame JS) is NOT slowed",
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "target": {
+  "selector": "#menu-btn",
+  "matches": 1,
+  "usedVisible": true
+ },
+ "record": {
+  "timedFromAction": true,
+  "frames": 519,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "el": "i",
+    "seen": 97,
+    "dur": 220,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.7, 0, 0.2, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "translateX(-2px) -> translateX(-4px)"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "i",
+    "seen": 97,
+    "dur": 220,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.7, 0, 0.2, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "translateX(2px) -> translateX(4px)"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "div.half.up",
+    "seen": 574,
+    "dur": 520,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.7, 0, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "translate(474.75px, -844px) -> none"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "div.half.lo",
+    "seen": 574,
+    "dur": 520,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.7, 0, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "translate(-474.75px, 844px) -> none"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "div.pm-top",
+    "seen": 574,
+    "dur": 200,
+    "delay": 260,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "opacity",
+    "props": {
+     "opacity": "0 -> 1"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "span.w",
+    "seen": 574,
+    "dur": 560,
+    "delay": 240,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "translateY(105%) -> none"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "span.w",
+    "seen": 574,
+    "dur": 560,
+    "delay": 280,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "translateY(105%) -> none"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "span.plus",
+    "seen": 574,
+    "dur": 300,
+    "delay": 420,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "opacity",
+    "props": {
+     "opacity": "0 -> 1"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "span.w",
+    "seen": 574,
+    "dur": 560,
+    "delay": 320,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "translateY(105%) -> none"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "span.w",
+    "seen": 574,
+    "dur": 560,
+    "delay": 360,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "translateY(105%) -> none"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "div.pm-foot",
+    "seen": 574,
+    "dur": 500,
+    "delay": 400,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "opacity",
+    "props": {
+     "opacity": "0 -> 1"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "div.pm-foot",
+    "seen": 574,
+    "dur": 500,
+    "delay": 400,
+    "iter": 1,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "translateY(16px) -> none"
+    }
+   }
+  ],
+  "samples": {}
+ },
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": []
+ },
+ "film": {
+  "framesCaught": 99,
+  "sheetOffsets": [
+   "0ms",
+   "599ms",
+   "990ms",
+   "1399ms",
+   "1503ms"
+  ]
+ }
+}

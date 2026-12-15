@@ -1,0 +1,56 @@
+{
+ "name": "loco-phone",
+ "url": "https://locomotive.ca/en",
+ "action": "tap=header button",
+ "at": "2026-12-14T20:24:13.144Z",
+ "viewport": [
+  390,
+  844
+ ],
+ "phone": true,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "target": {
+  "selector": "header button",
+  "matches": 1,
+  "usedVisible": true
+ },
+ "record": {
+  "timedFromAction": true,
+  "frames": 82,
+  "anims": [],
+  "samples": {}
+ },
+ "stack": {
+  "gsap": false,
+  "lenis": true,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 2,
+  "inBundles": [
+   "gsap",
+   "lenis",
+   "three",
+   "barba"
+  ]
+ },
+ "film": {
+  "framesCaught": 10,
+  "sheetOffsets": [
+   "0ms",
+   "117ms",
+   "184ms",
+   "250ms",
+   "284ms"
+  ]
+ }
+}

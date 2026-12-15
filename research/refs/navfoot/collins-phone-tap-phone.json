@@ -1,0 +1,167 @@
+{
+ "name": "collins-phone",
+ "url": "https://www.wearecollins.com",
+ "action": "tap=button[aria-label*=menu i]",
+ "at": "2026-12-14T20:24:55.908Z",
+ "viewport": [
+  390,
+  844
+ ],
+ "phone": true,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "target": {
+  "selector": "button[aria-label*=menu i]",
+  "matches": 2,
+  "usedVisible": true
+ },
+ "record": {
+  "timedFromAction": true,
+  "frames": 122,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "el": "svg",
+    "seen": 53,
+    "dur": 450,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.645, 0.045, 0.355, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "none -> rotate(180deg)"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "rect",
+    "seen": 53,
+    "dur": 450,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.645, 0.045, 0.355, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "none -> rotate(45deg) translateY(25%)"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "rect",
+    "seen": 53,
+    "dur": 450,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.645, 0.045, 0.355, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "none -> rotate(-45deg) translateY(-25%)"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "svg",
+    "seen": 53,
+    "dur": 450,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.645, 0.045, 0.355, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "rotate(0deg) -> rotate(180deg)"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "rect",
+    "seen": 53,
+    "dur": 450,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.645, 0.045, 0.355, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "rotate(0deg) translate(0px) -> rotate(45deg) translateY(25%)"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "rect",
+    "seen": 53,
+    "dur": 450,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.645, 0.045, 0.355, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "rotate(0deg) translate(0px) -> rotate(-45deg) translateY(-25%)"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "div.menu.menu-enter-active.menu-enter-to",
+    "seen": 90,
+    "dur": 300,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.5, 0.3, 0, 1)",
+    "kfEasing": "linear",
+    "name": "clip-path",
+    "props": {
+     "clipPath": "inset(0px calc(100% - 579px) 100% -189px round 0px 0px 24px  -> inset(0px 0% 0% 0px)"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "div.grid",
+    "seen": 90,
+    "dur": 800,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+    "kfEasing": "linear",
+    "name": "transform",
+    "props": {
+     "transform": "scale(0.9) -> none"
+    }
+   }
+  ],
+  "samples": {}
+ },
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": true,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": []
+ },
+ "film": {
+  "framesCaught": 50,
+  "sheetOffsets": [
+   "0ms",
+   "114ms",
+   "164ms",
+   "247ms",
+   "347ms",
+   "497ms",
+   "697ms",
+   "930ms"
+  ]
+ }
+}

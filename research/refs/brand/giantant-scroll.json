@@ -1,0 +1,33 @@
+{
+ "name": "giantant",
+ "url": "https://giantant.com",
+ "action": "scroll",
+ "at": "2026-12-14T18:32:09.467Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 1002,
+ "sticky": [],
+ "endScrollY": 102,
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": []
+ }
+}

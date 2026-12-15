@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footer A: End card (lab)</title>
+<link rel="stylesheet" href="../lab-base.css">
+<style>
+/* ===== Direction A: "End card". Light editorial, like a film's last card: the line, the two ways to talk, the
+   credits, and the mark set large as the closing object. Its halves arrive along the cut once; it is also the
+   way back to the top. ===== */
+.stub{min-height:70vh;display:grid;place-items:center;color:var(--muted);font:13px/1.5 var(--f-mono);text-align:center;padding:0 20px}
+.ft{background:var(--paper);border-top:1px solid var(--line);padding:128px 0 0;overflow:hidden}
+.close{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+.close h2{grid-column:1/9;font:600 clamp(2.75rem,1.6rem + 4.9vw,6rem)/.98 var(--f-display);letter-spacing:-.015em;max-width:12ch}
+.close .act{grid-column:9/13;display:grid;gap:20px}
+.close .act p{color:var(--muted);max-width:34ch}
+.close .btns{display:flex;flex-wrap:wrap;gap:10px}
+
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:96px;padding-top:32px;border-top:1px solid var(--line)}
+.cols h3{font:600 15px/1.2 var(--f-text);color:var(--muted);margin-bottom:16px}
+.c-mail{grid-column:1/6}
+.c-svc{grid-column:6/9}
+.c-pages{grid-column:9/11}
+.c-else{grid-column:11/13}
+.cols ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.cols li a{display:inline-flex;align-items:center;min-height:36px;font:500 16px/1.3 var(--f-text);text-decoration:none}
+.cols .ext{width:10px;height:10px;margin-left:6px;transition:transform var(--dur-hover) var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.cols a:hover .ext{transform:translate(2px,-2px)}}
+
+/* copy email: the address is a mailto link; the button copies it and says so only when the clipboard agreed */
+.copy{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px}
+.copy .addr{font:500 clamp(1.25rem,1rem + 1vw,1.75rem)/1.2 var(--f-text);letter-spacing:-.01em;text-decoration:none;overflow-wrap:anywhere}
+.copy-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;min-width:96px;padding:0 14px;border:0;border-radius:var(--r-btn);
+  background:var(--white);box-shadow:inset 0 0 0 1px var(--line);font:600 14px/1 var(--f-text);cursor:pointer;overflow:hidden;
+  transition:transform var(--dur-press) var(--ease-out),box-shadow var(--dur-hover) var(--ease-out),background var(--dur-state) var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.copy-btn:hover{box-shadow:inset 0 0 0 1px var(--ink)}}
+.copy-btn:active{transform:scale(.97)}
+.copy-btn [data-label]{display:inline-block}
+.copy-btn .tick{width:14px;height:14px;display:none;stroke-dasharray:20;stroke-dashoffset:20}
+.copy-btn[data-state="copied"]{background:var(--cut-tint);box-shadow:inset 0 0 0 1px var(--cut-tint)}
+.copy-btn[data-state="copied"] .tick{display:block;animation:draw var(--dur-state) var(--ease-out) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.copy .msg{flex-basis:100%;min-height:20px;font:13px/1.5 var(--f-mono);color:var(--muted)}
+
+/* the closing object */
+.end{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:32px;margin-top:96px}
+.markbtn{display:block;background:none;border:0;padding:0;cursor:pointer;border-radius:var(--r-card);color:var(--ink);transition:transform var(--dur-press) var(--ease-out)}
+.markbtn .mark{height:clamp(200px,24vw,340px);width:auto;margin-bottom:-6px}
+.markbtn:active{transform:scale(.985)}
+.markbtn .hu{transition:transform 900ms var(--ease-cut),opacity 300ms var(--ease-out)}
+.markbtn .hl{transition:transform 900ms var(--ease-cut),opacity 300ms var(--ease-out)}
+/* before the entrance: the halves wait off the frame, apart along the cut (hidden, so nothing is seen waiting) */
+.js .end:not(.is-in) .markbtn .hu{transform:translate(18.5px,-33px);opacity:0}
+.js .end:not(.is-in) .markbtn .hl{transform:translate(-18.5px,33px);opacity:0}
+.end.is-done .markbtn .hu,.end.is-done .markbtn .hl{transition:transform var(--dur-polite) var(--ease-cut)}
+@media (hover:hover) and (pointer:fine){
+  .end.is-done .markbtn:hover .hu{transform:translate(-2.7px,4.8px)}
+  .end.is-done .markbtn:hover .hl{transform:translate(2.7px,-4.8px)}
+}
+.end.is-done .markbtn:focus-visible .hu,.end.is-done .markbtn.is-tapped .hu{transform:translate(-2.7px,4.8px)}
+.end.is-done .markbtn:focus-visible .hl,.end.is-done .markbtn.is-tapped .hl{transform:translate(2.7px,-4.8px)}
+.base{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;padding-bottom:32px;font-size:15px;color:var(--muted)}
+.base .word{display:block;font:700 clamp(1.75rem,1.2rem + 1.6vw,2.5rem)/1 var(--f-display);letter-spacing:-.01em;color:var(--ink);margin-bottom:14px}
+.base nav{display:flex;gap:24px}
+.base a{text-decoration:none;color:var(--ink);font-weight:500}
+.top{display:inline-flex;align-items:center;gap:8px}
+.top svg{width:12px;height:12px;transition:transform var(--dur-hover) var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.top:hover svg,.markbtn:hover ~ .base .top svg{transform:translateY(-4px)}}
+
+@media (max-width:900px){
+  .ft{padding-top:80px}
+  .close{grid-template-columns:1fr}
+  .close h2,.close .act{grid-column:1/-1}
+  .close .btns .btn{flex:1 1 100%;justify-content:center;height:48px}
+  .cols{grid-template-columns:1fr 1fr;gap:32px 20px;margin-top:64px}
+  .c-mail{grid-column:1/-1}
+  .c-svc,.c-pages{grid-column:auto}
+  .c-else{grid-column:1/-1}
+  .c-else ul{grid-auto-flow:column;justify-content:start;gap:24px}
+  .end{grid-template-columns:1fr;gap:24px;margin-top:64px}
+  .base{padding-bottom:24px}
+}
+@media (prefers-reduced-motion:reduce){.end:not(.is-in) .markbtn .hu,.end:not(.is-in) .markbtn .hl{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main class="stub"><p>Page content above the footer (lab stub). Scroll down.</p></main>
+
+<footer class="ft">
+  <div class="wrap">
+    <section class="close" aria-labelledby="ft-h">
+      <h2 id="ft-h">Tell me what your page needs.</h2>
+      <div class="act">
+        <p>WhatsApp is the quickest way to reach me. The project form takes two minutes.</p>
+        <div class="btns">
+          <a class="btn" href="https://wa.me/923204138296?text=Hi%20Samra%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20my%20page.">Message on WhatsApp <svg class="arr" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <a class="btn btn-line" href="#contact">Start a project</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="cols">
+      <div class="c-mail">
+        <h3>Email</h3>
+        <div class="copy">
+          <a class="addr ul" href="mailto:samra29810@gmail.com" data-email>samra29810@gmail.com</a>
+          <button class="copy-btn" type="button" data-copy="samra29810@gmail.com" aria-label="Copy email address"><svg class="tick" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.2 3L12 3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-label>Copy</span></button>
+          <span class="msg" data-status aria-live="polite"></span>
+        </div>
+      </div>
+      <nav class="c-svc" aria-label="Services">
+        <h3>Services</h3>
+        <ul>
+          <li><a class="ul" href="#services/digital-marketing">Digital marketing &amp; Meta ads</a></li>
+          <li><a class="ul" href="#services/video-editing">Video editing &amp; reels</a></li>
+          <li><a class="ul" href="#services/content-writing">Content writing</a></li>
+          <li><a class="ul" href="#services/social-media">Social media management</a></li>
+          <li><a class="ul" href="#services/graphic-design">Graphic design</a></li>
+        </ul>
+      </nav>
+      <nav class="c-pages" aria-label="Pages">
+        <h3>Pages</h3>
+        <ul>
+          <li><a class="ul" href="#home">Home</a></li>
+          <li><a class="ul" href="#work">Work</a></li>
+          <li><a class="ul" href="#pricing">Pricing</a></li>
+          <li><a class="ul" href="#about">About</a></li>
+          <li><a class="ul" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="c-else">
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a class="ul" href="https://www.linkedin.com/in/samra-arshad-bb190839b" target="_blank" rel="noopener">LinkedIn<svg class="ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8l6-6M3 2h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a class="ul" href="https://wa.me/923204138296">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="end" id="end">
+      <button class="markbtn" type="button" id="markbtn" aria-label="Back to top" data-tap>
+        <svg class="mark" viewBox="-8 -8 106 176" aria-hidden="true"><defs><clipPath id="fe"><rect width="90" height="160" rx="12"/></clipPath></defs><g class="hu"><polygon points="0,0 90,0 90,40 41.25,40 30,60 54.05,60 31.55,100 0,100" fill="currentColor" clip-path="url(#fe)"/></g><g class="hl"><polygon points="90,160 0,160 0,120 48.75,120 60,100 35.95,100 58.45,60 90,60" fill="var(--cut)" clip-path="url(#fe)"/></g></svg>
+      </button>
+      <div class="base">
+        <div>
+          <span class="word">Samra Arshad</span>
+          <span>Digital marketing, reels and content. &copy; 2026 Samra Arshad</span>
+        </div>
+        <nav aria-label="Legal and top">
+          <a class="ul" href="#privacy">Privacy</a>
+          <a class="ul top" href="#top" id="toplink">Back to top <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11V1M2 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../lab.js"></script>
+<script>
+Lab.tapStates();
+document.querySelectorAll(".copy-btn").forEach(Lab.copyEmail);
+const end = document.getElementById("end");
+Lab.onView(end, () => { end.classList.add("is-in"); setTimeout(() => end.classList.add("is-done"), Lab.rm() ? 0 : 950); });
+const toTop = (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: Lab.rm() ? "auto" : "smooth" }); document.querySelector(".stub").setAttribute("tabindex", "-1"); document.querySelector(".stub").focus({ preventScroll: true }); };
+document.getElementById("markbtn").addEventListener("click", toTop);
+document.getElementById("toplink").addEventListener("click", toTop);
+</script>
+</body>
+</html>

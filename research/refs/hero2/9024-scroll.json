@@ -1,0 +1,34 @@
+{
+ "name": "9024",
+ "url": "https://9024.media",
+ "action": "scroll",
+ "at": "2026-12-14T20:54:46.003Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "full Chromium, new headless, GPU",
+ "notes": [
+  "goto: page.goto: net::ERR_NAME_NOT_RESOLVED at https://9024.media/",
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": null,
+ "docHeight": 900,
+ "sticky": [],
+ "endScrollY": 0,
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": []
+ }
+}

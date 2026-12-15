@@ -1,0 +1,17 @@
+{
+ "name": "cuberto-phone",
+ "url": "https://cuberto.com",
+ "action": "tap=.menu-burger, button[aria-label*=menu i], text=Menu",
+ "at": "2026-12-14T20:26:56.036Z",
+ "viewport": [
+  390,
+  844
+ ],
+ "phone": true,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [],
+ "status": 200,
+ "error": "locator.all: Unexpected token \"=\" while parsing css selector \".menu-burger, button[aria-label*=menu i], text=Menu\". Did you mean to CSS.escape it?"
+}

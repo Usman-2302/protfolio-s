@@ -1,0 +1,48 @@
+{
+ "name": "siteofsites",
+ "url": "https://www.siteofsites.co",
+ "action": "scroll",
+ "at": "2026-12-14T18:36:51.962Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 6550,
+ "sticky": [
+  {
+   "el": "button#comp-lq220twj_r_comp-kkmqi5tc.comp-lq220twj_r_comp-kkmqi5tc.wixui-vector-image",
+   "top": "0px",
+   "size": [
+    20,
+    20
+   ],
+   "pageY": 40,
+   "travelPx": 880,
+   "travelScreens": 0.98
+  }
+ ],
+ "endScrollY": 5650,
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "generator": "Wix.com Website Builder",
+  "inBundles": [
+   "gsap"
+  ]
+ }
+}

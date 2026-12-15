@@ -1,0 +1,70 @@
+{
+ "name": "pentagram",
+ "url": "https://www.pentagram.com",
+ "action": "scroll",
+ "at": "2026-12-14T18:38:08.108Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 25390,
+ "sticky": [
+  {
+   "el": "button.btn.sticky.-top-8",
+   "top": "-8px",
+   "size": [
+    34,
+    34
+   ],
+   "pageY": 48,
+   "travelPx": 2666,
+   "travelScreens": 2.96
+  },
+  {
+   "el": "button.btn.sticky.-top-8",
+   "top": "-8px",
+   "size": [
+    34,
+    34
+   ],
+   "pageY": 48,
+   "travelPx": 975,
+   "travelScreens": 1.08
+  },
+  {
+   "el": "button.btn.sticky.-top-8",
+   "top": "-8px",
+   "size": [
+    34,
+    34
+   ],
+   "pageY": 48,
+   "travelPx": 1309,
+   "travelScreens": 1.45
+  }
+ ],
+ "endScrollY": 24793,
+ "stack": {
+  "gsap": true,
+  "gsapVersion": "3.12.7",
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": [
+   "gsap"
+  ]
+ }
+}

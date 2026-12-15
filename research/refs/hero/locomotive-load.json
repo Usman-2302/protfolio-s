@@ -1,0 +1,67 @@
+{
+ "name": "locomotive",
+ "url": "https://locomotive.ca",
+ "action": "load",
+ "at": "2026-12-14T20:16:31.695Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "times are ms after navigation start, on this machine and connection",
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "paint": {
+  "fcp": 2228,
+  "domContentLoaded": 4505,
+  "load": 10077
+ },
+ "covers": [
+  {
+   "el": "div#preloader.c-preloader",
+   "shown": 2190,
+   "gone": null,
+   "bg": "rgb(0, 0, 0)",
+   "z": "9999"
+  },
+  {
+   "el": "div.c-home-hero_background",
+   "shown": 8872,
+   "gone": null,
+   "bg": "rgba(0, 0, 0, 0)",
+   "z": "-1"
+  }
+ ],
+ "stack": {
+  "gsap": false,
+  "lenis": true,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 2,
+  "inBundles": [
+   "gsap",
+   "lenis",
+   "three",
+   "barba"
+  ]
+ },
+ "film": {
+  "framesCaught": 62,
+  "sheetOffsets": [
+   "0ms",
+   "2992ms",
+   "3459ms",
+   "5659ms",
+   "7742ms"
+  ]
+ }
+}

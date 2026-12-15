@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Samra Arshad · Brand kit v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=melodrama@400,500,600,700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="board.css">
+<style>
+:root{
+  --bg:#F4F5F7; --surface:#FFFFFF; --ink:#0E0F12; --mute:#5D626C; --line:#E2E4E8;
+  --acc:#D9381E; --acc-on-ink:#FF5A3C;
+  --f-display:'Melodrama',Georgia,serif; --f-text:'Switzer',system-ui,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
+  --w-display:600; --tr-display:-0.015em; --r-card:10px; --r-frame:10px; --r-btn:8px;
+  --angle:29.36deg; /* the 9:16 frame's diagonal, from vertical */
+  --ease-cut:cubic-bezier(.7,0,.2,1);
+}
+.wm{font-family:var(--f-display);font-weight:700;letter-spacing:-.01em;line-height:1}
+::selection{background:var(--acc);color:#fff}
+/* mark motion: the halves arrive along the cut from opposite ends and settle, slipped */
+.mk .ul{animation:slipU .9s var(--ease-cut) .2s both}
+.mk .lr{animation:slipL .9s var(--ease-cut) .2s both}
+@keyframes slipU{from{transform:translate(-14px,25px);opacity:0}35%{opacity:1}to{transform:translate(-1.08px,1.92px)}}
+@keyframes slipL{from{transform:translate(14px,-25px);opacity:0}35%{opacity:1}to{transform:translate(1.08px,-1.92px)}}
+.hover-demo .ul,.hover-demo .lr{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.hover-demo:hover .ul{transform:translate(-2.7px,4.8px)}.hover-demo:hover .lr{transform:translate(2.7px,-4.8px)}
+.replay{margin-top:8px;background:none;border:1px solid var(--line);border-radius:var(--r-btn);height:36px;padding:0 14px;font:500 14px var(--f-text);cursor:pointer;color:var(--ink)}
+.replay:hover{border-color:var(--ink)}
+/* graphic language */
+.divider{height:56px;position:relative}
+.divider::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.divider::after{content:"";position:absolute;left:50%;top:0;width:2px;height:100%;background:var(--acc);transform:rotate(var(--angle))}
+.cutlink{font:600 22px var(--f-text);text-decoration:none;color:var(--ink);position:relative;display:inline-block;padding-bottom:6px}
+.cutlink::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--acc);transform:scaleX(0) skewX(calc(var(--angle) * -1));transform-origin:right;transition:transform .35s var(--ease-cut)}
+.cutlink:hover::after,.cutlink:focus-visible::after{transform:scaleX(1) skewX(calc(var(--angle) * -1));transform-origin:left}
+.cutimg{position:relative;aspect-ratio:4/5;border-radius:var(--r-frame);overflow:hidden;cursor:pointer;background:var(--ink)}
+.cutimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease-cut)}
+.cutimg .a{clip-path:polygon(0 0,72% 0,28% 100%,0 100%)}
+.cutimg .b{clip-path:polygon(72% 0,100% 0,100% 100%,28% 100%)}
+.cutimg:hover .a{transform:translate(-6px,10px)}.cutimg:hover .b{transform:translate(6px,-10px)}
+.wipe{position:relative;aspect-ratio:16/10;border-radius:var(--r-frame);overflow:hidden;background:#fff;border:1px solid var(--line)}
+.wipe .pg{position:absolute;inset:0;display:grid;place-items:center;font:760 40px var(--f-display);font-stretch:118%}
+.wipe .p2{background:var(--ink);color:var(--bg);clip-path:polygon(130% 0,130% 0,100% 100%,100% 100%);animation:wipe 3.2s var(--ease-cut) infinite}
+@keyframes wipe{0%,15%{clip-path:polygon(130% 0,130% 0,100% 100%,100% 100%)}45%,70%{clip-path:polygon(-30% 0,130% 0,100% 100%,-60% 100%)}100%{clip-path:polygon(-30% 0,-30% 0,-60% 100%,-60% 100%)}}
+.wipe .p2 i{position:absolute;inset:0}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="fr"><rect width="90" height="160" rx="12"/></clipPath>
+  <!-- full mark: two halves of a reel frame, slipped along the cut -->
+  <symbol id="mark" viewBox="-8 -8 106 176">
+    <g class="ul" transform="translate(-1.08 1.92)"><g clip-path="url(#fr)"><polygon points="0,0 90,0 90,40 41.25,40 30,60 54.05,60 31.55,100 0,100" fill="currentColor"/></g></g>
+    <g class="lr" transform="translate(1.08 -1.92)"><g clip-path="url(#fr)"><polygon points="90,160 0,160 0,120 48.75,120 60,100 35.95,100 58.45,60 90,60" fill="var(--mark-acc,#D9381E)"/></g></g>
+  </symbol>
+  <!-- small mark, below 24px: halves locked -->
+  <symbol id="markS" viewBox="-6 -6 102 172"><g clip-path="url(#fr)"><polygon points="0,0 90,0 90,40 41.25,40 30,60 54.05,60 31.55,100 0,100" fill="currentColor"/><polygon points="90,160 0,160 0,120 48.75,120 60,100 35.95,100 58.45,60 90,60" fill="var(--mark-acc,#D9381E)"/></g></symbol>
+</defs></svg>
+
+<main>
+<section class="hero"><div class="wrap lock">
+  <svg class="mk inl" width="150" height="239" aria-label="Samra Arshad mark"><use href="#mark"/></svg>
+  <div><div class="wm" style="font-size:clamp(48px,8vw,112px)">Samra Arshad</div>
+  <p class="by" style="margin-top:14px">Digital marketing, reels and content</p></div>
+  <button class="replay" onclick="document.querySelectorAll('.mk').forEach(m=>{m.style.display='none';m.offsetHeight;m.style.display=''})">Replay the cut</button>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><div><h2>The mark</h2><p class="lede">A reel frame cut into an S, its two halves slipped along the cut. One shape, one angle, two colours.</p></div></div>
+  <div class="grid g3">
+    <div class="card"><h3 style="font-size:22px">S for Samra</h3><p class="note">Two slots leave an S inside a 9:16 frame: the person inside the format she works in.</p></div>
+    <div class="card"><h3 style="font-size:22px">The cut</h3><p class="note">The S splits through its middle on a diagonal. The halves slip along it, the way two clips slide at an edit point: ink before, red after.</p></div>
+    <div class="card"><h3 style="font-size:22px">One angle: 29.4°</h3><p class="note">The diagonal of a 9:16 frame. The cut, the slot ends and every slanted edge in the brand use it, so it all belongs together.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><h2>Construction</h2></div>
+  <div class="grid g2">
+    <div class="card center">
+      <svg width="300" height="420" viewBox="-34 -18 156 200" aria-hidden="true" style="color:#0E0F12">
+        <rect width="90" height="160" rx="12" fill="none" stroke="#C9CDD3" stroke-width=".6"/>
+                <g stroke="#C9CDD3" stroke-width=".5" stroke-dasharray="2 2"><line x1="-24" y1="40" x2="114" y2="40"/><line x1="-24" y1="60" x2="114" y2="60"/><line x1="-24" y1="100" x2="114" y2="100"/><line x1="-24" y1="120" x2="114" y2="120"/><line x1="30" y1="-14" x2="30" y2="174"/><line x1="60" y1="-14" x2="60" y2="174"/></g>
+        <use href="#markS" x="-6" y="-6" width="102" height="172" opacity=".9"/>
+        <g font-family="JetBrains Mono" font-size="6" fill="#5D626C"><text x="-32" y="22">40</text><text x="-32" y="53">20</text><text x="-32" y="83">40</text><text x="-32" y="113">20</text><text x="-32" y="143">40</text><text x="10" y="182">30</text><text x="40" y="182">30</text><text x="70" y="182">30</text><text x="64" y="-8" fill="#D9381E">cut 29.4°</text></g>
+      </svg>
+    </div>
+    <div class="card"><p class="mono" style="line-height:2">Frame 90 × 160 (9:16), corner 12<br>Bars 40 · slots 20 · sides 30<br>Cut through the middle bar at 29.4° (the frame diagonal)<br>Slot ends parallel to the cut<br>Lower half = upper half turned 180°<br>Halves slip 2.2 along the cut, gap 4.4<br>Below 24px: halves locked (small mark)<br>Clear space: 30 all round</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><h2>Lockups</h2></div>
+  <div class="grid g3">
+    <div class="card center"><div style="display:flex;align-items:center;gap:16px"><svg width="36" height="58"><use href="#mark"/></svg><span class="wm" style="font-size:30px;white-space:nowrap">Samra Arshad</span></div></div>
+    <div class="card ink center" style="color:#F4F5F7;--mark-acc:#FF5A3C"><div style="display:grid;justify-items:center;gap:16px"><svg width="46" height="74"><use href="#mark"/></svg><span class="wm" style="font-size:34px">Samra Arshad</span><span style="font-size:13px;opacity:.7">Digital marketing, reels and content</span></div></div>
+    <div class="card acc center" style="color:#fff;--mark-acc:#0E0F12"><svg width="80" height="128"><use href="#mark"/></svg></div>
+  </div>
+  <div class="grid g4" style="margin-top:20px">
+    <div class="card center" style="min-height:170px"><div style="display:flex;gap:22px;align-items:end"><svg width="34" height="54"><use href="#mark"/></svg><svg width="16" height="27"><use href="#markS"/></svg><svg width="10" height="17"><use href="#markS"/></svg></div><p class="note">Full mark · small mark at 27 and 17px</p></div>
+    <div class="card center" style="min-height:170px"><div class="avatar" style="background:#0E0F12;color:#F4F5F7;--mark-acc:#FF5A3C"><svg width="46" height="74"><use href="#mark"/></svg></div><p class="note">Profile picture</p></div>
+    <div class="card center" style="min-height:170px"><div style="display:flex;gap:10px;align-items:center;background:#E9EBEE;border-radius:8px 8px 0 0;padding:8px 14px;font-size:13px"><svg width="10" height="17"><use href="#markS"/></svg>Samra Arshad</div><p class="note">Browser tab</p></div>
+    <div class="card center hover-demo" style="min-height:170px;cursor:pointer"><svg class="inl" width="56" height="89"><use href="#mark"/></svg><p class="note">Hover: the halves slip further</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><div><h2>Graphic language</h2><p class="lede">The cut is the brand's one graphic idea. It underlines, splits pictures and changes pages, always at 29.4°, never as a drawn line.</p></div></div>
+  <div class="grid g3">
+    <div class="card"><div><a class="cutlink" href="#" onclick="return false">See the work</a></div><p class="note">Link hover: the underline arrives slanted, from the cut.</p></div>
+    <div class="cutimg"><img class="a" src="../../_old-site/media/re-dream-home.jpg" alt=""><img class="b" src="../../_old-site/media/re-dream-home.jpg" alt=""></div>
+    <div class="wipe"><div class="pg">Work</div><div class="pg p2">Services</div></div>
+  </div>
+  <div class="grid g3" style="margin-top:8px"><span></span><p class="note">Work card hover: the picture splits on the cut.</p><p class="note">Page change: the next page arrives on the diagonal.</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><div><h2>Colour</h2><p class="lede">Cool and neutral. Cut red is the one event colour: the mark's second half, the call to action, the playhead. Never a background wash.</p></div></div>
+  <div class="grid g4">
+    <div class="sw" style="background:#F4F5F7"><b>Paper</b><span>#F4F5F7 · page ground<br>ink on it 17.6:1</span></div>
+    <div class="sw" style="background:#FFFFFF"><b>White</b><span>#FFFFFF · surfaces, cards</span></div>
+    <div class="sw" style="background:#0E0F12;color:#F4F5F7"><b>Ink</b><span>#0E0F12 · text, dark chapters</span></div>
+    <div class="sw" style="background:#D9381E;color:#fff"><b>Cut red</b><span>#D9381E · white on it 4.6:1<br>#FF5A3C on ink 6.2:1</span></div>
+  </div>
+  <div class="grid g4" style="margin-top:20px">
+    <div class="sw" style="background:#2A2D33;color:#fff;min-height:110px"><b>Graphite</b><span>#2A2D33</span></div>
+    <div class="sw" style="background:#5D626C;color:#fff;min-height:110px"><b>Muted</b><span>#5D626C · 5.6:1 on paper</span></div>
+    <div class="sw" style="background:#E2E4E8;min-height:110px"><b>Line</b><span>#E2E4E8</span></div>
+    <div class="sw" style="background:#FFE9E4;min-height:110px"><b>Cut tint</b><span>#FFE9E4 · selected rows only</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><div><h2>Type</h2><p class="lede">Melodrama for display: high contrast, like a film title or a fashion cover. Switzer for reading and interface: crisp, modern, not office. JetBrains Mono for timecodes. All free for commercial use (Fontshare ITF Free Font License; mono SIL OFL).</p></div></div>
+  <div class="spec-row"><span class="mono">Display · Melodrama 600<br>104 / 1440 · 48 / 390</span><span style="font:600 clamp(48px,7.2vw,104px)/.98 var(--f-display);letter-spacing:-.015em">Reels that stop the scroll</span></div>
+  <div class="spec-row"><span class="mono">Heading · Melodrama 600<br>48 / 1440 · 32 / 390</span><span style="font:600 clamp(32px,3.3vw,48px)/1.05 var(--f-display);letter-spacing:-.01em">Ads that bring messages, not just likes</span></div>
+  <div class="spec-row"><span class="mono">Body · Switzer 400<br>18 / 1440 · 16 / 390</span><span style="font-size:18px;max-width:60ch">Send the raw clips from your phone. They come back as reels with captions, motion text and sound, and the ads behind them run toward one goal: real inquiries.</span></div>
+  <div class="spec-row"><span class="mono">Mono · 400<br>13</span><span class="mono" style="font-size:15px">00:00:14:22 · 9:16 · 1080 × 1920 · Meta Ads Manager</span></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><div><h2>In use</h2><p class="lede">With Samra's real work.</p></div></div>
+  <div class="grid g4">
+    <div class="reel"><img src="../../_old-site/media/re-dream-home.jpg" alt=""><svg class="bug" width="16" height="26" style="--mark-acc:#FF5A3C"><use href="#mark"/></svg><div class="cap">Dream Home</div></div>
+    <div class="reel"><img src="../../_old-site/media/tfq-make-time.jpg" alt=""><svg class="bug" width="16" height="26" style="--mark-acc:#FF5A3C"><use href="#mark"/></svg><div class="cap">Make time for the Quran</div></div>
+    <div style="display:grid;gap:20px;align-content:start;grid-column:span 2">
+      <div class="bc" style="background:#fff"><svg width="24" height="38"><use href="#mark"/></svg><div><div class="wm" style="font-size:22px">Samra Arshad</div><div style="font-size:13px;color:var(--mute)">Digital marketing, reels and content</div></div></div>
+      <div class="bc" style="background:#0E0F12;color:#F4F5F7;--mark-acc:#FF5A3C;flex-direction:row;align-items:center;justify-content:center"><svg width="40" height="64"><use href="#mark"/></svg></div>
+    </div>
+  </div>
+  <div class="nav-mock" style="margin-top:20px"><div style="display:flex;align-items:center;gap:12px"><svg width="18" height="29"><use href="#mark"/></svg><span class="wm" style="font-size:20px">Samra Arshad</span></div><nav><span>Work</span><span>Services</span><span>Pricing</span><span>About</span></nav><a class="btn" href="#" style="background:var(--acc);color:#fff">Start a project</a></div>
+</div></section>
+</main>
+<script>/* animated copies need real nodes: <use> clones cannot be targeted by outer selectors */
+document.querySelectorAll('svg.inl').forEach(svg=>{const u=svg.querySelector('use');const sym=document.querySelector(u.getAttribute('href'));
+svg.setAttribute('viewBox',sym.getAttribute('viewBox'));u.replaceWith(...[...sym.children].map(n=>n.cloneNode(true)));});</script>
+</body></html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zaviya brand: A · Frame S</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="board.css">
+<style>
+:root{
+  --bg:#F4F5F7; --surface:#FFFFFF; --ink:#0E0F12; --mute:#5D626C; --line:#E2E4E8;
+  --acc:#D9381E; --acc-on-ink:#FF5A3C; --graphite:#2A2D33;
+  --f-display:'Archivo',system-ui,sans-serif; --f-text:'Archivo',system-ui,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
+  --w-display:760; --tr-display:-0.02em;
+  --r-card:10px; --r-frame:10px; --r-btn:8px;
+}
+h1,h2,h3,.wm,.reel .cap{font-stretch:118%}
+.wm{font-family:var(--f-display);font-weight:780;letter-spacing:-.025em;line-height:1}
+::selection{background:var(--acc);color:#fff}
+/* mark motion: the cut. Halves arrive from above and below and lock on the seam */
+.mk .t{animation:inTop 1.1s cubic-bezier(.7,0,.2,1) .15s both}
+.mk .b{animation:inBot 1.1s cubic-bezier(.7,0,.2,1) .15s both}
+@keyframes inTop{from{transform:translateY(-34px);opacity:0}40%{opacity:1}to{transform:none}}
+@keyframes inBot{from{transform:translateY(34px);opacity:0}40%{opacity:1}to{transform:none}}
+.replay{margin-top:8px;background:none;border:1px solid var(--line);border-radius:var(--r-btn);height:36px;padding:0 14px;font:500 14px var(--f-text);cursor:pointer;color:var(--ink)}
+.replay:hover{border-color:var(--ink)}
+.hover-demo{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.hover-demo .t,.hover-demo .b{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.hover-demo:hover .t{transform:translate(-4px,-3px)}.hover-demo:hover .b{transform:translate(4px,3px)}
+.construct line{stroke:var(--acc);stroke-width:.6;stroke-dasharray:2 2}
+.construct text{font:6px var(--f-mono);fill:var(--mute)}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="frA"><rect width="90" height="160" rx="12"/></clipPath>
+  <symbol id="markA" viewBox="-4 -4 98 168"><g clip-path="url(#frA)">
+    <polygon class="t" points="0,0 90,0 90,40 30,40 30,60 53.8,60 31.8,100 0,100" fill="currentColor"/>
+    <polygon class="b" points="90,160 0,160 0,120 60,120 60,100 36.2,100 58.2,60 90,60" fill="var(--mark-acc,#D9381E)"/></g></symbol>
+</defs></svg>
+
+<main>
+<section class="hero"><div class="wrap lock">
+  <svg class="mk inl" width="132" height="226" aria-label="Zaviya mark"><use href="#markA"/></svg>
+  <div><div class="wm" style="font-size:clamp(56px,9vw,120px)">Zaviya</div>
+  <p class="by">by Samra Arshad · Digital marketing, reels and words</p></div>
+  <button class="replay" onclick="document.querySelectorAll('.mk').forEach(m=>{m.style.display='none';m.offsetHeight;m.style.display=''})">Replay the cut</button>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><div><h2>A · Frame S</h2><p class="lede">A 9:16 reel frame, cut into an S. Three meanings in one shape, readable at 16px.</p></div></div>
+  <div class="grid g3">
+    <div class="card"><h3 style="font-size:22px">S for Samra</h3><p class="note">Two slots cut into the frame leave an S. The person is inside the studio's mark.</p></div>
+    <div class="card"><h3 style="font-size:22px">The reel frame</h3><p class="note">The outline is a phone-size 9:16 frame with 12px corners: where all her work lives.</p></div>
+    <div class="card"><h3 style="font-size:22px">The cut, at an angle</h3><p class="note">Two identical halves meet on a diagonal seam: an edit cut, the stroke of a Z, and the zaviya (angle) itself.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><h2>Construction</h2></div>
+  <div class="grid g2">
+    <div class="card center">
+      <svg class="construct" width="300" height="440" viewBox="-30 -14 150 188" aria-hidden="true">
+        <rect width="90" height="160" rx="12" fill="none" stroke="#C9CDD3" stroke-width=".6"/>
+        <polygon points="0,0 90,0 90,40 30,40 30,60 53.8,60 31.8,100 0,100" fill="#0E0F12" opacity=".9"/>
+        <polygon points="90,160 0,160 0,120 60,120 60,100 36.2,100 58.2,60 90,60" fill="#D9381E" opacity=".9"/>
+        <line x1="-20" y1="40" x2="110" y2="40"/><line x1="-20" y1="60" x2="110" y2="60"/><line x1="-20" y1="100" x2="110" y2="100"/><line x1="-20" y1="120" x2="110" y2="120"/>
+        <line x1="30" y1="-10" x2="30" y2="170"/><line x1="60" y1="-10" x2="60" y2="170"/>
+        <text x="-28" y="22">40</text><text x="-28" y="53">20</text><text x="-28" y="83">40</text><text x="-28" y="113">20</text><text x="-28" y="143">40</text>
+        <text x="10" y="172">30</text><text x="40" y="172">30</text><text x="70" y="172">30</text>
+      </svg>
+    </div>
+    <div class="card"><p class="mono" style="line-height:2">Frame 90 × 160 (9:16), corner 12<br>Bars 40 · slots 20 · sides 30<br>Seam 22° off vertical, gap 4.4<br>Lower half = upper half turned 180°<br>Clear space = one side width (30) all round<br>Smallest size: 12px tall on screen, 6mm in print</p>
+      <p class="note" style="margin-top:24px">Built on a 10-unit grid so it can be rebuilt exactly, animated per half, and used as a window for video.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><h2>Lockups</h2></div>
+  <div class="grid g3">
+    <div class="card center"><div style="display:flex;align-items:center;gap:16px"><svg width="34" height="58"><use href="#markA"/></svg><span class="wm" style="font-size:48px">Zaviya</span></div></div>
+    <div class="card ink center" style="--mark-acc:#FF5A3C"><div style="display:grid;justify-items:center;gap:14px"><svg width="40" height="68"><use href="#markA"/></svg><span class="wm" style="font-size:40px">Zaviya</span><span style="font-size:13px;opacity:.7">by Samra Arshad</span></div></div>
+    <div class="card acc center" style="--mark-acc:#0E0F12"><svg width="70" height="120" style="color:#fff"><use href="#markA"/></svg></div>
+  </div>
+  <div class="grid g4" style="margin-top:20px">
+    <div class="card center" style="min-height:160px"><div style="display:flex;gap:22px;align-items:end"><svg width="28" height="48"><use href="#markA"/></svg><svg width="16" height="27"><use href="#markA"/></svg><svg width="10" height="17"><use href="#markA"/></svg></div><p class="note">48 · 27 · 17px</p></div>
+    <div class="card center" style="min-height:160px"><div class="avatar" style="background:#0E0F12;--mark-acc:#FF5A3C;color:#fff"><svg width="40" height="68"><use href="#markA"/></svg></div><p class="note">Profile picture</p></div>
+    <div class="card center" style="min-height:160px"><div style="display:flex;gap:10px;align-items:center;background:#E9EBEE;border-radius:8px 8px 0 0;padding:8px 14px;font-size:13px"><svg width="9" height="16"><use href="#markA"/></svg>Zaviya · Reels &amp; ads</div><p class="note">Browser tab</p></div>
+    <div class="card center hover-demo" style="min-height:160px;cursor:pointer"><svg class="inl" width="50" height="86"><use href="#markA"/></svg><p class="note">Hover: the halves part on the seam</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><div><h2>Colour</h2><p class="lede">Cool and neutral. Cut red is the brand's one event colour: the cut, the call to action, the playhead. Never a background wash.</p></div></div>
+  <div class="grid g4">
+    <div class="sw" style="background:#F4F5F7"><b>Paper</b><span>#F4F5F7 · page ground<br>ink on it 17.6:1</span></div>
+    <div class="sw" style="background:#FFFFFF"><b>White</b><span>#FFFFFF · surfaces, cards</span></div>
+    <div class="sw" style="background:#0E0F12;color:#F4F5F7"><b>Ink</b><span>#0E0F12 · text, dark chapters</span></div>
+    <div class="sw" style="background:#D9381E;color:#fff"><b>Cut red</b><span>#D9381E · white on it 4.6:1<br>#FF5A3C on ink</span></div>
+  </div>
+  <div class="grid g4" style="margin-top:20px">
+    <div class="sw" style="background:#2A2D33;color:#fff;min-height:110px"><b>Graphite</b><span>#2A2D33</span></div>
+    <div class="sw" style="background:#5D626C;color:#fff;min-height:110px"><b>Muted</b><span>#5D626C · 5.6:1 on paper</span></div>
+    <div class="sw" style="background:#E2E4E8;min-height:110px"><b>Line</b><span>#E2E4E8</span></div>
+    <div class="sw" style="background:#FFE9E4;min-height:110px"><b>Cut tint</b><span>#FFE9E4 · selected rows only</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><div><h2>Type</h2><p class="lede">One family, Archivo (free, SIL OFL), on its width axis: wide and heavy for titles like a film's opening card, normal width for reading. JetBrains Mono for timecodes and specs.</p></div></div>
+  <div class="spec-row"><span class="mono">Display · 118% wide · 760<br>96 / 1440 · 44 / 390</span><span style="font:760 clamp(44px,6.6vw,96px)/1 var(--f-display);font-stretch:118%;letter-spacing:-.025em">Reels that stop the scroll</span></div>
+  <div class="spec-row"><span class="mono">Heading · 112% · 680<br>40 / 1440 · 28 / 390</span><span style="font:680 clamp(28px,2.8vw,40px)/1.1 var(--f-display);font-stretch:112%;letter-spacing:-.02em">Ads that bring messages, not just likes</span></div>
+  <div class="spec-row"><span class="mono">Body · 100% · 400<br>18 / 1440 · 16 / 390</span><span style="font-size:18px;max-width:60ch">Send the raw clips from your phone. They come back as reels with captions, motion text and sound, and the ads behind them run toward one goal: real inquiries.</span></div>
+  <div class="spec-row"><span class="mono">Mono · 400<br>13</span><span class="mono" style="font-size:15px">00:00:14:22 · 9:16 · 1080 × 1920 · Meta Ads Manager</span></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><div><h2>In use</h2><p class="lede">With Samra's real work. The mark sits on her reels as a small watermark; titles use the wide display cut.</p></div></div>
+  <div class="grid g4">
+    <div class="reel" style="--mark-acc:#FF5A3C"><img src="../../_old-site/media/re-dream-home.jpg" alt=""><svg class="bug" width="14" height="24"><use href="#markA"/></svg><div class="cap">Dream Home</div></div>
+    <div class="reel" style="--mark-acc:#FF5A3C"><img src="../../_old-site/media/tfq-make-time.jpg" alt=""><svg class="bug" width="14" height="24"><use href="#markA"/></svg><div class="cap">Make time for the Quran</div></div>
+    <div style="display:grid;gap:20px;align-content:start;grid-column:span 2">
+      <div class="bc" style="background:#fff"><svg width="22" height="38"><use href="#markA"/></svg><div><div class="wm" style="font-size:22px">Samra Arshad</div><div style="font-size:13px;color:var(--mute)">Zaviya · Digital marketing, reels and words</div></div></div>
+      <div class="bc" style="background:#0E0F12;color:#F4F5F7;--mark-acc:#FF5A3C;flex-direction:row;align-items:center;justify-content:center"><svg width="34" height="58"><use href="#markA"/></svg></div>
+    </div>
+  </div>
+  <div class="nav-mock" style="margin-top:20px"><div style="display:flex;align-items:center;gap:12px"><svg width="16" height="27"><use href="#markA"/></svg><span class="wm" style="font-size:22px">Zaviya</span></div><nav><span>Work</span><span>Services</span><span>Pricing</span><span>About</span></nav><a class="btn" href="#" style="background:var(--acc);color:#fff">Start a project</a></div>
+</div></section>
+</main>
+<script>/* animated copies need real nodes: <use> clones cannot be targeted by outer selectors */
+document.querySelectorAll('svg.inl').forEach(svg=>{const u=svg.querySelector('use');const sym=document.querySelector(u.getAttribute('href'));
+svg.setAttribute('viewBox',sym.getAttribute('viewBox'));u.replaceWith(...[...sym.children].map(n=>n.cloneNode(true)));});</script>
+</body></html>

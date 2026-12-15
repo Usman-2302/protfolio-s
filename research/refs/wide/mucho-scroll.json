@@ -1,0 +1,34 @@
+{
+ "name": "mucho",
+ "url": "https://mucho.ws",
+ "action": "scroll",
+ "at": "2026-12-14T18:39:16.899Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "goto: page.goto: Timeout 45000ms exceeded.",
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": null,
+ "docHeight": 900,
+ "sticky": [],
+ "endScrollY": 0,
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": []
+ }
+}

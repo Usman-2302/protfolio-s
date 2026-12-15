@@ -1,0 +1,56 @@
+{
+ "name": "cuberto",
+ "url": "https://cuberto.com",
+ "action": "load",
+ "at": "2026-12-14T20:11:16.123Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "times are ms after navigation start, on this machine and connection",
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "paint": {
+  "fcp": 2300,
+  "domContentLoaded": 0,
+  "load": 0
+ },
+ "covers": [
+  {
+   "el": "div.Loader",
+   "shown": 1918,
+   "gone": null,
+   "bg": "rgba(0, 0, 0, 0)",
+   "z": "999"
+  }
+ ],
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": [
+   "gsap",
+   "lenis"
+  ]
+ },
+ "film": {
+  "framesCaught": 3,
+  "sheetOffsets": [
+   "0ms",
+   "2272ms",
+   "3405ms"
+  ]
+ }
+}

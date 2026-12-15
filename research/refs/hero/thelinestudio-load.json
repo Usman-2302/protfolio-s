@@ -1,0 +1,55 @@
+{
+ "name": "thelinestudio",
+ "url": "https://thelinestudio.com",
+ "action": "load",
+ "at": "2026-12-14T20:08:35.587Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "times are ms after navigation start, on this machine and connection",
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "paint": {
+  "fcp": null,
+  "domContentLoaded": 0,
+  "load": 0
+ },
+ "covers": [
+  {
+   "el": "div.preloader--home.preloader",
+   "shown": 4005,
+   "gone": null,
+   "bg": "rgba(0, 0, 0, 0)",
+   "z": "500"
+  }
+ ],
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": [
+   "lenis",
+   "gsap"
+  ]
+ },
+ "film": {
+  "framesCaught": 2,
+  "sheetOffsets": [
+   "9ms",
+   "59ms"
+  ]
+ }
+}

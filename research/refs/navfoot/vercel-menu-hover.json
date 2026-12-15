@@ -1,0 +1,47 @@
+{
+ "name": "vercel-menu",
+ "url": "https://vercel.com",
+ "action": "hover=text=Products",
+ "at": "2026-12-14T21:00:14.830Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "target": {
+  "selector": "text=Products",
+  "matches": 2,
+  "usedVisible": true
+ },
+ "record": {
+  "timedFromAction": true,
+  "frames": 106,
+  "anims": [],
+  "samples": {}
+ },
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": true,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": []
+ },
+ "film": {
+  "framesCaught": 1,
+  "sheetOffsets": [
+   "0ms"
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+[
+ {"name":"linear-menu","url":"https://linear.app","action":"hover=text=Product"},
+ {"name":"vercel-menu","url":"https://vercel.com","action":"hover=text=Products"},
+ {"name":"loco-nav","url":"https://locomotive.ca/en","action":"hover=text=Work"},
+ {"name":"basic-nav","url":"https://www.basicagency.com","action":"hover=header a >> nth=1"}
+]

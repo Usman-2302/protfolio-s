@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zaviya brand: B · Keyframe S</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="board.css">
+<style>
+:root{
+  --bg:#F4F5F7; --surface:#FFFFFF; --ink:#0E0F12; --mute:#5D626C; --line:#E2E4E8;
+  --acc:#2F45FF; --acc-on-ink:#7C88FF;
+  --f-display:'Instrument Serif',Georgia,serif; --f-text:'Geist',system-ui,sans-serif; --f-mono:'Geist Mono',ui-monospace,monospace;
+  --w-display:400; --tr-display:-0.01em;
+  --r-card:10px; --r-frame:10px; --r-btn:8px;
+}
+.wm{font-family:var(--f-display);font-weight:400;letter-spacing:-.015em;line-height:1}
+::selection{background:var(--acc);color:#fff}
+/* mark motion: drawn like a motion path. Curve draws, keyframes land, handles settle */
+.mk .curve{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s cubic-bezier(.65,0,.35,1) .2s forwards}
+.mk .k{transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.3,1.4,.5,1) both}
+.mk .k1{animation-delay:.1s}.mk .k2{animation-delay:1.25s}
+.mk .h{opacity:0;animation:fade .5s ease 1.4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(0) rotate(45deg)}to{transform:scale(1) rotate(45deg)}}
+@keyframes fade{to{opacity:.6}}
+.replay{margin-top:8px;background:none;border:1px solid var(--line);border-radius:var(--r-btn);height:36px;padding:0 14px;font:500 14px var(--f-text);cursor:pointer;color:var(--ink)}
+.replay:hover{border-color:var(--ink)}
+.hover-demo .k{transform-box:fill-box;transform-origin:center;transform:rotate(45deg);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.hover-demo:hover .k{transform:rotate(135deg) scale(1.15)}
+.hover-demo .curve{transition:stroke-width .3s}
+.construct line{stroke:var(--acc);stroke-width:.6;stroke-dasharray:2 2}
+.construct text{font:6px var(--f-mono);fill:var(--mute)}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="markB" viewBox="4 4 112 122">
+    <g class="h" stroke="currentColor" stroke-width="1.6" opacity=".6"><line x1="92" y1="20" x2="40" y2="20"/><line x1="28" y1="110" x2="80" y2="110"/>
+      <circle cx="40" cy="20" r="3.4" fill="var(--bg)"/><circle cx="80" cy="110" r="3.4" fill="var(--bg)"/></g>
+    <path class="curve" pathLength="1" d="M92,20 C-14,20 134,110 28,110" fill="none" stroke="currentColor" stroke-width="13"/>
+    <rect class="k k1" x="84" y="12" width="16" height="16" fill="var(--mark-acc,#2F45FF)" transform="rotate(45 92 20)"/>
+    <rect class="k k2" x="20" y="102" width="16" height="16" fill="var(--mark-acc,#2F45FF)" transform="rotate(45 28 110)"/>
+  </symbol>
+  <symbol id="markBs" viewBox="4 4 112 122">
+    <path d="M92,20 C-14,20 134,110 28,110" fill="none" stroke="currentColor" stroke-width="17"/>
+    <rect x="82" y="10" width="20" height="20" fill="var(--mark-acc,#2F45FF)" transform="rotate(45 92 20)"/>
+    <rect x="18" y="100" width="20" height="20" fill="var(--mark-acc,#2F45FF)" transform="rotate(45 28 110)"/>
+  </symbol>
+</defs></svg>
+
+<main>
+<section class="hero"><div class="wrap lock">
+  <svg class="mk inl" width="200" height="218" aria-label="Zaviya mark"><use href="#markB"/></svg>
+  <div><div class="wm" style="font-size:clamp(64px,10vw,140px)">Zaviya</div>
+  <p class="by">by Samra Arshad · Digital marketing, reels and words</p></div>
+  <button class="replay" onclick="document.querySelectorAll('.mk').forEach(m=>{m.style.display='none';m.offsetHeight;m.style.display=''})">Replay the draw</button>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><div><h2>B · Keyframe S</h2><p class="lede">An S drawn the way an editor draws motion: a curve between two keyframes, shaped by its handles.</p></div></div>
+  <div class="grid g3">
+    <div class="card"><h3 style="font-size:26px">S for Samra</h3><p class="note">One continuous stroke. Her initial, written as a motion path.</p></div>
+    <div class="card"><h3 style="font-size:26px">Keyframes and ease</h3><p class="note">The diamonds are keyframes, as in After Effects and Premiere. The curve is an ease in and out: how good motion and good campaigns both move.</p></div>
+    <div class="card"><h3 style="font-size:26px">Set by the angle</h3><p class="note">A bezier's shape is decided by the angle of its handles. Zaviya means angle: the point of view that shapes the result.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><h2>Construction</h2></div>
+  <div class="grid g2">
+    <div class="card center">
+      <svg class="construct" width="360" height="380" viewBox="-20 0 150 136" aria-hidden="true">
+        <line x1="92" y1="20" x2="-14" y2="20"/><line x1="28" y1="110" x2="134" y2="110"/>
+        <circle cx="-14" cy="20" r="2" fill="none" stroke="#2F45FF" stroke-width=".6"/><circle cx="134" cy="110" r="2" fill="none" stroke="#2F45FF" stroke-width=".6"/>
+        <path d="M92,20 C-14,20 134,110 28,110" fill="none" stroke="#0E0F12" stroke-width="13" opacity=".9"/>
+        <path d="M92,20 C-14,20 134,110 28,110" fill="none" stroke="#fff" stroke-width=".5"/>
+        <rect x="84" y="12" width="16" height="16" fill="#2F45FF" transform="rotate(45 92 20)"/><rect x="20" y="102" width="16" height="16" fill="#2F45FF" transform="rotate(45 28 110)"/>
+        <text x="-16" y="14">handle −106</text><text x="96" y="124">handle +106</text><text x="96" y="10">key 1</text><text x="4" y="128">key 2</text>
+      </svg>
+    </div>
+    <div class="card"><p class="mono" style="line-height:2">One cubic bezier, keys at (92,20) and (28,110)<br>Both handles horizontal, length 106<br>Stroke 13 (detail) · 17 (small use)<br>Keyframes: squares of 16, turned 45°<br>Detail version adds the handles, small version drops them<br>Smallest size: 16px wide on screen</p>
+      <p class="note" style="margin-top:24px">Two versions by size, as a logo system: the detailed one for the hero and print, the plain one for favicons and watermarks.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><h2>Lockups</h2></div>
+  <div class="grid g3">
+    <div class="card center"><div style="display:flex;align-items:center;gap:14px"><svg width="54" height="58"><use href="#markBs"/></svg><span class="wm" style="font-size:60px">Zaviya</span></div></div>
+    <div class="card ink center" style="--mark-acc:#7C88FF;--bg:#0E0F12;color:#F4F5F7"><div style="display:grid;justify-items:center;gap:14px"><svg width="70" height="76"><use href="#markB"/></svg><span class="wm" style="font-size:52px">Zaviya</span><span style="font-size:13px;opacity:.7">by Samra Arshad</span></div></div>
+    <div class="card acc center" style="--mark-acc:#0E0F12"><svg width="110" height="120" style="color:#fff"><use href="#markBs"/></svg></div>
+  </div>
+  <div class="grid g4" style="margin-top:20px">
+    <div class="card center" style="min-height:160px"><div style="display:flex;gap:22px;align-items:end"><svg width="44" height="48"><use href="#markBs"/></svg><svg width="26" height="28"><use href="#markBs"/></svg><svg width="16" height="17"><use href="#markBs"/></svg></div><p class="note">44 · 26 · 16px</p></div>
+    <div class="card center" style="min-height:160px"><div class="avatar" style="background:#0E0F12;--mark-acc:#7C88FF;color:#fff"><svg width="62" height="68"><use href="#markBs"/></svg></div><p class="note">Profile picture</p></div>
+    <div class="card center" style="min-height:160px"><div style="display:flex;gap:10px;align-items:center;background:#E9EBEE;border-radius:8px 8px 0 0;padding:8px 14px;font-size:13px"><svg width="15" height="16"><use href="#markBs"/></svg>Zaviya · Reels &amp; ads</div><p class="note">Browser tab</p></div>
+    <div class="card center hover-demo" style="min-height:160px;cursor:pointer"><svg class="inl" width="80" height="87"><use href="#markB"/></svg><p class="note">Hover: keyframes turn, like being selected</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><div><h2>Colour</h2><p class="lede">Cool and neutral. Keyframe cobalt is the one event colour: keyframes, the call to action, the selected state. Never a background wash.</p></div></div>
+  <div class="grid g4">
+    <div class="sw" style="background:#F4F5F7"><b>Paper</b><span>#F4F5F7 · page ground<br>ink on it 17.6:1</span></div>
+    <div class="sw" style="background:#FFFFFF"><b>White</b><span>#FFFFFF · surfaces, cards</span></div>
+    <div class="sw" style="background:#0E0F12;color:#F4F5F7"><b>Ink</b><span>#0E0F12 · text, dark chapters</span></div>
+    <div class="sw" style="background:#2F45FF;color:#fff"><b>Keyframe cobalt</b><span>#2F45FF · white on it 6.2:1<br>#7C88FF on ink</span></div>
+  </div>
+  <div class="grid g4" style="margin-top:20px">
+    <div class="sw" style="background:#2A2D33;color:#fff;min-height:110px"><b>Graphite</b><span>#2A2D33</span></div>
+    <div class="sw" style="background:#5D626C;color:#fff;min-height:110px"><b>Muted</b><span>#5D626C · 5.6:1 on paper</span></div>
+    <div class="sw" style="background:#E2E4E8;min-height:110px"><b>Line</b><span>#E2E4E8</span></div>
+    <div class="sw" style="background:#E6E9FF;min-height:110px"><b>Cobalt tint</b><span>#E6E9FF · selected rows only</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><div><h2>Type</h2><p class="lede">Instrument Serif for titles: editorial, like a magazine or a festival programme. Geist for reading and interface, Geist Mono for timecodes. All free (SIL OFL).</p></div></div>
+  <div class="spec-row"><span class="mono">Display · Instrument Serif 400<br>112 / 1440 · 52 / 390</span><span style="font:400 clamp(52px,7.8vw,112px)/.98 var(--f-display);letter-spacing:-.015em">Reels that stop the scroll</span></div>
+  <div class="spec-row"><span class="mono">Heading · Instrument Serif<br>48 / 1440 · 32 / 390</span><span style="font:400 clamp(32px,3.3vw,48px)/1.05 var(--f-display)">Ads that bring messages, not just likes</span></div>
+  <div class="spec-row"><span class="mono">Body · Geist 400<br>18 / 1440 · 16 / 390</span><span style="font-size:18px;max-width:60ch">Send the raw clips from your phone. They come back as reels with captions, motion text and sound, and the ads behind them run toward one goal: real inquiries.</span></div>
+  <div class="spec-row"><span class="mono">Mono · Geist Mono<br>13</span><span class="mono" style="font-size:15px">00:00:14:22 · 9:16 · 1080 × 1920 · Meta Ads Manager</span></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><div><h2>In use</h2><p class="lede">With Samra's real work. The plain mark sits on reels as a watermark; titles use the serif.</p></div></div>
+  <div class="grid g4">
+    <div class="reel" style="--mark-acc:#7C88FF"><img src="../../_old-site/media/re-dream-home.jpg" alt=""><svg class="bug" width="24" height="26"><use href="#markBs"/></svg><div class="cap" style="font-size:32px">Dream Home</div></div>
+    <div class="reel" style="--mark-acc:#7C88FF"><img src="../../_old-site/media/tfq-make-time.jpg" alt=""><svg class="bug" width="24" height="26"><use href="#markBs"/></svg><div class="cap" style="font-size:32px">Make time for the Quran</div></div>
+    <div style="display:grid;gap:20px;align-content:start;grid-column:span 2">
+      <div class="bc" style="background:#fff"><svg width="34" height="37"><use href="#markBs"/></svg><div><div class="wm" style="font-size:30px">Samra Arshad</div><div style="font-size:13px;color:var(--mute)">Zaviya · Digital marketing, reels and words</div></div></div>
+      <div class="bc" style="background:#0E0F12;color:#F4F5F7;--mark-acc:#7C88FF;--bg:#0E0F12;flex-direction:row;align-items:center;justify-content:center"><svg width="70" height="76"><use href="#markB"/></svg></div>
+    </div>
+  </div>
+  <div class="nav-mock" style="margin-top:20px"><div style="display:flex;align-items:center;gap:10px"><svg width="26" height="28"><use href="#markBs"/></svg><span class="wm" style="font-size:30px">Zaviya</span></div><nav><span>Work</span><span>Services</span><span>Pricing</span><span>About</span></nav><a class="btn" href="#" style="background:var(--acc);color:#fff">Start a project</a></div>
+</div></section>
+</main>
+<script>/* animated copies need real nodes: <use> clones cannot be targeted by outer selectors */
+document.querySelectorAll('svg.inl').forEach(svg=>{const u=svg.querySelector('use');const sym=document.querySelector(u.getAttribute('href'));
+svg.setAttribute('viewBox',sym.getAttribute('viewBox'));u.replaceWith(...[...sym.children].map(n=>n.cloneNode(true)));});</script>
+</body></html>

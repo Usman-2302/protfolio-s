@@ -1,0 +1,55 @@
+{
+ "name": "elastic",
+ "url": "https://elastic.tv",
+ "action": "load",
+ "at": "2026-12-14T20:11:03.995Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "times are ms after navigation start, on this machine and connection",
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "paint": {
+  "fcp": 7236,
+  "domContentLoaded": 4530,
+  "load": 11325
+ },
+ "covers": [
+  {
+   "el": "div.intro-module__BLkilG__overlay",
+   "shown": 4557,
+   "gone": null,
+   "bg": "rgb(215, 215, 188)",
+   "z": "1000"
+  }
+ ],
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": true,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": [
+   "lottie"
+  ]
+ },
+ "film": {
+  "framesCaught": 107,
+  "sheetOffsets": [
+   "0ms",
+   "4572ms",
+   "8005ms"
+  ]
+ }
+}

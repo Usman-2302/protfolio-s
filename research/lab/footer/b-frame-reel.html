@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footer B: The frame holds the work (lab)</title>
+<link rel="stylesheet" href="../lab-base.css">
+<style>
+/* ===== Direction B: "The frame holds the work". An ink chapter that ends the page. The mark, large, is a window:
+   its upper half plays one of her real reels, its lower half stays cut red. It arrives along the cut once,
+   slips on hover, and opens that case. ===== */
+.stub{min-height:70vh;display:grid;place-items:center;color:var(--muted);font:13px/1.5 var(--f-mono);text-align:center;padding:0 20px}
+.ft{background:var(--ink);color:var(--paper);padding:120px 0 0;overflow:hidden}
+.ft :focus-visible{outline-color:var(--cut-ink)}
+.top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.say{grid-column:1/8}
+.say h2{font:600 clamp(2.75rem,1.6rem + 4.9vw,6rem)/.98 var(--f-display);letter-spacing:-.015em;max-width:11ch}
+.say p{margin-top:24px;color:rgb(244 245 247/.72);max-width:44ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.btn.red{background:var(--cut-ink);color:var(--ink);--fill:var(--paper)}
+.btn-line.on-ink{color:var(--paper);box-shadow:inset 0 0 0 1px rgb(244 245 247/.45);--fill:var(--paper)}
+@media (hover:hover) and (pointer:fine){.btn-line.on-ink:hover{color:var(--ink)}}
+.btn-line.on-ink:focus-visible,.btn-line.on-ink.is-tapped{color:var(--ink)}
+
+.copy{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin-top:28px}
+.copy .addr{font:500 clamp(1.125rem,1rem + .6vw,1.5rem)/1.2 var(--f-text);text-decoration:none;color:var(--paper);overflow-wrap:anywhere}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;min-width:96px;padding:0 14px;border:0;border-radius:var(--r-btn);
+  background:rgb(244 245 247/.08);color:var(--paper);font:600 14px/1 var(--f-text);cursor:pointer;
+  transition:transform var(--dur-press) var(--ease-out),background var(--dur-state) var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.copy-btn:hover{background:rgb(244 245 247/.16)}}
+.copy-btn:active{transform:scale(.97)}
+.copy-btn [data-label]{display:inline-block}
+.copy-btn .tick{width:14px;height:14px;display:none;stroke-dasharray:20;stroke-dashoffset:20}
+.copy-btn[data-state="copied"]{background:rgb(255 90 60/.2)}
+.copy-btn[data-state="copied"] .tick{display:block;animation:draw var(--dur-state) var(--ease-out) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.copy .msg{flex-basis:100%;min-height:20px;font:13px/1.5 var(--f-mono);color:rgb(244 245 247/.6)}
+
+/* the window: the mark's two halves as two layers, geometry from brand/mark.svg in percent of the 90x160 frame */
+.stage{grid-column:8/13;justify-self:end;display:grid;justify-items:center;gap:14px}
+.win{position:relative;display:block;height:clamp(360px,34vw,500px);aspect-ratio:90/160;border-radius:12px;text-decoration:none}
+.win .h{position:absolute;inset:0;border-radius:13.33%/7.5%;overflow:hidden;transition:transform 900ms var(--ease-cut),opacity 300ms var(--ease-out)}
+.win .hu{clip-path:polygon(0 0,100% 0,100% 25%,45.833% 25%,33.333% 37.5%,60.056% 37.5%,35.056% 62.5%,0 62.5%);transform:translate(-1.2%,1.2%);background:var(--graphite)}
+.win .hl{clip-path:polygon(100% 100%,0 100%,0 75%,54.167% 75%,66.667% 62.5%,39.944% 62.5%,64.944% 37.5%,100% 37.5%);transform:translate(1.2%,-1.2%);background:var(--cut-ink)}
+.win video,.win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* before the entrance: halves wait apart along the cut, hidden */
+.js .stage:not(.is-in) .hu{transform:translate(20.6%,-20.6%);opacity:0}
+.js .stage:not(.is-in) .hl{transform:translate(-20.6%,20.6%);opacity:0}
+.stage.is-done .h{transition:transform var(--dur-polite) var(--ease-cut)}
+@media (hover:hover) and (pointer:fine){
+  .stage.is-done .win:hover .hu{transform:translate(-3%,3%)}
+  .stage.is-done .win:hover .hl{transform:translate(3%,-3%)}
+}
+.stage.is-done .win:focus-visible .hu,.stage.is-done .win.is-tapped .hu{transform:translate(-3%,3%)}
+.stage.is-done .win:focus-visible .hl,.stage.is-done .win.is-tapped .hl{transform:translate(3%,-3%)}
+.win:active{transform:scale(.985);transition:transform var(--dur-press) var(--ease-out)}
+.cap{display:flex;align-items:center;gap:12px;font:13px/1.4 var(--f-mono);color:rgb(244 245 247/.72)}
+.cap a{color:var(--paper);text-decoration:none}
+.cap .go{width:12px;height:12px;margin-left:6px;vertical-align:-1px;transition:transform var(--dur-hover) var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.cap a:hover .go,.stage .win:hover ~ .cap .go{transform:translateX(4px)}}
+.pp{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:var(--r-btn);border:0;background:rgb(244 245 247/.08);color:var(--paper);cursor:pointer;transition:transform var(--dur-press) var(--ease-out),background var(--dur-hover) var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.pp:hover{background:rgb(244 245 247/.16)}}
+.pp:active{transform:scale(.97)}
+.pp svg{width:14px;height:14px}
+
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:104px;padding-top:32px;border-top:1px solid rgb(244 245 247/.14)}
+.cols h3{font:600 15px/1.2 var(--f-text);color:rgb(244 245 247/.6);margin-bottom:16px}
+.c-svc{grid-column:1/5}.c-pages{grid-column:5/8}.c-else{grid-column:8/10}.c-wa{grid-column:10/13}
+.cols ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.cols li a{display:inline-flex;align-items:center;min-height:36px;font:500 16px/1.3 var(--f-text);text-decoration:none}
+.cols .ext{width:10px;height:10px;margin-left:6px;transition:transform var(--dur-hover) var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.cols a:hover .ext{transform:translate(2px,-2px)}}
+.c-wa p{font-size:15px;color:rgb(244 245 247/.72)}
+.c-wa a.num{display:inline-block;margin-top:8px;font:500 18px/1.3 var(--f-text);text-decoration:none}
+.base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:72px;padding:24px 0 32px;border-top:1px solid rgb(244 245 247/.14);font-size:15px;color:rgb(244 245 247/.6)}
+.base .word{font:700 20px/1 var(--f-display);letter-spacing:-.01em;color:var(--paper);margin-right:16px}
+.base nav{display:flex;gap:24px}
+.base a{text-decoration:none;color:var(--paper);font-weight:500}
+
+@media (max-width:900px){
+  .ft{padding-top:80px}
+  .top{grid-template-columns:minmax(0,1fr);gap:56px}
+  .say,.stage{grid-column:1/-1}
+  .stage{justify-self:center}
+  .win{height:min(440px,110vw)}
+  .btns .btn{flex:1 1 100%;justify-content:center}
+  .cols{grid-template-columns:1fr 1fr;gap:32px 20px;margin-top:72px}
+  .c-svc,.c-pages{grid-column:auto}
+  .c-else,.c-wa{grid-column:1/-1}
+  .c-else ul{grid-auto-flow:column;justify-content:start;gap:24px}
+  .base{margin-top:48px}
+}
+@media (prefers-reduced-motion:reduce){.stage:not(.is-in) .h{opacity:1}.stage .hu{transform:translate(-1.2%,1.2%)!important}.stage .hl{transform:translate(1.2%,-1.2%)!important}}
+</style>
+</head>
+<body>
+<main class="stub"><p>Page content above the footer (lab stub). Scroll down.</p></main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="top">
+      <section class="say" aria-labelledby="ft-h">
+        <h2 id="ft-h">Your next reel starts with a message.</h2>
+        <p>Tell me about your business on WhatsApp, or send the project form. Email works too.</p>
+        <div class="btns">
+          <a class="btn red" href="https://wa.me/923204138296?text=Hi%20Samra%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20my%20page.">Message on WhatsApp <svg class="arr" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <a class="btn btn-line on-ink" href="#contact">Start a project</a>
+        </div>
+        <div class="copy">
+          <a class="addr ul" href="mailto:samra29810@gmail.com" data-email>samra29810@gmail.com</a>
+          <button class="copy-btn" type="button" data-copy="samra29810@gmail.com" aria-label="Copy email address"><svg class="tick" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.2 3L12 3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-label>Copy</span></button>
+          <span class="msg" data-status aria-live="polite"></span>
+        </div>
+      </section>
+
+      <div class="stage" id="stage">
+        <a class="win" href="#work/time-for-quran" data-tap aria-label="Classes for Families Abroad, a reel for Time For Quran: open the case">
+          <span class="h hu"><img src="../../../_old-site/media/tfq-teach.jpg" alt=""><video id="reel" muted loop playsinline preload="none" poster="../../../_old-site/media/tfq-teach.jpg" aria-hidden="true"><source src="../../../_old-site/media/tfq-teach.mp4" type="video/mp4"></video></span>
+          <span class="h hl" aria-hidden="true"></span>
+        </a>
+        <p class="cap">
+          <button class="pp" type="button" id="pp" aria-label="Pause the reel" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path id="ppi" d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"/></svg></button>
+          <span>Time For Quran, service reel<br><a href="#work/time-for-quran">Open the case<svg class="go" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></span>
+        </p>
+      </div>
+    </div>
+
+    <div class="cols">
+      <nav class="c-svc" aria-label="Services">
+        <h3>Services</h3>
+        <ul>
+          <li><a class="ul" href="#services/digital-marketing">Digital marketing &amp; Meta ads</a></li>
+          <li><a class="ul" href="#services/video-editing">Video editing &amp; reels</a></li>
+          <li><a class="ul" href="#services/content-writing">Content writing</a></li>
+          <li><a class="ul" href="#services/social-media">Social media management</a></li>
+          <li><a class="ul" href="#services/graphic-design">Graphic design</a></li>
+        </ul>
+      </nav>
+      <nav class="c-pages" aria-label="Pages">
+        <h3>Pages</h3>
+        <ul>
+          <li><a class="ul" href="#home">Home</a></li>
+          <li><a class="ul" href="#work">Work</a></li>
+          <li><a class="ul" href="#pricing">Pricing</a></li>
+          <li><a class="ul" href="#about">About</a></li>
+          <li><a class="ul" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="c-else">
+        <h3>Elsewhere</h3>
+        <ul><li><a class="ul" href="https://www.linkedin.com/in/samra-arshad-bb190839b" target="_blank" rel="noopener">LinkedIn<svg class="ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8l6-6M3 2h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li></ul>
+      </div>
+      <div class="c-wa">
+        <h3>WhatsApp</h3>
+        <a class="num ul" href="https://wa.me/923204138296">+92 320 4138296</a>
+      </div>
+    </div>
+
+    <div class="base">
+      <span><span class="word">Samra Arshad</span>&copy; 2026 Samra Arshad</span>
+      <nav aria-label="Legal and top"><a class="ul" href="#privacy">Privacy</a><a class="ul" href="#top" id="toplink">Back to top</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="../lab.js"></script>
+<script>
+Lab.tapStates();
+document.querySelectorAll(".copy-btn").forEach(Lab.copyEmail);
+const stage = document.getElementById("stage"), reel = document.getElementById("reel"), pp = document.getElementById("pp"), ppi = document.getElementById("ppi");
+let userPaused = Lab.rm(); // reduced motion: the reel does not autoplay; the poster shows
+const icon = () => { ppi.setAttribute("d", reel.paused ? "M3 2l9 5-9 5z" : "M3 2h3v10H3zM8 2h3v10H8z"); pp.setAttribute("aria-label", reel.paused ? "Play the reel" : "Pause the reel"); pp.setAttribute("aria-pressed", String(!reel.paused)); };
+reel.addEventListener("play", icon); reel.addEventListener("pause", icon);
+let inView = false;
+const sync = () => { if (inView && !userPaused && !document.hidden) { reel.preload = "auto"; reel.play().catch(() => {}); } else reel.pause(); };
+new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: 0.25 }).observe(stage);
+document.addEventListener("visibilitychange", sync);
+pp.addEventListener("click", () => { userPaused = !reel.paused; sync(); if (!userPaused && reel.paused) reel.play().catch(() => {}); });
+icon(); if (userPaused) { ppi.setAttribute("d", "M3 2l9 5-9 5z"); pp.setAttribute("aria-label", "Play the reel"); }
+Lab.onView(stage, () => { stage.classList.add("is-in"); setTimeout(() => stage.classList.add("is-done"), Lab.rm() ? 0 : 950); });
+document.getElementById("toplink").addEventListener("click", (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: Lab.rm() ? "auto" : "smooth" }); });
+</script>
+</body>
+</html>

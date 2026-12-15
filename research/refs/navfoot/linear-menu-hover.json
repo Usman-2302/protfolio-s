@@ -1,0 +1,151 @@
+{
+ "name": "linear-menu",
+ "url": "https://linear.app",
+ "action": "hover=text=Product",
+ "at": "2026-12-14T20:59:32.673Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "target": {
+  "selector": "text=Product",
+  "matches": 11,
+  "usedVisible": true
+ },
+ "record": {
+  "timedFromAction": true,
+  "frames": 61,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "el": "svg.vJC9Aa_underline",
+    "seen": 1,
+    "dur": 400,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+    "kfEasing": "linear",
+    "name": "stroke-dashoffset",
+    "props": {
+     "strokeDashoffset": "1px -> 0px"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "span.Text.eNePhm.vJC9Aa_description",
+    "seen": 34,
+    "dur": 100,
+    "delay": 0,
+    "iter": 1,
+    "easing": "ease",
+    "kfEasing": "linear",
+    "name": "color",
+    "props": {
+     "color": "rgb(60, 65, 73) -> rgb(111, 110, 119)"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "span.Text.eNePhm.vJC9Aa_arrow",
+    "seen": 34,
+    "dur": 100,
+    "delay": 0,
+    "iter": 1,
+    "easing": "ease",
+    "kfEasing": "linear",
+    "name": "color",
+    "props": {
+     "color": "rgb(40, 42, 48) -> rgb(111, 110, 119)"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "button.TZTsQG_anchor.TZTsQG_trigger.hCgVwa_reset-button",
+    "seen": 34,
+    "dur": 100,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+    "kfEasing": "linear",
+    "name": "background-color",
+    "props": {
+     "backgroundColor": "rgba(0, 0, 0, 0) -> rgba(255, 255, 255, 0.08)"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "button.TZTsQG_anchor.TZTsQG_trigger.hCgVwa_reset-button",
+    "seen": 34,
+    "dur": 100,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+    "kfEasing": "linear",
+    "name": "background-position-x",
+    "props": {
+     "backgroundPositionX": "0px -> 0%"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "button.TZTsQG_anchor.TZTsQG_trigger.hCgVwa_reset-button",
+    "seen": 34,
+    "dur": 100,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+    "kfEasing": "linear",
+    "name": "background-position-y",
+    "props": {
+     "backgroundPositionY": "0px -> 0%"
+    }
+   },
+   {
+    "type": "CSSTransition",
+    "el": "button.TZTsQG_anchor.TZTsQG_trigger.hCgVwa_reset-button",
+    "seen": 34,
+    "dur": 100,
+    "delay": 0,
+    "iter": 1,
+    "easing": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+    "kfEasing": "linear",
+    "name": "color",
+    "props": {
+     "color": "rgb(138, 143, 152) -> rgb(247, 248, 248)"
+    }
+   }
+  ],
+  "samples": {}
+ },
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": []
+ },
+ "film": {
+  "framesCaught": 9,
+  "sheetOffsets": [
+   "0ms",
+   "71ms",
+   "221ms",
+   "505ms",
+   "688ms",
+   "1188ms"
+  ]
+ }
+}

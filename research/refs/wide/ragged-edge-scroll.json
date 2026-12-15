@@ -1,0 +1,37 @@
+{
+ "name": "ragged-edge",
+ "url": "https://www.ragged-edge.com",
+ "action": "scroll",
+ "at": "2026-12-14T18:38:50.388Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "cookies": [
+  "Accept All"
+ ],
+ "docHeight": 5145,
+ "sticky": [],
+ "endScrollY": 4244,
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "generator": "Divi v.4.27.9",
+  "inBundles": []
+ }
+}

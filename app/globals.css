@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* Tokens: mirror of DESIGN.md (colour, type, radius, depth, angle) and MOTION.md (curves, durations).
+   Change a value here only together with its line in those files. */
+
+@theme {
+  /* colour */
+  --color-paper: #f4f5f7;
+  --color-white: #ffffff;
+  --color-ink: #0e0f12;
+  --color-graphite: #2a2d33;
+  --color-muted: #5d626c;
+  --color-line: #e2e4e8;
+  /* on ink (dark chapters) */
+  --color-ink-raise: #17181c;
+  --color-ink-line: rgb(244 245 247 / 0.14);
+  --color-ink-muted: rgb(244 245 247 / 0.58);
+  --color-ink-scrim: rgb(14 15 18 / 0.7);
+  --color-chip: rgb(244 245 247 / 0.92);
+  --color-cut: #d9381e;
+  --color-cut-on-ink: #ff5a3c;
+  --color-cut-tint: #ffe9e4;
+
+  /* type: families come from next/font variables set on <html> */
+  --font-display: var(--font-melodrama), Georgia, serif;
+  --font-sans: var(--font-switzer), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --text-display: clamp(3rem, 1.7rem + 5.33vw, 6.5rem); /* 48 @390 → 104 @1440 */
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.015em;
+  --text-h2: clamp(2rem, 1.62rem + 1.52vw, 3rem); /* 32 → 48 */
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: clamp(1.375rem, 1.23rem + 0.57vw, 1.75rem); /* 22 → 28 */
+  --text-h3--line-height: 1.15;
+  --text-body: clamp(1rem, 0.95rem + 0.19vw, 1.125rem); /* 16 → 18 */
+  --text-body--line-height: 1.55;
+  --text-ui: 0.9375rem; /* 15 */
+  --text-meta: 0.8125rem; /* 13, mono */
+
+  /* shape */
+  --radius-input: 6px;
+  --radius-btn: 8px;
+  --radius-card: 10px;
+  --radius-panel: 14px;
+
+  /* depth: one tier, floating things only */
+  --shadow-float: 0 1px 2px rgb(14 15 18 / 0.06), 0 12px 32px rgb(14 15 18 / 0.08);
+
+  /* motion curves (MOTION.md) */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-cut: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-surface: cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+:root {
+  /* the brand's one angle: the 9:16 frame's diagonal, from vertical */
+  --angle-cut: 29.36deg;
+
+  /* motion durations (MOTION.md) */
+  --dur-press: 150ms;
+  --dur-hover: 220ms;
+  --dur-polite: 380ms;
+  --dur-state: 330ms;
+  --dur-enter: 600ms;
+  --dur-heading: 800ms;
+  --dur-move: 1200ms;
+  --dur-page: 700ms;
+  --dur-menu-open: 520ms;
+  --dur-menu-close: 380ms;
+}
+
+/* global finish (DESIGN.md) */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+  accent-color: var(--color-cut);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--color-cut); color: #fff; }
+:focus-visible { outline: 2px solid var(--color-cut); outline-offset: 2px; }
+
+/* Lenis (desktop only, see lib/smooth-scroll.tsx) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

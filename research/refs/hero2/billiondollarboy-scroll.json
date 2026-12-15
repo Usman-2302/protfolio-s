@@ -1,0 +1,42 @@
+{
+ "name": "billiondollarboy",
+ "url": "https://www.billiondollarboy.com",
+ "action": "scroll",
+ "at": "2026-12-14T20:54:55.878Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "full Chromium, new headless, GPU",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "cookies": [
+  "ACCEPT"
+ ],
+ "docHeight": 6269,
+ "sticky": [],
+ "endScrollY": 5369,
+ "stack": {
+  "gsap": true,
+  "gsapVersion": "3.15.0",
+  "lenis": true,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": true,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": [
+   "gsap",
+   "lenis",
+   "three",
+   "motion"
+  ]
+ }
+}

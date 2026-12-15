@@ -1,0 +1,66 @@
+{
+ "name": "obys",
+ "url": "https://obys.agency",
+ "action": "load",
+ "at": "2026-12-14T20:54:23.627Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "full Chromium, new headless, GPU",
+ "notes": [
+  "times are ms after navigation start, on this machine and connection",
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "paint": {
+  "fcp": 2500,
+  "domContentLoaded": 2454,
+  "load": 3507
+ },
+ "covers": [
+  {
+   "el": "div#preloader",
+   "shown": 2029,
+   "gone": null,
+   "bg": "rgba(0, 0, 0, 0)",
+   "z": "9998"
+  },
+  {
+   "el": "div#preloader-bg",
+   "shown": 2029,
+   "gone": null,
+   "bg": "rgb(0, 0, 0)",
+   "z": "auto"
+  },
+  {
+   "el": "canvas#gl",
+   "shown": 2444,
+   "gone": null,
+   "bg": "rgba(0, 0, 0, 0)",
+   "z": "auto"
+  }
+ ],
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 1,
+  "inBundles": []
+ },
+ "film": {
+  "framesCaught": 3,
+  "sheetOffsets": [
+   "0ms",
+   "2508ms"
+  ]
+ }
+}

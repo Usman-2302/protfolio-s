@@ -1,0 +1,33 @@
+{
+ "name": "sbr-video-editors",
+ "url": "https://www.sitebuilderreport.com/inspiration/video-editor-portfolios",
+ "action": "scroll",
+ "at": "2026-12-14T18:41:41.792Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 24586,
+ "sticky": [],
+ "endScrollY": 25200,
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": []
+ }
+}

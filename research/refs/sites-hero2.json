@@ -1,0 +1,6 @@
+[
+ {"name":"cuberto-gpu","url":"https://cuberto.com","settle":6000},
+ {"name":"thelinestudio-gpu","url":"https://thelinestudio.com","settle":8000},
+ {"name":"dogstudio-gpu","url":"https://dogstudio.co","settle":8000},
+ {"name":"koto-gpu","url":"https://koto.studio","settle":6000}
+]

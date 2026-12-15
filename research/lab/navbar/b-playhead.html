@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navbar B: Playhead (lab)</title>
+<link rel="stylesheet" href="../lab-base.css">
+<style>
+/* ===== Direction B: "Playhead". The bar is an edit timeline: its bottom edge is the track, a red playhead marks
+   where you are and glides to where you point. Services opens as a strip of clips; the phone menu is a thumb-first
+   sheet with the same playhead running down its left edge. ===== */
+.nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav-h);background:var(--paper);
+  transition:transform 420ms var(--ease-out)}
+.nav.is-hidden{transform:translateY(-100%);transition:transform 300ms var(--ease-in)}
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)} /* the track */
+.nav-in{height:100%;display:flex;align-items:center;gap:28px;position:relative}
+
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px;margin-right:auto;border-radius:6px;transition:transform var(--dur-press) var(--ease-out)}
+.brand .mark{height:34px;width:auto}
+.brand .word{font:700 22px/1 var(--f-display);letter-spacing:-.01em;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.brand:hover .mark .hu{transform:translate(-2.7px,4.8px)}.brand:hover .mark .hl{transform:translate(2.7px,-4.8px)}}
+.brand:focus-visible .mark .hu,.brand.is-tapped .mark .hu{transform:translate(-2.7px,4.8px)}
+.brand:focus-visible .mark .hl,.brand.is-tapped .mark .hl{transform:translate(2.7px,-4.8px)}
+.brand:active{transform:scale(.97)}
+
+.links{align-self:stretch;display:flex;align-items:center}
+.links > ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;height:100%;align-items:center}
+.nl{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;background:none;border:0;cursor:pointer;
+  font:600 15px/1 var(--f-text);color:var(--graphite);text-decoration:none;border-radius:6px;transition:color var(--dur-hover) var(--ease-out),transform var(--dur-press) var(--ease-out)}
+.nl[aria-current="page"],.nl.is-aim{color:var(--ink)}
+.nl:active{transform:scale(.97)}
+.chev{width:10px;height:10px;transition:transform var(--dur-hover) var(--ease-out)}
+.dd.is-open .chev{transform:rotate(180deg)}
+/* the playhead: sits on the track (the bar's bottom edge), ends cut at the brand angle */
+.ph{position:absolute;bottom:-1px;left:0;height:3px;width:1px;background:var(--cut);transform-origin:0 0;pointer-events:none;z-index:2;
+  transition:transform 250ms var(--ease-out)}
+
+/* Services: a strip of five clips, one per service, each her real piece in its 9:16 frame */
+.dd{height:100%;display:flex;align-items:center}
+.sheet{position:fixed;left:0;right:0;top:var(--nav-h);background:var(--white);box-shadow:var(--shadow-float);border-radius:0 0 var(--r-panel) var(--r-panel);
+  clip-path:inset(0 0 100% 0);transition:clip-path 220ms var(--ease-in)}
+.sheet.is-in{clip-path:inset(0 0 -40px 0);transition:clip-path var(--dur-polite) var(--ease-out)}
+.sheet-in{display:grid;grid-template-columns:220px repeat(5,minmax(0,1fr));gap:20px;padding:28px 0 32px}
+.sheet .lead h2{font:600 28px/1.1 var(--f-display);letter-spacing:-.01em}
+.sheet .lead p{margin-top:10px;font-size:15px;color:var(--muted)}
+.sheet .lead a{display:inline-block;margin-top:18px;font-weight:600;font-size:15px;text-decoration:none}
+.clips{display:contents;list-style:none}
+.clip{display:block;text-decoration:none;border-radius:var(--r-card);opacity:0;transform:translateY(16px);
+  transition:opacity 300ms var(--ease-out),transform 300ms var(--ease-out)}
+.sheet.is-in .clip{opacity:1;transform:none}
+.sheet.is-in li:nth-child(2) .clip{transition-delay:40ms}.sheet.is-in li:nth-child(3) .clip{transition-delay:80ms}
+.sheet.is-in li:nth-child(4) .clip{transition-delay:120ms}.sheet.is-in li:nth-child(5) .clip{transition-delay:160ms}
+.clip:active{transform:scale(.985)}
+.clip:focus-visible{outline-offset:4px}
+.frame{display:block;position:relative;aspect-ratio:9/16;max-height:240px;border-radius:var(--r-card);overflow:hidden;background:var(--ink)}
+.frame .h{display:block;position:absolute;inset:0;transition:transform var(--dur-hover) var(--ease-cut)}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame.whole{background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.frame.whole img{object-fit:contain}
+/* split on the cut (DESIGN.md work-card hover): the frame's diagonal, halves slip 3px each way = 6px */
+.frame .h1{clip-path:polygon(0 0,100% 0,0 100%)}
+.frame .h2{clip-path:polygon(100% 0,100% 100%,0 100%)}
+@media (hover:hover) and (pointer:fine){.clip:hover .h1{transform:translate(-1.5px,-2.6px)}.clip:hover .h2{transform:translate(1.5px,2.6px)}}
+.clip:focus-visible .h1,.clip.is-tapped .h1{transform:translate(-1.5px,-2.6px)}
+.clip:focus-visible .h2,.clip.is-tapped .h2{transform:translate(1.5px,2.6px)}
+.clip .n{display:block;margin-top:12px;font:600 15px/1.3 var(--f-text)}
+.clip .p{display:block;margin-top:4px;font-size:13px;line-height:1.4;color:var(--muted)}
+.strip-track{position:relative;grid-column:2/-1;height:1px;background:var(--line);margin-top:-8px}
+.strip-track .sph{position:absolute;left:0;top:-1px;height:3px;width:1px;background:var(--cut);transform-origin:0 0;transition:transform 250ms var(--ease-out)}
+
+/* phone bar */
+.wa,.menu-btn{display:none}
+@media (max-width:960px){
+  :root{--nav-h:64px}
+  .links,.nav .cta{display:none}
+  .nav-in{gap:8px}
+  .brand .word{display:none}
+  .brand .mark{height:32px}
+  .wa,.menu-btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:var(--r-btn);font:600 15px/1 var(--f-text);text-decoration:none;cursor:pointer}
+  .wa{box-shadow:inset 0 0 0 1px var(--line);background:var(--white)}
+  .menu-btn{background:var(--ink);color:var(--paper);border:0}
+}
+@media (min-width:421px) and (max-width:960px){.brand .word{display:inline;font-size:20px}}
+.wa,.menu-btn{transition:transform var(--dur-press) var(--ease-out),box-shadow var(--dur-hover) var(--ease-out)}
+.wa:active,.menu-btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.wa:hover{box-shadow:inset 0 0 0 1px var(--ink)}}
+.wa.is-tapped{box-shadow:inset 0 0 0 1px var(--ink)}
+/* glyph: a track with its playhead; the head runs along on hover or press */
+.tl{position:relative;width:20px;height:12px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:currentColor;opacity:.55}
+.tl::after{content:"";position:absolute;left:0;top:0;width:3px;height:12px;background:var(--cut-ink);transition:transform var(--dur-hover) var(--ease-cut)}
+@media (hover:hover){.menu-btn:hover .tl::after{transform:translateX(17px)}}
+.menu-btn.is-tapped .tl::after{transform:translateX(17px)}
+
+/* ===== phone menu: a thumb-first ink sheet rising from below; the playhead runs down its left edge ===== */
+.pm{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--paper);overflow:hidden}
+.pm::backdrop{background:rgb(14 15 18/0);transition:background var(--dur-menu-close) var(--ease-surface)}
+.pm.is-in::backdrop{background:rgb(14 15 18/.3)}
+.pm-in{position:absolute;inset:0;background:var(--ink);display:flex;flex-direction:column;padding:0 20px max(20px,env(safe-area-inset-bottom));overflow-y:auto;
+  transform:translateY(100%);transition:transform var(--dur-menu-close) var(--ease-surface)}
+.pm.is-in .pm-in{transform:none;transition-duration:var(--dur-menu-open)}
+.pm-top{height:64px;flex:none;display:flex;align-items:center;justify-content:space-between}
+.pm-top .brand .word{display:inline;font-size:20px}
+.close-btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:var(--r-btn);background:var(--paper);color:var(--ink);border:0;font:600 15px/1 var(--f-text);cursor:pointer;transition:transform var(--dur-press) var(--ease-out)}
+.close-btn:active{transform:scale(.97)}
+.close-btn .tl::after{transform:translateX(17px);background:var(--cut)}
+.pm :focus-visible{outline-color:var(--cut-ink)}
+
+.pm nav{margin-top:auto;position:relative;padding-left:22px}
+.vtrack{position:absolute;left:0;top:0;bottom:0;width:1px;background:rgb(244 245 247/.18)}
+.vph{position:absolute;left:-1px;top:0;width:3px;height:1px;background:var(--cut-ink);transform-origin:0 0;transition:transform 250ms var(--ease-out)}
+.pm-links{list-style:none;margin:0;padding:0}
+.pm-links .row{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:64px;background:none;border:0;padding:0;color:inherit;text-decoration:none;cursor:pointer;text-align:left}
+.pm-links .w{display:block;font:600 44px/1.05 var(--f-display);letter-spacing:-.01em;opacity:0;transform:translateY(24px);transition:opacity 140ms var(--ease-in),transform 140ms var(--ease-in)}
+.pm.is-in .pm-links .w{opacity:1;transform:none;transition:opacity 420ms var(--ease-out),transform 520ms var(--ease-out)}
+/* stagger from the bottom up: the thumb's end first */
+.pm.is-in .pm-links > li:nth-child(4) .w{transition-delay:220ms}
+.pm.is-in .pm-links > li:nth-child(3) .w{transition-delay:260ms}
+.pm.is-in .pm-links > li:nth-child(2) .w{transition-delay:300ms}
+.pm.is-in .pm-links > li:nth-child(1) .w{transition-delay:340ms}
+.pm-links .row[aria-current="page"] .w{color:var(--paper)}
+.pm-links .row:not([aria-current]) .w{color:rgb(244 245 247/.72)}
+.pm-links .row.is-aim .w{color:var(--paper)}
+.pm-strip{list-style:none;margin:8px -20px 0;padding:8px 20px 4px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
+.pm-strip li{flex:none;scroll-snap-align:start;opacity:0;transform:translateY(16px);transition:opacity 140ms var(--ease-in),transform 140ms var(--ease-in)}
+.pm.is-in .pm-strip li{opacity:1;transform:none;transition:opacity 420ms var(--ease-out),transform 520ms var(--ease-out)}
+.pm.is-in .pm-strip li:nth-child(1){transition-delay:380ms}.pm.is-in .pm-strip li:nth-child(2){transition-delay:420ms}
+.pm.is-in .pm-strip li:nth-child(3){transition-delay:460ms}.pm.is-in .pm-strip li:nth-child(4){transition-delay:500ms}.pm.is-in .pm-strip li:nth-child(5){transition-delay:540ms}
+.pm-strip a{display:block;width:112px;text-decoration:none;color:rgb(244 245 247/.8);font:500 13px/1.3 var(--f-text);transition:transform var(--dur-press) var(--ease-out)}
+.pm-strip a:active{transform:scale(.985)}
+.pm-strip img{width:112px;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r-card);margin-bottom:8px}
+.pm-strip a.whole img{object-fit:contain;background:var(--paper)}
+.pm-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:28px;opacity:0;transition:opacity 140ms var(--ease-in)}
+.pm.is-in .pm-foot{opacity:1;transition:opacity 400ms var(--ease-out) 180ms}
+.pm-foot .btn{justify-content:center;width:100%}
+.pm-foot .btn.red{grid-column:1/-1;background:var(--cut-ink);color:var(--ink);--fill:var(--paper);height:52px;font-size:16px}
+.pm-foot .btn-line{color:var(--paper);box-shadow:inset 0 0 0 1px rgb(244 245 247/.4);--fill:var(--paper)}
+.pm-foot .btn-line.is-tapped{color:var(--ink)}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:48px;border:0;border-radius:var(--r-btn);background:rgb(244 245 247/.08);color:var(--paper);font:600 15px/1 var(--f-text);cursor:pointer;transition:transform var(--dur-press) var(--ease-out),background var(--dur-hover) var(--ease-out)}
+.copy-btn:active{transform:scale(.97)}
+.copy-btn [data-label]{display:inline-block}
+.copy-btn .tick{width:14px;height:14px;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset var(--dur-state) var(--ease-out);display:none}
+.copy-btn[data-state="copied"] .tick{display:block;stroke-dashoffset:0}
+.copy-btn[data-state="copied"]{background:rgb(255 90 60/.18)}
+.pm-foot .copy{display:contents}
+.pm-foot [data-email]{grid-column:1/-1;order:9;font:13px/1.4 var(--f-mono);color:rgb(244 245 247/.6);text-align:center;padding-top:4px}
+
+@media (prefers-reduced-motion:reduce){
+  .pm-in{transform:none!important}
+  .pm{opacity:0;transition:opacity 200ms linear!important}
+  .pm.is-in{opacity:1}
+  .pm-links .w,.pm-strip li,.pm-foot{opacity:1!important;transform:none!important;transition:none!important}
+  .ph,.sph,.vph{transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="nav-in wrap">
+    <a class="brand" href="#home" aria-label="Samra Arshad, home" data-tap>
+      <svg id="nav-mark" class="mark" viewBox="-8 -8 106 176" aria-hidden="true"><defs><clipPath id="fb"><rect width="90" height="160" rx="12"/></clipPath></defs><g class="hu"><polygon points="0,0 90,0 90,40 41.25,40 30,60 54.05,60 31.55,100 0,100" fill="currentColor" clip-path="url(#fb)"/></g><g class="hl"><polygon points="90,160 0,160 0,120 48.75,120 60,100 35.95,100 58.45,60 90,60" fill="var(--cut)" clip-path="url(#fb)"/></g></svg>
+      <span class="word">Samra Arshad</span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <ul>
+        <li><a class="nl" href="#work" aria-current="page">Work</a></li>
+        <li class="dd">
+          <button class="nl" type="button" aria-expanded="false" aria-controls="svc-panel" id="svc-btn">Services
+            <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <div class="sheet" id="svc-panel" hidden>
+            <div class="sheet-in wrap">
+              <div class="lead">
+                <h2>What does your page need?</h2>
+                <p>Each service has its own page: what is included, real examples and the price range.</p>
+                <a class="ul" href="#services">All services</a>
+              </div>
+              <ul class="clips">
+                <li><a class="clip" href="#services/digital-marketing"><span class="frame"><span class="h h1"><img src="../../../_old-site/media/quran.jpg" alt=""></span><span class="h h2"><img src="../../../_old-site/media/quran.jpg" alt=""></span></span><span class="n">Digital marketing &amp; Meta ads</span><span class="p">Ads built to bring messages, not just reach.</span></a></li>
+                <li><a class="clip" href="#services/video-editing"><span class="frame"><span class="h h1"><img src="../../../_old-site/media/re-dream-home.jpg" alt=""></span><span class="h h2"><img src="../../../_old-site/media/re-dream-home.jpg" alt=""></span></span><span class="n">Video editing &amp; reels</span><span class="p">Raw phone clips in, finished reels out.</span></a></li>
+                <li><a class="clip" href="#services/content-writing"><span class="frame"><span class="h h1"><img src="../../../_old-site/media/re-3-mistakes.jpg" alt=""></span><span class="h h2"><img src="../../../_old-site/media/re-3-mistakes.jpg" alt=""></span></span><span class="n">Content writing</span><span class="p">Hooks, scripts, captions and ad copy.</span></a></li>
+                <li><a class="clip" href="#services/social-media"><span class="frame"><span class="h h1"><img src="../../../_old-site/media/tfq-make-time.jpg" alt=""></span><span class="h h2"><img src="../../../_old-site/media/tfq-make-time.jpg" alt=""></span></span><span class="n">Social media management</span><span class="p">A month of content, planned and posted.</span></a></li>
+                <li><a class="clip" href="#services/graphic-design"><span class="frame whole"><span class="h h1"><img src="../../../_old-site/media/menu.jpg" alt=""></span><span class="h h2"><img src="../../../_old-site/media/menu.jpg" alt=""></span></span><span class="n">Graphic design</span><span class="p">Posts, ad creatives, menus and offers.</span></a></li>
+              </ul>
+              <div class="strip-track" aria-hidden="true"><span class="sph"></span></div>
+            </div>
+          </div>
+        </li>
+        <li><a class="nl" href="#pricing">Pricing</a></li>
+        <li><a class="nl" href="#about">About</a></li>
+      </ul>
+    </nav>
+    <span class="ph" id="ph" aria-hidden="true"></span>
+    <a class="btn cta" href="#contact">Start a project <svg class="arr" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+    <a class="wa" href="https://wa.me/923204138296?text=Hi%20Samra%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20my%20page." data-tap>WhatsApp</a>
+    <button class="menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="pm" id="menu-btn" data-tap><span class="tl" aria-hidden="true"></span>Menu</button>
+  </div>
+</header>
+
+<dialog class="pm" id="pm" aria-label="Menu">
+  <div class="pm-in">
+    <div class="pm-top">
+      <a class="brand" href="#home" aria-label="Samra Arshad, home">
+        <svg class="mark" viewBox="-8 -8 106 176" style="height:32px" aria-hidden="true"><defs><clipPath id="fb2"><rect width="90" height="160" rx="12"/></clipPath></defs><g class="hu"><polygon points="0,0 90,0 90,40 41.25,40 30,60 54.05,60 31.55,100 0,100" fill="#f4f5f7" clip-path="url(#fb2)"/></g><g class="hl"><polygon points="90,160 0,160 0,120 48.75,120 60,100 35.95,100 58.45,60 90,60" fill="#ff5a3c" clip-path="url(#fb2)"/></g></svg>
+        <span class="word">Samra Arshad</span>
+      </a>
+      <button class="close-btn" type="button" data-close><span class="tl" aria-hidden="true"></span>Close</button>
+    </div>
+    <ul class="pm-strip" aria-label="Services">
+      <li><a href="#services/digital-marketing"><img src="../../../_old-site/media/quran.jpg" alt=""><span>Digital marketing &amp; Meta ads</span></a></li>
+      <li><a href="#services/video-editing"><img src="../../../_old-site/media/re-dream-home.jpg" alt=""><span>Video editing &amp; reels</span></a></li>
+      <li><a href="#services/content-writing"><img src="../../../_old-site/media/re-3-mistakes.jpg" alt=""><span>Content writing</span></a></li>
+      <li><a href="#services/social-media"><img src="../../../_old-site/media/tfq-make-time.jpg" alt=""><span>Social media management</span></a></li>
+      <li><a href="#services/graphic-design" class="whole"><img src="../../../_old-site/media/menu.jpg" alt=""><span>Graphic design</span></a></li>
+    </ul>
+    <nav aria-label="Main">
+      <span class="vtrack" aria-hidden="true"><span class="vph" id="vph"></span></span>
+      <ul class="pm-links">
+        <li><a class="row" href="#work" aria-current="page"><span class="w">Work</span></a></li>
+        <li><a class="row" href="#services"><span class="w">Services</span></a></li>
+        <li><a class="row" href="#pricing"><span class="w">Pricing</span></a></li>
+        <li><a class="row" href="#about"><span class="w">About</span></a></li>
+      </ul>
+    </nav>
+    <div class="pm-foot">
+      <a class="btn red" href="#contact">Start a project</a>
+      <a class="btn btn-line" href="https://wa.me/923204138296?text=Hi%20Samra%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20my%20page.">WhatsApp</a>
+      <div class="copy">
+        <span data-email>samra29810@gmail.com</span>
+        <button class="copy-btn" type="button" data-copy="samra29810@gmail.com" aria-label="Copy email address"><svg class="tick" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.2 3L12 3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-label>Copy email</span></button>
+        <span class="sr-only" data-status aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<main class="filler wrap" id="home">
+  <h1>Lab page for the navbar</h1>
+  <p class="lede">Point along the links: the playhead follows and returns to the page you are on. Services opens a strip of clips. Below 960px: WhatsApp and the menu.</p>
+  <p class="labnote">Filler content: her real posters, only so the page scrolls.</p>
+  <div class="grid">
+    <img src="../../../_old-site/media/tfq-tajweed.jpg" alt=""><img src="../../../_old-site/media/re-next-home.jpg" alt=""><img src="../../../_old-site/media/nilam.jpg" alt=""><img src="../../../_old-site/media/dopamine-trap.jpg" alt="">
+    <img src="../../../_old-site/media/tfq-teach.jpg" alt=""><img src="../../../_old-site/media/re-3-mistakes.jpg" alt=""><img src="../../../_old-site/media/quran.jpg" alt=""><img src="../../../_old-site/media/tfq-make-time.jpg" alt="">
+  </div>
+</main>
+
+<script src="../lab.js"></script>
+<script>
+const nav = document.getElementById("nav"), inner = nav.querySelector(".nav-in");
+const dd = Lab.dropdown(document.getElementById("svc-btn"), document.getElementById("svc-panel"), {
+  onOpen: () => { const c = document.querySelector(".clip"); setTimeout(() => movePh2(c), 0); }
+});
+Lab.hideOnScroll(nav, { keep: () => dd.isOpen() });
+Lab.tapStates();
+Lab.menu(document.getElementById("pm"), document.getElementById("menu-btn"), { openMs: 520, closeMs: 380 });
+document.querySelectorAll(".copy-btn").forEach(Lab.copyEmail);
+// desktop playhead: rests under the current page, glides to the link you point at or focus, returns after a pause
+const ph = document.getElementById("ph"), links = [...nav.querySelectorAll(".links .nl")];
+const home = links.find((l) => l.getAttribute("aria-current") === "page");
+let back;
+function movePh(el) {
+  const a = el.getBoundingClientRect(), b = inner.getBoundingClientRect();
+  const pad = 14, x = a.left - b.left + pad, w = a.width - pad * 2;
+  ph.style.transform = `translateX(${x}px) scaleX(${w})`;
+  links.forEach((l) => l.classList.toggle("is-aim", l === el));
+}
+links.forEach((l) => {
+  l.addEventListener("pointerenter", () => { clearTimeout(back); movePh(l); });
+  l.addEventListener("focus", () => { clearTimeout(back); movePh(l); });
+  l.addEventListener("pointerdown", () => { clearTimeout(back); movePh(l); });
+});
+nav.querySelector(".links").addEventListener("pointerleave", () => { back = setTimeout(() => { if (!dd.isOpen()) movePh(home); }, 300); });
+nav.querySelector(".links").addEventListener("focusout", (e) => { if (!nav.querySelector(".links").contains(e.relatedTarget)) movePh(home); });
+addEventListener("resize", () => movePh(home));
+document.fonts.ready.then(() => { ph.style.transition = "none"; movePh(home); requestAnimationFrame(() => (ph.style.transition = "")); });
+
+// strip playhead under the clips
+const sph = document.querySelector(".sph"), track = document.querySelector(".strip-track");
+function movePh2(c) {
+  const a = c.getBoundingClientRect(), b = track.getBoundingClientRect();
+  sph.style.transform = `translateX(${a.left - b.left}px) scaleX(${a.width})`;
+}
+document.querySelectorAll(".clip").forEach((c) => { c.addEventListener("pointerenter", () => movePh2(c)); c.addEventListener("focus", () => movePh2(c)); });
+
+// phone sheet: vertical playhead at the current page; a press sends it to the row under the finger
+const vph = document.getElementById("vph"), vnav = document.querySelector(".pm nav"), rows = [...document.querySelectorAll(".pm-links .row")];
+const vhome = rows.find((r) => r.getAttribute("aria-current") === "page");
+function moveV(r) {
+  const a = r.getBoundingClientRect(), b = vnav.getBoundingClientRect();
+  vph.style.transform = `translateY(${a.top - b.top + 12}px) scaleY(${a.height - 24})`;
+  rows.forEach((x) => x.classList.toggle("is-aim", x === r));
+}
+rows.forEach((r) => { r.addEventListener("pointerdown", () => moveV(r)); r.addEventListener("focus", () => moveV(r)); });
+document.getElementById("menu-btn").addEventListener("click", () => requestAnimationFrame(() => { vph.style.transition = "none"; moveV(vhome); requestAnimationFrame(() => (vph.style.transition = "")); }));
+
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+ "name": "koto-phone",
+ "url": "https://koto.studio",
+ "action": "tap=text=Menu",
+ "at": "2026-12-14T20:25:18.459Z",
+ "viewport": [
+  390,
+  844
+ ],
+ "phone": true,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "goto: page.goto: Timeout 45000ms exceeded."
+ ],
+ "status": null,
+ "error": "locator.all: Target page, context or browser has been closed"
+}

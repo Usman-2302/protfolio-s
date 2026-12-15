@@ -1,0 +1,70 @@
+{
+ "name": "thelinestudio-gpu",
+ "url": "https://thelinestudio.com",
+ "action": "scroll",
+ "at": "2026-12-14T20:18:59.184Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "full Chromium, new headless, GPU",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 9613,
+ "sticky": [
+  {
+   "el": "div.home-hero__sticky",
+   "top": "0px",
+   "size": [
+    1440,
+    900
+   ],
+   "pageY": 0,
+   "travelPx": 1800,
+   "travelScreens": 2
+  },
+  {
+   "el": "div.home-featured-work__sticky",
+   "top": "0px",
+   "size": [
+    1440,
+    900
+   ],
+   "pageY": 2046,
+   "travelPx": 1800,
+   "travelScreens": 2
+  },
+  {
+   "el": "div.footer__sticky",
+   "top": "0px",
+   "size": [
+    1440,
+    900
+   ],
+   "pageY": 8021,
+   "travelPx": 692,
+   "travelScreens": 0.77
+  }
+ ],
+ "endScrollY": 8912,
+ "stack": {
+  "gsap": false,
+  "lenis": true,
+  "locomotive": false,
+  "next": false,
+  "nuxt": true,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": [
+   "lenis",
+   "gsap"
+  ]
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "name": "collins",
+ "url": "https://wearecollins.com",
+ "action": "load",
+ "at": "2026-12-14T20:14:04.217Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "times are ms after navigation start, on this machine and connection",
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "paint": {
+  "fcp": 3780,
+  "domContentLoaded": 6340,
+  "load": 0
+ },
+ "covers": [],
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": true,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": []
+ },
+ "film": {
+  "framesCaught": 61,
+  "sheetOffsets": [
+   "0ms",
+   "3984ms",
+   "5917ms",
+   "7884ms"
+  ]
+ }
+}

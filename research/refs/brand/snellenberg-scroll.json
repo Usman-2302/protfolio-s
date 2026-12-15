@@ -1,0 +1,37 @@
+{
+ "name": "snellenberg",
+ "url": "https://dennissnellenberg.com",
+ "action": "scroll",
+ "at": "2026-12-14T18:28:29.732Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 900,
+ "sticky": [],
+ "endScrollY": 0,
+ "stack": {
+  "gsap": true,
+  "gsapVersion": "3.9.1",
+  "lenis": false,
+  "locomotive": true,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": [
+   "gsap",
+   "barba"
+  ]
+ }
+}

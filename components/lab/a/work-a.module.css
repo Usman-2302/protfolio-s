@@ -1,0 +1,120 @@
+/* Direction A · Selected work. Motion values from MOTION.md via tokens. */
+
+.section { padding: clamp(72px, 9vw, 128px) 24px; max-width: 1288px; margin-inline: auto; }
+.head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: clamp(28px, 4vw, 48px); }
+
+.all {
+  position: relative;
+  padding: 12px 0;
+  font: 600 var(--text-ui) / 1 var(--font-sans);
+  text-decoration: none;
+  color: var(--color-ink);
+}
+.all::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 1.5px;
+  background: var(--color-cut);
+  transform: scaleX(0) skewX(calc(var(--angle-cut) * -1));
+  transform-origin: right;
+  transition: transform var(--dur-hover) var(--ease-cut);
+}
+.all:hover::after, .all:focus-visible::after { transform: scaleX(1) skewX(calc(var(--angle-cut) * -1)); transform-origin: left; }
+
+.grid { columns: 3; column-gap: 20px; }
+.card {
+  break-inside: avoid;
+  margin-bottom: 36px;
+}
+.armed .card { opacity: 0; transform: translateY(16px); }
+.armed.seen .card {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--dur-enter) var(--ease-out), transform var(--dur-enter) var(--ease-out);
+  transition-delay: calc(var(--i) * 60ms);
+}
+
+.media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-ink);
+}
+.fill, .fillLink, .split, .split img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fill { object-fit: cover; }
+.fillLink { display: block; }
+.split img { object-fit: cover; transition: transform var(--dur-polite) var(--ease-cut), opacity var(--dur-polite) var(--ease-out); }
+.halfA { clip-path: polygon(0 0, calc(var(--t) + 1px) 0, calc(var(--b) + 1px) 100%, 0 100%); }
+.halfB { clip-path: polygon(var(--t) 0, 100% 0, 100% 100%, var(--b) 100%); }
+
+/* hover: the halves slip along the cut (designs); a reel opens and plays (videos) */
+@media (hover: hover) and (pointer: fine) {
+  .media:hover .halfA { transform: translate(-6px, 10px); }
+  .media:hover .halfB { transform: translate(6px, -10px); }
+}
+.playing .halfA { transform: translate(-40%, 70%); opacity: 0; }
+.playing .halfB { transform: translate(40%, -70%); opacity: 0; }
+
+.play {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.play:focus-visible { outline: 2px solid var(--color-cut); outline-offset: -4px; border-radius: var(--radius-card); }
+.playIcon {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-btn);
+  background: var(--color-chip);
+  transition: transform var(--dur-hover) var(--ease-out), opacity var(--dur-hover) var(--ease-out);
+}
+.playIcon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 12px;
+  height: 14px;
+  background: var(--color-ink);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  translate: 2px 0;
+}
+.playing .playIcon::before { width: 12px; height: 12px; clip-path: inset(0 round 2px); translate: 0 0; }
+.play:active .playIcon { transform: scale(0.94); }
+@media (hover: hover) and (pointer: fine) {
+  .playIcon { opacity: 0; transform: translateY(4px); }
+  .media:hover .playIcon, .play:focus-visible .playIcon { opacity: 1; transform: none; }
+}
+
+.meta { margin-top: 16px; display: grid; gap: 4px; }
+.title { font: 600 1.0625rem / 1.3 var(--font-sans); }
+.title a { color: inherit; text-decoration: none; }
+.title a:hover { text-decoration: underline; text-decoration-color: var(--color-cut); text-underline-offset: 4px; }
+
+@media (max-width: 860px) {
+  .grid {
+    columns: auto;
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 24px;
+    margin-inline: -24px;
+    padding: 0 24px 8px;
+    scrollbar-width: none;
+  }
+  .card { flex: 0 0 66vw; scroll-snap-align: start; margin-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { opacity: 1; transform: none; }
+}

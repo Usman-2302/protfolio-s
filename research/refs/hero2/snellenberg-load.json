@@ -1,0 +1,70 @@
+{
+ "name": "snellenberg",
+ "url": "https://dennissnellenberg.com",
+ "action": "load",
+ "at": "2026-12-14T20:54:34.449Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "full Chromium, new headless, GPU",
+ "notes": [
+  "times are ms after navigation start, on this machine and connection",
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "paint": {
+  "fcp": 6356,
+  "domContentLoaded": 5817,
+  "load": 9774
+ },
+ "covers": [
+  {
+   "el": "div.loading-container",
+   "shown": 5332,
+   "gone": null,
+   "bg": "rgba(0, 0, 0, 0)",
+   "z": "800"
+  },
+  {
+   "el": "main#home.main",
+   "shown": 5332,
+   "gone": null,
+   "bg": "rgb(255, 255, 255)",
+   "z": "auto"
+  },
+  {
+   "el": "div.main-wrap",
+   "shown": 5332,
+   "gone": null,
+   "bg": "rgba(0, 0, 0, 0)",
+   "z": "auto"
+  }
+ ],
+ "stack": {
+  "gsap": true,
+  "gsapVersion": "3.9.1",
+  "lenis": false,
+  "locomotive": true,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": [
+   "gsap",
+   "barba"
+  ]
+ },
+ "film": {
+  "framesCaught": 82,
+  "sheetOffsets": [
+   "0ms",
+   "7949ms"
+  ]
+ }
+}

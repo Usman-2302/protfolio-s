@@ -1,0 +1,36 @@
+{
+ "name": "freight-desk",
+ "url": "https://www.studiofreight.com",
+ "action": "scroll",
+ "at": "2026-12-14T20:31:18.693Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 900,
+ "sticky": [],
+ "endScrollY": 0,
+ "stack": {
+  "gsap": false,
+  "lenis": true,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": [
+   "lenis",
+   "gsap"
+  ]
+ }
+}
