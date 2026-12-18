@@ -1,0 +1,50 @@
+{
+ "name": "locomotive-agency",
+ "url": "https://locomotive.ca/en/agency",
+ "action": "scroll",
+ "at": "2026-12-18T19:57:15.353Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 7613,
+ "sticky": [
+  {
+   "el": "div.c-about-figure_inner",
+   "top": "0px",
+   "size": [
+    1440,
+    390
+   ],
+   "pageY": 0,
+   "travelPx": 510,
+   "travelScreens": 0.57
+  }
+ ],
+ "endScrollY": 6713,
+ "stack": {
+  "gsap": false,
+  "lenis": true,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 3,
+  "inBundles": [
+   "gsap",
+   "lenis",
+   "three",
+   "barba"
+  ]
+ }
+}

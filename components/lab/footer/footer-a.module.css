@@ -47,11 +47,14 @@
 .copy { display: contents; }
 .copyBtn {
   grid-column: 4; justify-self: end; position: relative; z-index: 2; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-width: 96px; height: 48px; padding: 0 16px; border: 0; border-radius: var(--radius-btn); background: var(--color-white); color: var(--color-ink);
+  width: 48px; height: 48px; padding: 0; border: 0; border-radius: var(--radius-btn); background: var(--color-white); color: var(--color-ink);
   box-shadow: inset 0 0 0 1px var(--color-line); font: 600 14px / 1 var(--font-sans); cursor: pointer;
   transition: transform var(--dur-press) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out), background-color var(--dur-state) var(--ease-out);
 }
-.row:has(.copyBtn) { grid-template-columns: 160px minmax(0, 1.4fr) minmax(0, 1fr) 96px; }
+.row:has(.copyBtn) { grid-template-columns: 160px minmax(0, 1.4fr) minmax(0, 1fr) 56px; }
+.copyBtn svg { transition: transform var(--dur-hover) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .copyBtn:hover svg { transform: translate(-1px, -1px); } }
+.copyBtn[data-state="copied"] { color: var(--color-ink); }
 @media (hover: hover) and (pointer: fine) { .copyBtn:hover { box-shadow: inset 0 0 0 1px var(--color-ink); } }
 .copyBtn:active { transform: scale(0.97); }
 .copyBtn:focus-visible { outline: 2px solid var(--color-cut-on-ink); outline-offset: 2px; }

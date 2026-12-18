@@ -1,0 +1,48 @@
+/* Process A diagrams. LAB ONLY. Scroll-scrubbed (MOTION.md: scroll-driven only where a section is a sequence):
+   each part maps the step's progress --s into its own window [--a, --b] as --t, linear with the wheel (Lenis
+   smooths it on desktop). --s defaults to 1, so without script and under reduced motion every diagram is complete. */
+.svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.k { --t: clamp(0, (var(--s, 1) - var(--a)) / (var(--b) - var(--a)), 1); }
+.draw { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--t)); }
+.pop { opacity: var(--t); transform: translateY(calc((1 - var(--t)) * 10px)) scale(calc(0.9 + var(--t) * 0.1)); transform-box: fill-box; transform-origin: 50% 100%; }
+.gx { transform: scaleX(var(--t)); transform-box: fill-box; transform-origin: 0 50%; }
+.gy { transform: scaleY(var(--t)); transform-box: fill-box; transform-origin: 50% 100%; }
+.fade { opacity: var(--t); }
+.move { transform: translateX(calc(var(--t) * var(--dx) * 1px)); }
+
+/* after the cut, the clip's right part slips 4 units along the timeline (the mark's slip) */
+.slip { --a: 0.62; --b: 0.72; --t: clamp(0, (var(--s, 1) - var(--a)) / (var(--b) - var(--a)), 1); transform: translateX(calc(var(--t) * 4px)); }
+
+/* paint: ink lines, one cut-red event per scene */
+.ink { fill: none; stroke: var(--color-ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.soft { fill: none; stroke: var(--color-line-strong); stroke-width: 2; stroke-linecap: round; }
+.soft2 { fill: var(--color-line); }
+.inkFill { fill: var(--color-ink); }
+.bar { fill: var(--color-line-strong); }
+.clip { fill: var(--color-paper-deep); stroke: var(--color-ink); stroke-width: 2; }
+.paperDeep { fill: var(--color-paper-deep); }
+.red { fill: var(--color-cut); }
+.redS { fill: none; stroke: var(--color-cut); stroke-width: 2; stroke-linecap: round; }
+.onRed { fill: var(--color-white); opacity: 0.9; }
+.tick { fill: none; stroke: var(--color-white); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.tickOnRed { fill: none; stroke: var(--color-white); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the lit, complete step runs one calm loop (MOTION.md ambient: one loop per screen; the lit step is on screen) */
+[data-loop] .loopTick { animation: tickLoop calc(var(--dur-move) * 3) var(--ease-out) infinite; }
+@keyframes tickLoop { 0%, 12% { stroke-dashoffset: 1; } 40%, 100% { stroke-dashoffset: 0; } }
+[data-loop] .loopLine { animation: lineLoop calc(var(--dur-move) * 3) var(--ease-in-out) infinite; }
+@keyframes lineLoop { 0%, 8% { transform: scaleX(0); } 45%, 100% { transform: scaleX(1); } }
+[data-loop] .loopPulse { animation: pulse calc(var(--dur-move) * 2) var(--ease-in-out) infinite; }
+@keyframes pulse { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+[data-loop] .loopHead { animation: headRun calc(var(--dur-move) * 3) linear infinite; }
+@keyframes headRun { from { transform: translateX(0); } to { transform: translateX(150px); } }
+[data-loop] .loopBar { animation: barRun calc(var(--dur-move) * 3) linear infinite; }
+@keyframes barRun { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+[data-loop] .loopPing { animation: ping calc(var(--dur-move) * 3) var(--ease-out) infinite; animation-delay: calc(var(--n, 0) * var(--dur-polite)); }
+@keyframes ping { 0% { opacity: 0; transform: translateY(10px) scale(0.9); } 14%, 78% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: translateY(-4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .svg { --s: 1 !important; }
+  [data-loop] :is(.loopTick, .loopLine, .loopPulse, .loopHead, .loopBar, .loopPing) { animation: none; }
+}

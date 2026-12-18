@@ -66,3 +66,18 @@ Global finish: antialiased, `text-wrap: balance` on headings, `pretty` on paragr
 
 ## Open
 - Real results, testimonials and prices (mock until then).
+
+## Token set (2026-12-19, owner: "design token are not good we need best")
+Mirror of `app/globals.css`. Names never change; values change only here and there together.
+
+| Group | Tokens |
+|---|---|
+| Surfaces | `paper` #F4F5F7 ground · `paper-deep` #ECEEF1 wells and empty media · `white` cards · `ink` #0A0A0A (Jet Black, client) dark chapters · `ink-raise` #17181C surfaces on ink |
+| Lines | `line` #E2E4E8 hairline · `line-strong` #C9CCD2 inputs and dividers that must read · `ink-line` on ink |
+| Text | `ink` headings · `graphite` #2A2D33 body · `muted` #5D626C support (≥ 4.5:1 on paper) · `subtle` #8A8F98 placeholders and decoration only |
+| Red | `cut` #D9381E · `cut-hover` #C22F16 · `cut-press` #A9280F · `cut-on-ink` #FF5A3C · `cut-tint` #FFE9E4 (thin strips only, never behind red text) · `ok` #1F7A4D done states |
+| Type | display 48→104 · h2 32→48 · h3 22→28 (Melodrama) · h4 18→20 · lead 18→23 · body 16→18 · small 14 · ui 15 (Switzer) · meta 13 · xs 12 (mono) |
+| Depth | `shadow-ring` cards at rest · `shadow-raise` hover lift · `shadow-float` menus, panels, sticky players |
+| Layout | `section-y` 72→128 · `section-y-tight` 56→96 · `gutter` 20→40 · `grid-gap` 16→24 · `container` 1312 · `measure` 66ch |
+| Motion | durations and curves as MOTION.md · `stagger-words` 45 · `stagger-list` 30 · `stagger-cards` 60 |
+| Layers | `z-nav` 50 · `z-menu` 60 · `z-intro` 900 · `z-lab` 1000 |

@@ -1,0 +1,12 @@
+/* Entrance family (MOTION.md): words 800ms from 105% in a clip, 45ms apart; content 16px rise 600ms. */
+.clip { display: inline-block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; vertical-align: top; }
+.word { display: inline-block; transition: transform var(--dur-heading) var(--ease-out); transition-delay: calc(var(--i, 0) * var(--stagger-words)); }
+:global([data-armed]):not([data-in]) .word { transform: translateY(105%); }
+
+.rise { transition: opacity var(--dur-enter) var(--ease-out), transform var(--dur-enter) var(--ease-out); transition-delay: calc(var(--step, 0) * var(--stagger-cards) + 160ms); }
+:global([data-armed]):not([data-in]) .rise { opacity: 0; transform: translateY(16px); }
+
+@media (prefers-reduced-motion: reduce) {
+  :global([data-armed]):not([data-in]) .word { transform: none; }
+  :global([data-armed]):not([data-in]) .rise { transform: none; }
+}

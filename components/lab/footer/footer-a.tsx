@@ -98,7 +98,7 @@ export function FooterA() {
           <li className={s.row}>
             <span className={s.flood} aria-hidden />
             <span className={s.label}>Email</span>
-            <CopyEmail classes={{ root: s.copy, addr: s.value, btn: s.copyBtn, tick: s.tick, msg: s.meta }} />
+            <CopyEmail iconOnly classes={{ root: s.copy, addr: s.value, btn: s.copyBtn, tick: s.tick, msg: s.meta }} />
           </li>
           <li className={s.row}>
             <span className={s.flood} aria-hidden />

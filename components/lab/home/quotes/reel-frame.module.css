@@ -1,0 +1,39 @@
+/* Reel frame: 9:16, r10, always a poster. Hover 220, chip label 330, press 150 (MOTION.md tokens). */
+.frame { position: relative; overflow: hidden; border-radius: var(--radius-card); background: var(--color-ink); isolation: isolate; transition: transform var(--dur-press) var(--ease-out); }
+.frame:active { transform: scale(0.985); }
+.poster { object-fit: cover; transition: transform var(--dur-polite) var(--ease-out); }
+.video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--dur-hover) var(--ease-out); }
+.frame:not([data-mode="rest"]) .video { opacity: 1; }
+
+.hit { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; padding: 12px; border: 0; background: transparent; cursor: pointer; border-radius: inherit; }
+.hit:focus-visible { outline: 2px solid var(--color-cut); outline-offset: 3px; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; border-radius: var(--radius-input);
+  background: var(--color-chip); color: var(--color-ink); font: 500 var(--text-xs) / 1 var(--font-mono); white-space: nowrap;
+  transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+.glyph { width: 12px; height: 12px; fill: currentColor; flex: none; }
+.chipText { display: inline-block; }
+.frame[data-mode="sound"] .chip { background: var(--color-cut); color: var(--color-white); }
+.hit:active .chip { transform: scale(0.96); }
+.hit:focus-visible .chip { background: var(--color-ink); color: var(--color-paper); }
+@media (hover: hover) and (pointer: fine) {
+  .frame:hover .poster { transform: scale(1.03); }
+  .hit:hover .chip { background: var(--color-ink); color: var(--color-paper); }
+  .frame[data-mode="sound"] .hit:hover .chip { background: var(--color-cut-hover); color: var(--color-white); }
+}
+
+/* the playhead: a cut-red line along the foot */
+.head { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: 3px; background: var(--color-cut); transform: scaleX(var(--p, 0)); transform-origin: left; pointer-events: none; opacity: 0; transition: opacity var(--dur-hover) var(--ease-out); }
+.frame:not([data-mode="rest"]) .head { opacity: 1; }
+
+/* compact: a small frame keeps only the glyph in its chip */
+.frame[data-compact] .hit { padding: 8px; }
+.frame[data-compact] .chip { min-height: 28px; padding: 0 8px; }
+.frame[data-compact] .chipText { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .poster, .video, .chip, .head, .frame { transition: none; }
+  .frame:hover .poster { transform: none; }
+}

@@ -9,6 +9,9 @@ import s from "./s-window.module.css";
 // seam (upper half new, lower half still the old reel), then finishes. One angle, ours.
 // Geometry from brand/mark.svg (90 × 160 units).
 type Video = Extract<Media, { kind: "video" }>;
+// Muted, the window plays a 4s silent preview (~150 KB, public/media/preview/) instead of the full reel
+// (1-5 MB): the hero shows little clips (owner, 2026-12-19). Sound on swaps the shot to the full reel.
+const preview = (src: string) => src.replace("/media/", "/media/preview/");
 
 export const MARK_UPPER = "0 0, 100% 0, 100% 25%, 45.83% 25%, 33.33% 37.5%, 60.06% 37.5%, 35.06% 62.5%, 0 62.5%";
 export const MARK_LOWER = "100% 100%, 0 100%, 0 75%, 54.17% 75%, 66.67% 62.5%, 39.94% 62.5%, 64.94% 37.5%, 100% 37.5%";
@@ -66,7 +69,7 @@ export const SWindow = forwardRef<SWindowHandle, Props>(function SWindow(
     v.addEventListener("timeupdate", tick);
     run();
     return () => { io.disconnect(); v.removeEventListener("timeupdate", tick); };
-  }, [top.k, open, paused, slot, onEnd, onTime]);
+  }, [top.k, open, paused, slot, onEnd, onTime, sound]);
 
   useEffect(() => {
     vids.current.forEach((v, key) => { v.muted = key !== top.k || !sound; });
@@ -83,7 +86,7 @@ export const SWindow = forwardRef<SWindowHandle, Props>(function SWindow(
             <video
               ref={(el) => { if (el) vids.current.set(sh.k, el); else vids.current.delete(sh.k); }}
               className={s.video}
-              src={r.src}
+              src={sound && n === shots.length - 1 ? r.src : preview(r.src)}
               poster={r.poster}
               muted
               loop

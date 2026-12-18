@@ -5,6 +5,8 @@
 // and its real reel plays through the S frame itself (the mark's two halves as a window). In the bar a red
 // playhead on the bottom track marks the active page and glides to what you point at. Over ink chapters the bar
 // turns ink. Phone: the shared bottom-sheet menu.
+// 2026-12-19 owner picked B and asked for A's good parts: from A, the wordmark folds into the mark once you are
+// deep in a page (unfolds on hover or focus), and each index row carries its real poster, as A's contact sheet did.
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Mark } from "@/components/mark";
@@ -48,7 +50,7 @@ export function NavB() {
   useEffect(() => {
     keep.current = open;
   }, [open]);
-  const { hidden, scrolled, tone } = useBar(bar, keep);
+  const { hidden, scrolled, deep, tone } = useBar(bar, keep);
   const isCurrent = useCurrent();
   const [on, setOn] = useState(0);
   useTapStates(bar, s.tapped);
@@ -77,7 +79,7 @@ export function NavB() {
   };
 
   return (
-    <header ref={bar} className={s.bar} data-hidden={hidden || undefined} data-scrolled={scrolled || undefined} data-tone={tone}>
+    <header ref={bar} className={s.bar} data-hidden={hidden || undefined} data-scrolled={scrolled || undefined} data-deep={deep || undefined} data-tone={tone}>
       <div className={s.inner}>
         <Link href="/" className={s.brand} aria-label={`${site.name}, home`} data-tap>
           <span id="nav-mark" className={s.markBox}>
@@ -114,6 +116,8 @@ export function NavB() {
                             <span className={s.tab} aria-hidden />
                             <span className={s.n}>{sv.name}</span>
                             <span className={s.p}>{serviceLine[sv.slug]}</span>
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img className={s.thumb} src={serviceReel[sv.slug].poster} alt="" loading="lazy" />
                           </Link>
                         </li>
                       ))}

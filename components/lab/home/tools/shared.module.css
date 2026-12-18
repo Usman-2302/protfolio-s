@@ -1,0 +1,2 @@
+.logo { display: block; width: 100%; height: 100%; background: currentColor; mask: var(--src) center / contain no-repeat; -webkit-mask: var(--src) center / contain no-repeat; }
+.word { display: grid; place-items: center; width: 100%; height: 100%; font: 700 var(--text-meta) / 1 var(--font-sans); letter-spacing: -0.01em; white-space: nowrap; }

@@ -66,30 +66,6 @@ export const selectedWork: Pick[] = [
   pick("product-design", "/media/menu.jpg"),
 ];
 
-/** Client chapters on Home (direction 2). The first lead is the reel the hero hands over. */
-export const chapters: { project: Project; lead: Pick; pieces: Pick[] }[] = [
-  {
-    project: projects.find((p) => p.slug === "time-for-quran")!,
-    lead: pick("time-for-quran", "/media/tfq-tajweed.mp4"),
-    pieces: [pick("time-for-quran", "/media/tfq-journey.jpg"), pick("time-for-quran", "/media/tfq-teach.mp4"), pick("time-for-quran", "/media/tfq-parents.jpg")],
-  },
-  {
-    project: projects.find((p) => p.slug === "property-reels")!,
-    lead: pick("property-reels", "/media/re-3-mistakes.mp4"),
-    pieces: [pick("property-reels", "/media/re-next-home.mp4"), pick("property-reels", "/media/realestate-consult.jpg")],
-  },
-  {
-    project: projects.find((p) => p.slug === "product-ads")!,
-    lead: pick("product-ads", "/media/nilam.mp4"),
-    pieces: [pick("product-ads", "/media/burger.mp4"), pick("product-ads", "/media/quran.mp4")],
-  },
-  {
-    project: projects.find((p) => p.slug === "product-design")!,
-    lead: pick("product-design", "/media/menu.jpg"),
-    pieces: [pick("product-design", "/media/sneaker.jpg"), pick("product-design", "/media/podcast.jpg"), pick("product-design", "/media/pastry.jpg")],
-  },
-];
-
 /** Direction 1 timeline. Reels track: every 9:16 reel. Designs track: her posts and menus.
  *  Hooks track: the title line each reel opens on, aligned under its reel (her writing). */
 export const timelineReels: VideoPick[] = projects.flatMap((p) =>

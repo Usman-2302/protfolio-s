@@ -9,7 +9,17 @@ import { reduced } from "@/components/lab/nav/shared";
 
 type Classes = { root?: string; addr?: string; btn?: string; tick?: string; msg?: string };
 
-export function CopyEmail({ classes = {}, rest = "Copy", showAddress = true }: { classes?: Classes; rest?: string; showAddress?: boolean }) {
+/** The copy glyph: two frames, the front one with the brand's 10px-corner feel at icon size, 2px stroke. */
+function CopyGlyph({ className }: { className?: string }) {
+  return (
+    <svg className={className} width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="6" y="2.5" width="9.5" height="11" rx="2" />
+      <path d="M12 15.5H4.5a2 2 0 0 1-2-2V6" />
+    </svg>
+  );
+}
+
+export function CopyEmail({ classes = {}, rest = "Copy", showAddress = true, iconOnly = false }: { classes?: Classes; rest?: string; showAddress?: boolean; iconOnly?: boolean }) {
   const [state, setState] = useState<"" | "copied" | "failed">("");
   const addr = useRef<HTMLAnchorElement>(null);
   const label = useRef<HTMLSpanElement>(null);
@@ -50,11 +60,13 @@ export function CopyEmail({ classes = {}, rest = "Copy", showAddress = true }: {
         {site.email.split("@")[0]}
         <wbr />@{site.email.split("@")[1]}
       </a>
-      <button type="button" className={classes.btn} data-state={state || undefined} onClick={copy} aria-label="Copy email address" data-tap>
-        {state === "copied" && <Tick className={classes.tick} />}
-        <span ref={label} style={{ display: "inline-block" }}>
-          {state === "copied" ? "Copied" : state === "failed" ? "Select it" : rest}
-        </span>
+      <button type="button" className={classes.btn} data-state={state || undefined} data-icon={iconOnly || undefined} onClick={copy} aria-label="Copy email address" title={iconOnly ? "Copy email address" : undefined} data-tap>
+        {state === "copied" ? <Tick className={classes.tick} /> : <CopyGlyph />}
+        {!iconOnly && (
+          <span ref={label} style={{ display: "inline-block" }}>
+            {state === "copied" ? "Copied" : state === "failed" ? "Select it" : rest}
+          </span>
+        )}
       </button>
       <span className={classes.msg ?? "sr-only"} aria-live="polite">
         {msg}

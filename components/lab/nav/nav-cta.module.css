@@ -1,7 +1,7 @@
-/* Navbar scale of the hero's primary button. Hover 380 polite on the cut curve, press 150 (MOTION.md). */
+/* Navbar scale of the hero's primary button. Hover = polite on the cut curve, press = press (MOTION.md). */
 .btn {
-  position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 14px;
-  height: 46px; padding: 0 5px 0 18px; border-radius: var(--radius-btn); background: var(--color-ink); color: var(--color-paper);
+  position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 10px;
+  height: 44px; padding: 0 20px 0 16px; border-radius: var(--radius-btn); background: var(--color-ink); color: var(--color-paper);
   font: 600 var(--text-ui) / 1 var(--font-sans); letter-spacing: 0.005em; white-space: nowrap; text-decoration: none;
   transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out);
 }
@@ -10,32 +10,28 @@
 .btn:focus-visible { outline: 2px solid var(--color-cut); outline-offset: 3px; }
 .flood { position: absolute; inset: 0 -30%; z-index: -1; background: var(--color-cut); transform: translateX(105%) skewX(calc(var(--angle-cut) * -1)); transition: transform var(--dur-polite) var(--ease-cut); }
 .btn[data-tone="ink"] .flood { background: var(--color-cut-on-ink); }
+/* the slot from the S mark, both ends at the brand angle */
+.slot { flex: none; width: 11px; height: 12px; background: var(--color-cut); clip-path: polygon(6.8px 0, 100% 0, calc(100% - 6.8px) 100%, 0 100%); transition: background-color var(--dur-polite) var(--ease-out), transform var(--dur-polite) var(--ease-cut); }
+.btn[data-tone="ink"] .slot { background: var(--color-cut-on-ink); }
 .roll { position: relative; display: inline-grid; overflow: hidden; line-height: 1.25; }
 .a, .b { grid-area: 1 / 1; transition: transform var(--dur-polite) var(--ease-cut); }
 .b { transform: translateY(110%); }
-.tab { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 6px; background: var(--color-cut); overflow: hidden; transition: background-color var(--dur-polite) var(--ease-out); }
-.btn[data-tone="ink"] .tab { background: var(--color-cut-on-ink); }
-.arrow { width: 15px; height: 15px; fill: none; stroke: var(--color-white); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.btn[data-tone="ink"] .arrow { stroke: var(--color-ink); }
+
 @media (hover: hover) and (pointer: fine) {
   .btn:hover .flood { transform: translateX(0) skewX(calc(var(--angle-cut) * -1)); }
   .btn:hover .a { transform: translateY(-110%); }
   .btn:hover .b { transform: none; }
-  .btn:hover .tab { background: var(--color-ink); }
-  .btn:hover .arrow { animation: through 500ms var(--ease-cut); stroke: var(--color-white); }
+  .btn:hover .slot { background: var(--color-white); transform: translateX(2px); }
   .btn[data-tone="ink"]:hover { color: var(--color-ink); }
 }
 .btn:focus-visible .flood { transform: translateX(0) skewX(calc(var(--angle-cut) * -1)); }
 .btn:focus-visible .a { transform: translateY(-110%); }
 .btn:focus-visible .b { transform: none; }
-.btn:focus-visible .tab { background: var(--color-ink); }
-.btn:focus-visible .arrow { stroke: var(--color-white); }
+.btn:focus-visible .slot { background: var(--color-white); }
 @media (hover: none) {
   .btn:active .flood { transform: translateX(0) skewX(calc(var(--angle-cut) * -1)); transition-duration: var(--dur-press); }
+  .btn:active .slot { background: var(--color-white); }
 }
-@keyframes through {
-  0% { transform: none; }
-  45% { transform: translateX(140%); }
-  46% { transform: translateX(-140%); }
-  100% { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .flood, .a, .b, .slot { transition-duration: 1ms; }
 }

@@ -124,7 +124,6 @@
 .slate dd { margin: 0; color: var(--color-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tc { font-variant-numeric: tabular-nums; }
 .ctas { display: grid; gap: 12px; }
-.ctas > :first-child { justify-content: space-between; }
 .fact { margin-top: 20px; font: 400 var(--text-meta) / 1.5 var(--font-mono); color: var(--color-muted); }
 
 .stripSlot { height: 64px; width: 100%; }
@@ -168,7 +167,8 @@
   z-index: 4;
   overflow: hidden;
   display: grid;
-  grid-template-rows: auto auto auto auto 1fr;
+  grid-template-rows: auto auto auto auto auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   row-gap: calc(var(--h) * 10px);
   border-radius: var(--radius-panel);
@@ -333,15 +333,107 @@
 .plain .workHead { opacity: 1; transform: none; margin-bottom: 24px; }
 .plain .dockSlot, .plain .tracksSlot { display: none; }
 
+/* ================= polish pass (owner, 2026-12-19: "more premium, few key improvements, same logic") ================= */
+
+/* the work chapter stays on paper (owner, 2026-12-19: the dark version rejected); the editor panel is a white surface */
+
+/* services: each row carries its real poster; the live row fills white along the cut */
+.svc { isolation: isolate; border-radius: var(--radius-card); }
+.svc::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--radius-card); background: var(--color-white); box-shadow: var(--shadow-ring);
+  clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%);
+  transition: clip-path var(--dur-polite) var(--ease-cut);
+}
+.svc.on::before { clip-path: polygon(0 0, 130% 0, 100% 100%, -30% 100%); }
+.services { border-top: 0; display: grid; gap: 2px; }
+.svc { border-bottom: 0; }
+.svc + .svc::after { content: ""; position: absolute; left: 12px; right: 12px; top: -1px; height: 1px; background: var(--color-line); }
+.svc.on::after, .svc.on + .svc::after { opacity: 0; }
+.svcBtn { align-items: center; gap: 14px; padding: 8px 12px 8px 8px; min-height: 64px; }
+.svcThumb {
+  flex: none; width: 28px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 5px;
+  filter: grayscale(1); opacity: 0.6; transition: filter var(--dur-polite) var(--ease-out), opacity var(--dur-hover) var(--ease-out), transform var(--dur-polite) var(--ease-cut);
+}
+.svcBtn:hover .svcThumb, .on .svcThumb { filter: none; opacity: 1; }
+.on .svcThumb { transform: scale(1.08); }
+.svcName { padding-top: 0; font: 600 var(--text-h4) / 1.2 var(--font-sans); }
+.on .svcName { transform: none; }
+.svcLine > span { padding: 0 16px 16px 50px; font-size: var(--text-small); color: var(--color-muted); }
+.svcGo { height: 64px; }
+.playhead { left: 12px; right: 12px; bottom: 0; border-radius: 2px; }
+
+/* the slate becomes a "now playing" card */
+.slate {
+  position: relative; display: grid; gap: 4px; margin: 0 0 20px; padding: 16px 18px 18px; overflow: hidden;
+  border-radius: var(--radius-panel); background: var(--color-white); box-shadow: var(--shadow-ring);
+  font: inherit;
+}
+.slateTop { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; font: 400 var(--text-xs) / 1 var(--font-mono); color: var(--color-muted); }
+.liveTag { display: inline-flex; align-items: center; gap: 8px; }
+.liveTag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--color-cut); animation: blink 2s var(--ease-in-out) infinite; }
+@keyframes blink { 50% { opacity: 0.35; } }
+.slateTop .tc { color: var(--color-ink); }
+.slatePiece { font: 600 var(--text-h4) / 1.25 var(--font-sans); color: var(--color-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slateMeta { font: 400 var(--text-small) / 1.4 var(--font-sans); color: var(--color-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slateBar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--color-cut); transform-origin: left; transform: scaleX(var(--p)); }
+.fact { margin-top: 16px; }
+
+/* the timeline: a real editor panel, a white surface that gains its float as it becomes the work chapter */
+.timeline {
+  background: var(--color-white); color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-line), 0 calc(var(--h) * 24px) calc(var(--h) * 48px) calc(var(--h) * -24px) rgb(10 10 10 / 0.18);
+}
+.tbar {
+  display: flex; align-items: center; gap: 16px; height: calc(var(--h) * 36px); overflow: hidden; padding: 0 16px;
+  opacity: calc((var(--h) - 0.5) * 2); font: 400 var(--text-xs) / 1 var(--font-mono); color: var(--color-muted);
+}
+.tbarName { color: var(--color-ink); font: 600 var(--text-small) / 1 var(--font-sans); }
+.tbarHint { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; }
+.tbarHint::before { content: ""; width: 10px; height: 14px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px currentColor; }
+.tbarTc { font: 500 15px / 1 var(--font-mono); color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.tbarTc em { font-style: normal; color: var(--color-subtle); }
+.ruler { height: calc(8px + var(--h) * 12px); opacity: calc(0.5 + var(--h) * 0.5); }
+.ruler span { border-color: var(--color-line); }
+.ruler span:nth-child(4n + 1) { border-color: var(--color-subtle); }
+.trackName { color: var(--color-muted); }
+/* clips: one poster, cover, like an editor's thumbnail; the live clip lifts */
+.film { background-size: cover; background-position: center 30%; background-repeat: no-repeat; }
+.clip { border-radius: var(--radius-input); transition: box-shadow var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out); }
+.clip:hover .film { transform: scale(1.03); }
+.live { box-shadow: 0 0 0 2px var(--color-cut); }
+.clipName { background: var(--color-ink-scrim); }
+/* hooks: her opening lines as type, led by the cut slot */
+.hook {
+  gap: 10px; background: transparent; color: var(--color-ink); padding: 0 4px;
+  box-shadow: inset 0 -1px 0 var(--color-line); border-radius: 0;
+  font: 500 var(--text-small) / 1.2 var(--font-sans);
+}
+.hook::before { content: ""; flex: none; width: 8px; height: 11px; background: var(--color-subtle); clip-path: polygon(6.2px 0, 100% 0, calc(100% - 6.2px) 100%, 0 100%); }
+.design { border-radius: var(--radius-input); }
+.design:hover { box-shadow: 0 0 0 2px var(--color-ink); }
+.tslate { border-top-color: var(--color-line); color: var(--color-ink); }
+/* collapsed in the hero strip (it would steal the clips' height), it grows in as the S docks */
+.tslate { max-height: calc(var(--h) * 64px); overflow: hidden; padding-top: calc(var(--h) * 14px); border-top-width: calc(var(--h) * 1px); grid-template-columns: repeat(4, minmax(0, max-content)) minmax(max-content, 1fr); }
+.tslate > span { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tslate em { color: var(--color-muted); }
+
 /* ---------- phone: the same scene, laid out for the thumb ---------- */
 @media (max-width: 900px) {
-  .sticky { --clip: 168px; --clipH: 92px; --designH: 112px; --hookH: 40px; }
+  .sticky { --clip: 160px; --clipH: 64px; --designH: 84px; --hookH: 34px; }
+  .clip { height: calc(40px + var(--h) * var(--clipH)); }
+  .trackName { display: none; }
+  .timeline { row-gap: calc(var(--h) * 8px); }
+  /* the docked monitor is small on a phone: its sound chip would be cut; the whole frame still toggles sound */
+  [data-mode="work"] .monitor [class*="soundChip"] { display: none; }
   .hero { padding: 84px 20px 16px; gap: 14px; grid-template-rows: auto 1fr auto; }
   .title { font-size: clamp(2.25rem, 1.2rem + 5vw, 3.25rem); max-width: 12ch; }
   .crown { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto auto; justify-items: center; gap: 14px; }
   .slot { order: -1; height: 100%; max-height: 460px; width: auto; min-height: 0; }
   .left, .right { justify-self: stretch; width: 100%; }
-  .lead, .svcLine, .svcGo, .num, .slate, .fact { display: none; }
+  .lead, .svcLine, .svcGo, .num, .slate, .fact, .svcThumb, .tbarCount, .tbarHint { display: none; }
+  .svc::before { clip-path: none; opacity: 0; } .svc.on::before { opacity: 1; }
+  .svc + .svc::after { display: none; }
+  .svcBtn { min-height: 44px; padding: 0; }
   .who { display: block; margin-bottom: 10px; text-align: center; font: 400 var(--text-meta) / 1.4 var(--font-mono); color: var(--color-graphite); }
   /* services become three chips that drive the S; the playhead runs under the live one */
   .services { display: flex; gap: 6px; border: 0; }
@@ -353,7 +445,6 @@
   .playhead { bottom: 0; }
   /* the main action stays big; WhatsApp is its icon */
   .ctas { grid-template-columns: 1fr 56px; }
-  .ctas > :first-child { justify-content: space-between; }
   .ctas > :last-child { padding: 0; justify-content: center; }
   .ctas > :last-child > :not([class*="flood"]):not(svg) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .stripSlot { height: 44px; }
@@ -362,11 +453,13 @@
   .work { grid-template-columns: 1fr; grid-template-rows: auto auto minmax(0, 1fr); padding: 72px 16px 16px; row-gap: 12px; }
   .workHead { grid-row: 1; }
   .workHead h2 { font-size: 28px; }
-  .dockSlot { grid-row: 2; height: 30svh; justify-self: center; }
+  .dockSlot { grid-row: 2; height: 28svh; justify-self: center; }
   .tracksSlot { grid-row: 3; }
   .clipName { font-size: 11px; }
   .hook { font-size: 12px; padding: 0 10px; }
-  .tslate { grid-template-columns: 1fr auto; gap: 12px; margin: 0 12px; padding-top: 8px; }
+  .tslate { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; margin: 0 12px; padding-top: calc(var(--h) * 8px); }
+  .tbar { padding: 0 12px; gap: 10px; }
+  .tbarTc { margin-left: auto; font-size: 13px; }
   .tsProject, .tsService, .tslate .tc { display: none; }
   .tslate > span { overflow: hidden; text-overflow: ellipsis; }
 }

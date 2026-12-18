@@ -190,7 +190,8 @@ export function ProgramMonitor() {
                       onClick={() => pickService(i)}
                       aria-pressed={svc === i}
                     >
-                      <span className={s.num}>{String(i + 1).padStart(2, "0")}</span>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img className={s.svcThumb} src={x.reels[0].media.poster} alt="" />
                       <span className={s.svcName}>{x.label}</span>
                     </button>
                     <span className={s.svcLine}><span>{x.line}</span></span>
@@ -206,12 +207,15 @@ export function ProgramMonitor() {
             <div ref={heroSlot} className={s.slot} aria-hidden />
 
             <div className={`${s.wing} ${s.right}`}>
-              <dl className={s.slate} aria-live="polite">
-                <div><dt>Project</dt><dd>{now.project.title}</dd></div>
-                <div><dt>Piece</dt><dd>{now.media.title}</dd></div>
-                <div><dt>Service</dt><dd>{mode === "hero" ? heroServices[svc].label : serviceName(now.project.services[0])}</dd></div>
-                <div><dt>Time</dt><dd className={s.tc}>{tc(time.t)} / {tc(time.total)}</dd></div>
-              </dl>
+              <div className={s.slate} aria-live="polite" style={{ ["--p" as string]: time.t / time.total }}>
+                <p className={s.slateTop}>
+                  <span className={s.liveTag}>Now playing</span>
+                  <span className={s.tc}>{tc(time.t)} / {tc(time.total)}</span>
+                </p>
+                <p className={s.slatePiece}>{now.media.title}</p>
+                <p className={s.slateMeta}>{now.project.title}, {mode === "hero" ? heroServices[svc].label : serviceName(now.project.services[0])}</p>
+                <span className={s.slateBar} aria-hidden />
+              </div>
               <div className={s.ctas}>
                 <PrimaryCta href={hero.primary.href}>{hero.primary.label}</PrimaryCta>
                 <WhatsAppCta href={site.whatsapp.href}>{hero.secondary.label}</WhatsAppCta>
@@ -248,6 +252,12 @@ export function ProgramMonitor() {
 
         {pinned ? (
         <div ref={timeline} className={s.timeline}>
+          <div className={s.tbar} aria-hidden>
+            <span className={s.tbarName}>Timeline</span>
+            <span className={s.tbarCount}>{reels.length} reels, {designs.length} designs</span>
+            <span className={s.tbarHint}>Scroll to scrub</span>
+            <span className={s.tbarTc}>{tc(time.t)} <em>/ {tc(time.total)}</em></span>
+          </div>
           <div className={s.ruler} aria-hidden>
             {Array.from({ length: 48 }, (_, i) => <span key={i} />)}
           </div>

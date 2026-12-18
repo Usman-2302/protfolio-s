@@ -1,0 +1,48 @@
+{
+ "name": "framer-pricing",
+ "url": "https://www.framer.com/pricing",
+ "action": "scroll",
+ "at": "2026-12-18T19:57:49.912Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 8270,
+ "sticky": [
+  {
+   "el": "div.framer-q7e7v1",
+   "top": "0px",
+   "size": [
+    1200,
+    144
+   ],
+   "pageY": 1263,
+   "travelPx": 3417,
+   "travelScreens": 3.8
+  }
+ ],
+ "endScrollY": 7370,
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": true,
+  "three": false,
+  "canvas": 0,
+  "generator": "Framer 3bb1f83",
+  "inBundles": [
+   "lenis"
+  ]
+ }
+}

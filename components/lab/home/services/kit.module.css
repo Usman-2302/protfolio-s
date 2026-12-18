@@ -1,0 +1,70 @@
+/* LAB ONLY. Shared pieces for the Services, Results and Process sketches. MOTION.md values through tokens:
+   heading words rise from 105% in a clip (heading, 45ms apart); content rises 16px (enter); press .97;
+   hover 220; polite 380; count = the section's big move (1200) first, a state change on replay. */
+
+.section { padding-block: var(--section-y); }
+.wrap { width: min(var(--container), 100% - var(--gutter) * 2); margin-inline: auto; }
+
+.h2 { margin: 0; font: 600 var(--text-h2) / var(--text-h2--line-height) var(--font-display); letter-spacing: var(--text-h2--letter-spacing); color: inherit; }
+.lead { margin: 0; font-size: var(--text-lead); line-height: var(--text-lead--line-height); color: var(--color-graphite); max-width: 40ch; }
+.meta { font: 400 var(--text-meta) / 1.4 var(--font-mono); color: var(--color-muted); }
+
+/* the entrance family */
+.wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.w { display: inline-block; transition: transform var(--dur-heading) var(--ease-out); transition-delay: calc(var(--i, 0) * var(--stagger-words)); }
+[data-armed]:not([data-in]) .w { transform: translateY(105%); }
+.rise { transition: opacity var(--dur-enter) var(--ease-out), transform var(--dur-enter) var(--ease-out); transition-delay: calc(var(--r, 0) * var(--stagger-cards)); }
+[data-armed]:not([data-in]) .rise { opacity: 0; transform: translateY(16px); }
+
+/* text link: the underline arrives from the cut (pattern of the Selected work "all work" link) */
+.link {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px;
+  font: 600 var(--text-ui) / 1 var(--font-sans); letter-spacing: var(--text-ui--letter-spacing);
+  color: inherit; text-decoration: none; transition: transform var(--dur-press) var(--ease-out);
+}
+.link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 1.5px; background: var(--color-cut);
+  transform: scaleX(0) skewX(calc(var(--angle-cut) * -1)); transform-origin: right;
+  transition: transform var(--dur-hover) var(--ease-cut);
+}
+.link:hover::after, .link:focus-visible::after, .link[data-tap-on]::after { transform: scaleX(1) skewX(calc(var(--angle-cut) * -1)); transform-origin: left; }
+.link:active { transform: scale(0.97); }
+[data-tone="ink"] .link::after, .onInk .link::after { background: var(--color-cut-on-ink); }
+
+/* reel frame: 9:16, r10, always a poster */
+.frame { position: relative; overflow: hidden; aspect-ratio: 9 / 16; border-radius: var(--radius-card); background: var(--color-ink); isolation: isolate; }
+.frame video, .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.design { background: var(--color-paper-deep); }
+.design img { object-fit: contain; }
+.design[data-tone="ink"] { background: var(--color-ink-raise); }
+
+.play {
+  position: absolute; z-index: 2; right: 10px; bottom: 10px; width: 44px; height: 44px; padding: 0; border: 0;
+  border-radius: var(--radius-btn); background: var(--color-chip); cursor: pointer;
+  display: grid; place-items: center; box-shadow: var(--shadow-raise);
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-hover) var(--ease-out), opacity var(--dur-hover) var(--ease-out);
+}
+.play:hover { background: var(--color-white); }
+.play:active { transform: scale(0.94); }
+.play:focus-visible { outline: 2px solid var(--color-cut); outline-offset: 2px; }
+[data-tone="ink"] .play:focus-visible { outline-color: var(--color-cut-on-ink); }
+/* play: a triangle; playing with sound: two bars, the second at the brand angle's lean */
+.playIcon { width: 12px; height: 14px; background: var(--color-ink); clip-path: polygon(0 0, 100% 50%, 0 100%); translate: 1px 0; transition: clip-path var(--dur-state) var(--ease-cut); }
+.playIcon[data-on] { clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0); translate: 0 0; }
+@media (hover: hover) and (pointer: fine) {
+  .frame[data-state="muted"] .play { opacity: 0.85; }
+}
+
+/* the rolling count: one slot per digit, a hidden copy of the final digit gives width and baseline */
+.count { display: inline-flex; align-items: baseline; font-variant-numeric: lining-nums; white-space: nowrap; }
+.slot { position: relative; display: inline-block; overflow: hidden; height: 1.1em; line-height: 1.1; vertical-align: baseline; clip-path: inset(0 -0.5em); }
+.ghost { visibility: hidden; }
+.strip { position: absolute; left: 50%; top: 0; width: 2em; margin-left: -1em; display: flex; flex-direction: column; align-items: center; transform: translateY(calc(var(--d) * -10%)); }
+.strip > span { height: 1.1em; line-height: 1.1; }
+.count[data-phase="go"] .strip { transition: transform var(--rd) var(--ease-out); transition-delay: calc(var(--k) * var(--stagger-cards)); }
+.count[data-phase="zero"] .strip { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-armed]:not([data-in]) .w, [data-armed]:not([data-in]) .rise { transform: none; }
+  .count[data-phase] .strip { transition: none; }
+}
