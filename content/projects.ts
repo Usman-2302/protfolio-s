@@ -56,8 +56,8 @@ export const projects: Project[] = [
       { kind: "video", src: m("nilam.mp4"), poster: m("nilam.jpg"), format: "9:16", title: "Nilam Handbag", note: "Product ad, navy and gold, feature callouts", language: "English" },
       { kind: "video", src: m("burger.mp4"), poster: m("burger.jpg"), format: "4:5", title: "Blaze Burger Co.", note: "Food ad, ends on the offer and Order Now", language: "English" },
       { kind: "video", src: m("quran.mp4"), poster: m("quran.jpg"), format: "9:16", title: "Online Quran Academy", note: "Service ad, trust-first message for parents", language: "English" },
-      { kind: "video", src: m("sale.mp4"), format: "9:16", title: "11.11 Mega Offer", note: "Sale promo, fast discount reveal", language: "English" },
-      { kind: "video", src: m("headphones.mp4"), format: "9:16", title: "Headphones", note: "Story-led product ad", language: "Roman Urdu" },
+      { kind: "video", src: m("sale.mp4"), poster: m("sale.jpg"), format: "9:16", title: "11.11 Mega Offer", note: "Sale promo, fast discount reveal", language: "English" },
+      { kind: "video", src: m("headphones.mp4"), poster: m("headphones.jpg"), format: "9:16", title: "Headphones", note: "Story-led product ad", language: "Roman Urdu" },
     ],
   },
   {
