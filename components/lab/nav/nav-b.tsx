@@ -104,7 +104,7 @@ export function NavB() {
             {nav.map((item) =>
               "children" in item ? (
                 <li key={item.href} ref={li} className={s.dd} data-open={open || undefined} {...liProps}>
-                  <button ref={btn} className={s.nl} {...btnProps} onPointerEnter={aim} onFocus={aim}>
+                  <button ref={btn} className={s.nl} {...btnProps} aria-current={isCurrent(item.href) ? "page" : undefined} onPointerEnter={aim} onFocus={aim}>
                     {item.label}
                     <Chevron className={s.chev} />
                   </button>
