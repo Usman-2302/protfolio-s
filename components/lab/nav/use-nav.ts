@@ -237,9 +237,11 @@ export function useTapStates(root: RefObject<HTMLElement | null>, cls: string) {
   }, [root, cls]);
 }
 
-/** Which nav item is the current page. LAB ONLY: /lab is shown as if on Work, so the active state can be judged. */
+/** Which nav item is the current page. LAB ONLY: a page lab (/lab/services/...) counts as its page; the lab Home
+ *  (/lab) is shown as if on Work, so the active state can be judged; case labs (/lab/case/...) count as Work. */
 export function useCurrent() {
   const raw = usePathname() ?? "/";
-  const path = raw.startsWith("/lab") ? "/work" : raw;
+  const lab = raw.replace(/^\/lab(?=\/|$)/, "") || "/work";
+  const path = lab.startsWith("/case") ? "/work" : lab;
   return (href: string) => href !== "/" && (path === href || path.startsWith(href + "/"));
 }
