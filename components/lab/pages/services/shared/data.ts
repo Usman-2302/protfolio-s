@@ -94,7 +94,7 @@ export const faqs: Record<ServiceSlug, Faq[]> = {
     ...common,
   ],
   "video-editing": [
-    { q: "Do you shoot the video?", slot: "Whether Samra films on site or edits from your clips only: to confirm. The work shown was edited from clients' phone clips." },
+    { q: "Do I need to film anything special?", a: "No. Clips from your phone are enough: send them and I turn them into reels with captions, motion text and sound." },
     { q: "Which formats do I get?", a: "Each reel is delivered in the right format for feed, stories and ads." },
     lang,
     ...common,

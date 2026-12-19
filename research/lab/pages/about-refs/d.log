@@ -1,0 +1,31 @@
+
+== rauno · scroll · 1440x900
+page 6108px tall · 0 pinned element(s)
+stack: next · strings in bundles: motion
+files: rauno-scroll.json, -sheet.jpg
+
+== koto-about · scroll · 1440x900
+page 6713px tall · 2 pinned element(s)
+  pin: div.sticky.bottom-10.left-0 at page y 1917, stays for 1252px (1.39 screens), top auto
+  pin: div.sticky.top-25.pb-30 at page y 3383, stays for 1408px (1.56 screens), top 100px
+stack: next, canvas=3 · strings in bundles: gsap, rive
+files: koto-about-scroll.json, -sheet.jpg
+
+== thelinestudio-about · scroll · 1440x900
+page 10582px tall · 3 pinned element(s)
+  pin: div.is-visible.about-hero.gutters at page y 0, stays for 9260px (10.29 screens), top 0px
+  pin: aside.module-carousel-extra at page y 5733, stays for 666px (0.74 screens), top 28.3333px
+  pin: div.footer__sticky at page y 8990, stays for 692px (0.77 screens), top 0px
+stack: lenis, nuxt · strings in bundles: lenis, gsap
+files: thelinestudio-about-scroll.json, -sheet.jpg
+
+== sennep-about · scroll · 1440x900
+page 7012px tall · 0 pinned element(s)
+stack: next · strings in bundles: lottie, gsap
+files: sennep-about-scroll.json, -sheet.jpg
+
+== collins-about · scroll · 1440x900
+page 4970px tall · 1 pinned element(s)
+  pin: p at page y 1517, stays for 704px (0.78 screens), top 450px
+stack: nuxt
+files: collins-about-scroll.json, -sheet.jpg

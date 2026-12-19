@@ -1,0 +1,59 @@
+{
+ "name": "koto-about",
+ "url": "https://koto.studio/about",
+ "action": "scroll",
+ "at": "2026-12-19T01:04:43.708Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 6713,
+ "sticky": [
+  {
+   "el": "div.sticky.bottom-10.left-0",
+   "top": "auto",
+   "size": [
+    1393,
+    35
+   ],
+   "pageY": 1917,
+   "travelPx": 1252,
+   "travelScreens": 1.39
+  },
+  {
+   "el": "div.sticky.top-25.pb-30",
+   "top": "100px",
+   "size": [
+    243,
+    237
+   ],
+   "pageY": 3383,
+   "travelPx": 1408,
+   "travelScreens": 1.56
+  }
+ ],
+ "endScrollY": 5813,
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": true,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 3,
+  "inBundles": [
+   "gsap",
+   "rive"
+  ]
+ }
+}

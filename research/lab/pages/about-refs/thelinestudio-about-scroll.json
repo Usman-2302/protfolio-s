@@ -1,0 +1,70 @@
+{
+ "name": "thelinestudio-about",
+ "url": "https://thelinestudio.com/about",
+ "action": "scroll",
+ "at": "2026-12-19T01:05:34.033Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 10582,
+ "sticky": [
+  {
+   "el": "div.is-visible.about-hero.gutters",
+   "top": "0px",
+   "size": [
+    1440,
+    1322
+   ],
+   "pageY": 0,
+   "travelPx": 9260,
+   "travelScreens": 10.29
+  },
+  {
+   "el": "aside.module-carousel-extra",
+   "top": "28.3333px",
+   "size": [
+    312,
+    0
+   ],
+   "pageY": 5733,
+   "travelPx": 666,
+   "travelScreens": 0.74
+  },
+  {
+   "el": "div.footer__sticky",
+   "top": "0px",
+   "size": [
+    1440,
+    900
+   ],
+   "pageY": 8990,
+   "travelPx": 692,
+   "travelScreens": 0.77
+  }
+ ],
+ "endScrollY": 9682,
+ "stack": {
+  "gsap": false,
+  "lenis": true,
+  "locomotive": false,
+  "next": false,
+  "nuxt": true,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": [
+   "lenis",
+   "gsap"
+  ]
+ }
+}

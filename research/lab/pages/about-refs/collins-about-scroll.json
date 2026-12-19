@@ -1,0 +1,45 @@
+{
+ "name": "collins-about",
+ "url": "https://www.wearecollins.com/about",
+ "action": "scroll",
+ "at": "2026-12-19T01:06:22.142Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 4970,
+ "sticky": [
+  {
+   "el": "p",
+   "top": "450px",
+   "size": [
+    362,
+    46
+   ],
+   "pageY": 1517,
+   "travelPx": 704,
+   "travelScreens": 0.78
+  }
+ ],
+ "endScrollY": 4070,
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": true,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": []
+ }
+}

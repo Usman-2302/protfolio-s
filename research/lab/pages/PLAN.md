@@ -22,8 +22,8 @@ Owner: "strat planning next pages ... use agenst to satrt working on them, make 
 | 2 | Case page (6 cases, one template, client look) | /lab/case/[slug] | agent C | ready for verdict (A chapters, B the edit; agent recommends B) |
 | 3 | Services overview + service page (5) | /lab/services, /lab/services/[slug] | agent W | ready for verdict (A index + spec, B channel + timeline; agent recommends A) |
 | 4 | Pricing page | /lab/pricing | agent C | building |
-| 5 | About | /lab/about | agent W | building |
-| 6 | Contact (form, honest success state) | /lab/contact | agent C | todo |
+| 5 | About | /lab/about | agent W | ready for verdict (A the sentence, B the letter; agent recommends A) |
+| 6 | Contact (form, honest success state) | /lab/contact | agent W | building |
 | 7 | 404, Privacy, share card | /lab/404, /lab/privacy | lead | ready for verdict: 404 (A split mark, B missing clip), Privacy (one document, two slots to confirm). Share card: after the page picks |
 
 The lead updates Status here as each page lands, so a wakeup resumes from this table.

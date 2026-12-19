@@ -1,0 +1,36 @@
+{
+ "name": "sennep-about",
+ "url": "https://www.sennep.com/about",
+ "action": "scroll",
+ "at": "2026-12-19T01:06:00.516Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 7012,
+ "sticky": [],
+ "endScrollY": 5829,
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": true,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": [
+   "lottie",
+   "gsap"
+  ]
+ }
+}
