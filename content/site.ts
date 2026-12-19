@@ -1,7 +1,7 @@
 export const site = {
   name: "Samra Arshad",
   line: "Digital marketing, reels and content",
-  url: "https://samra-arshad.vercel.app", // placeholder until a domain exists
+  url: "https://protfolio-s.vercel.app", // the live Vercel address until a domain exists
   whatsapp: {
     number: "+92 320 4138296",
     href: "https://wa.me/923204138296?text=Hi%20Samra%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20my%20page.",

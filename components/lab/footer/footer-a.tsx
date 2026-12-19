@@ -28,7 +28,8 @@ function useHerTime() {
 
 const headline = "Tell me what your page needs.";
 
-export function FooterA() {
+/** `quiet`: no closing card and no contact rows, for the Contact page, which is itself that card. */
+export function FooterA({ quiet = false }: { quiet?: boolean } = {}) {
   const root = useRef<HTMLElement>(null);
   const close = useRef<HTMLElement>(null);
   const end = useRef<HTMLDivElement>(null);
@@ -62,6 +63,7 @@ export function FooterA() {
   return (
     <footer ref={root} className={s.ft}>
       <div className={s.wrap}>
+        {!quiet && (<>
         <section ref={close} className={s.close} aria-labelledby="fta-h">
           <h2 id="fta-h" className={s.h} aria-label={headline}>
             {headline.split(" ").map((w, i) => (
@@ -113,6 +115,7 @@ export function FooterA() {
             </span>
           </li>
         </ul>
+        </>)}
 
         <div className={s.credits}>
           <nav aria-label="Services">

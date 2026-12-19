@@ -113,10 +113,14 @@ export function ContactA() {
                 <Row id={id("name")} label="Your name" error={shown.name} valid={ok("name")}>
                   <input id={id("name")} className={s.input} name="name" autoComplete="name" enterKeyHint="next" value={b.name} onChange={set("name")} onBlur={blur("name")} {...aria("name")} />
                 </Row>
-                <Row id={id("business")} label="Business" error={shown.business} valid={ok("business")}>
-                  <input id={id("business")} className={s.input} name="organization" autoComplete="organization" enterKeyHint="next" value={b.business} onChange={set("business")} onBlur={blur("business")} {...aria("business")} />
+                <Row id={id("reach")} label="WhatsApp number or email" hint="Where I should reply. For a number, include the country code." error={shown.reach} valid={ok("reach")}>
+                  <input id={id("reach")} className={s.input} name="reach" type="text" inputMode="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next" value={b.reach} onChange={set("reach")} onBlur={blur("reach")} {...aria("reach", true)} />
                 </Row>
               </div>
+
+              <Row id={id("business")} label="Business" error={shown.business} valid={ok("business")}>
+                <input id={id("business")} className={s.input} name="organization" autoComplete="organization" enterKeyHint="next" value={b.business} onChange={set("business")} onBlur={blur("business")} {...aria("business")} />
+              </Row>
 
               <Row id={id("link")} label="Link to your page" optional hint="Instagram, Facebook, website or your @handle." error={shown.link} valid={ok("link")}>
                 <input id={id("link")} className={s.input} name="url" type="text" inputMode="url" autoComplete="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next" value={b.link} onChange={set("link")} onBlur={blur("link")} {...aria("link", true)} />
@@ -155,9 +159,9 @@ export function ContactA() {
               {send === "error" && (
                 <p className={s.sendErr} role="alert"><span className={s.errMark} aria-hidden />{sendErr}</p>
               )}
+              <p className={s.footNote}>Needed: your name, where to reply, the business or its link, and a line about what you need.</p>
               <div className={s.foot}>
                 <SendButton state={send} />
-                <p className={s.footNote}>Needed: your name, the business or its link, and a line about what you need.</p>
               </div>
             </form>
           )}

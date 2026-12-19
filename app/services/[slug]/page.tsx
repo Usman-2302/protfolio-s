@@ -1,13 +1,41 @@
-import { notFound, redirect } from "next/navigation";
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { NavB } from "@/components/lab/nav/nav-b";
+import { FooterA } from "@/components/lab/footer/footer-a";
+import { ServiceA } from "@/components/lab/pages/services/a/service-a";
 import { services } from "@/content/services";
+import { pageMeta } from "@/lib/seo";
 
-export function generateStaticParams() {
-  return services.map((x) => ({ slug: x.slug }));
+export const generateStaticParams = () => services.map((s) => ({ slug: s.slug }));
+
+type Params = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { slug } = await params;
+  const svc = services.find((s) => s.slug === slug);
+  if (!svc) return {};
+  return pageMeta(svc.name, svc.promise, `/services/${svc.slug}`);
 }
 
-// Until the real pages are built, a service opens its lab page, the owner's pick (2026-12-19).
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+// One service page, "The spec" (owner's pick, 2026-12-19). The params are read inside Suspense.
+export default function ServicePage({ params }: Params) {
+  return (
+    <>
+      <NavB />
+      <main>
+        <Suspense>
+          <Service params={params} />
+        </Suspense>
+      </main>
+      <FooterA />
+    </>
+  );
+}
+
+async function Service({ params }: Params) {
   const { slug } = await params;
-  if (!services.some((v) => v.slug === slug)) notFound();
-  redirect(`/lab/services/${slug}`);
+  const svc = services.find((s) => s.slug === slug);
+  if (!svc) notFound();
+  return <ServiceA key={svc.slug} slug={svc.slug} />;
 }

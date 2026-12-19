@@ -18,12 +18,12 @@ Owner: "strat planning next pages ... use agenst to satrt working on them, make 
 ## Queue (two agents; the lead reviews, integrates, commits)
 | # | Page | Lab route | Agent | Status |
 |---|---|---|---|---|
-| 1 | Work index (filter + grid) | /lab/work | agent W | ready for verdict (A case strips, B contact sheet; agent recommends A) |
-| 2 | Case page (6 cases, one template, client look) | /lab/case/[slug] | agent C | ready for verdict (A chapters, B the edit; agent recommends B) |
-| 3 | Services overview + service page (5) | /lab/services, /lab/services/[slug] | agent W | ready for verdict (A index + spec, B channel + timeline; agent recommends A) |
-| 4 | Pricing page | /lab/pricing | agent C | picked A (owner): fix pass, then major improvement round, then commit |
-| 5 | About | /lab/about | agent W | A picked by the owner 2026-12-19; B deleted; improvement round |
-| 6 | Contact (form, honest success state) | /lab/contact | agent W | ready for verdict (A the brief, B the chat; agent recommends B). Delivery not wired: sendBrief() seam |
-| 7 | 404, Privacy, share card | /lab/404, /lab/privacy | lead | ready for verdict: 404 (A split mark, B missing clip), Privacy (one document, two slots to confirm). Share card: after the page picks |
+| 1 | Work index (filter + grid) | /work | agent W | done: A (case strips), owner 2026-12-19 |
+| 2 | Case page (6 cases, one template, client look) | /work/[slug] | agent C | done: A (chapters), owner 2026-12-19 |
+| 3 | Services overview + service page (5) | /services, /services/[slug] | agent W | done: A (index + spec), owner 2026-12-19 |
+| 4 | Pricing page | /pricing | agent C | done: A (the table), fix pass + major round, owner 2026-12-19 |
+| 5 | About | /about | lead | done: A (the sentence) + improvement round, owner 2026-12-19 |
+| 6 | Contact (form, honest success state) | /contact | agent W | done: A (the brief) + improvement round, owner 2026-12-19. Delivery not wired: sendBrief() seam |
+| 7 | 404, Privacy, share card | 404, /privacy, public/og.png | lead | done: 404 B (missing clip, chosen by us at the owner's word), Privacy (two slots to confirm), share card from /lab/share-card |
 
 The lead updates Status here as each page lands, so a wakeup resumes from this table.

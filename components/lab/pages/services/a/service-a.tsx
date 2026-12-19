@@ -65,7 +65,7 @@ export function ServiceA({ slug }: { slug: ServiceSlug }) {
     <>
       <header ref={head} className={s.sHead}>
         <div className={`${parts.wrap} ${s.sHeadIn}`}>
-          <Link href="/lab/services" className={`${s.crumb} ${parts.rise}`} style={{ "--r": 0 } as CSSProperties}>Services</Link>
+          <Link href="/services" className={`${s.crumb} ${parts.rise}`} style={{ "--r": 0 } as CSSProperties}>Services</Link>
           <h1 className={s.sTitle}><Words text={svc.name} /></h1>
           <p className={`${s.sLead} ${parts.rise}`} style={{ "--r": 3 } as CSSProperties}>{svc.promise}</p>
           <div className={s.sStrip}>
@@ -145,7 +145,7 @@ export function ServiceA({ slug }: { slug: ServiceSlug }) {
 
       <nav className={s.next} aria-label="Next service">
         <div className={parts.wrap}>
-          <Link href={`/lab/services/${next.slug}`} className={s.nextLink}>
+          <Link href={`/services/${next.slug}`} className={s.nextLink}>
             <span className={s.nextK}>Next service</span>
             <span className={s.nextN}>{next.name}</span>
           </Link>

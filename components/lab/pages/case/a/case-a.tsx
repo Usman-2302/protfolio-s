@@ -163,7 +163,7 @@ export function CaseA({ slug }: { slug: string }) {
                   onPointerEnter={(e) => { if (e.pointerType === "mouse" && !pinned.current && x.pieces.length) setLit(i); }}>
                   <span className={s.no}>{String(i + 1).padStart(2, "0")}</span>
                   <span className={s.bar} aria-hidden />
-                  <Link href={`/lab/services/${x.service.slug}`} className={s.scopeLink} data-tap
+                  <Link href={`/services/${x.service.slug}`} className={s.scopeLink} data-tap
                     onFocus={() => !pinned.current && setLit(x.pieces.length ? i : null)} onBlur={() => !pinned.current && setLit(null)}>
                     <span className={s.scopeName}>{x.label}</span>
                     <span className={s.scopeSvc}>{x.service.name}</span>
@@ -229,7 +229,7 @@ export function CaseA({ slug }: { slug: string }) {
       </div>
 
       {/* 3. the hand-off: the next client's chapter */}
-      <Link ref={nextRef} href={`/lab/case/${next.slug}`} className={s.next} style={tone(nextExtra)} data-tap aria-label={`Next case: ${next.title}, ${next.client}`}>
+      <Link ref={nextRef} href={`/work/${next.slug}`} className={s.next} style={tone(nextExtra)} data-tap aria-label={`Next case: ${next.title}, ${next.client}`}>
         <span className={s.nextFill} aria-hidden />
         <span className={s.nextIn}>
           <span className={s.nextKicker}>Next case <span>{String(((c.index + 1) % c.total) + 1).padStart(2, "0")} of {String(c.total).padStart(2, "0")}</span></span>

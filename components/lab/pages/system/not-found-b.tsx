@@ -11,12 +11,12 @@ import s from "./not-found-b.module.css";
 // page should be. The red playhead is parked in the gap; pointing at (or focusing) a clip glides it there.
 const posters = projects.flatMap((p) => p.media).flatMap((m) => ("poster" in m && m.poster ? [m.poster] : []));
 const clips = [
-  { href: "/lab", label: "Home", poster: posters[1] },
-  { href: "/lab/work", label: "Work", poster: posters[3] },
+  { href: "/", label: "Home", poster: posters[1] },
+  { href: "/work", label: "Work", poster: posters[3] },
   null, // the missing clip
-  { href: "/lab/services", label: "Services", poster: posters[6] },
-  { href: "/lab/pricing", label: "Pricing", poster: posters[4] },
-  { href: "/lab/about", label: "About", poster: posters[0] },
+  { href: "/services", label: "Services", poster: posters[6] },
+  { href: "/pricing", label: "Pricing", poster: posters[4] },
+  { href: "/about", label: "About", poster: posters[0] },
 ];
 
 export function NotFoundB() {

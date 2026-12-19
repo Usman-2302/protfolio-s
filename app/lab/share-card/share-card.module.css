@@ -1,0 +1,14 @@
+/* The share card, 1200 × 630. LAB ONLY (its source). Still: nothing moves. */
+.card {
+  position: fixed; inset: 0 auto auto 0; z-index: 100; width: 1200px; height: 630px; overflow: hidden;
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 48px; padding: 0 64px 0 72px;
+  background: var(--color-paper); color: var(--color-ink);
+}
+.text { display: grid; gap: 0; align-content: center; }
+.mark { width: 54px; height: auto; margin-bottom: 40px; }
+.name { margin: 0; font: 600 104px / 0.92 var(--font-display); letter-spacing: -0.01em; }
+.line { margin: 28px 0 0; max-width: 21ch; font: 500 34px / 1.25 var(--font-sans); color: var(--color-ink); }
+.meta { margin: 28px 0 0; font: 400 20px / 1 var(--font-mono); color: var(--color-muted); }
+.reels { display: flex; gap: 14px; align-items: center; }
+.reel { width: 150px; height: 267px; object-fit: cover; border-radius: 10px; display: block; }
+.reel:nth-child(2) { height: 400px; width: 225px; }

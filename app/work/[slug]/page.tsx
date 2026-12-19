@@ -1,8 +1,13 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { projects } from "@/content/projects";
+import { NavB } from "@/components/lab/nav/nav-b";
+import { FooterA } from "@/components/lab/footer/footer-a";
+import { CaseA } from "@/components/lab/pages/case/a/case-a";
+import { pageMeta } from "@/lib/seo";
 
-// Until the real case page is rewritten from the lab pick, a case link lands on the lab case (owner's pick, 2026-12-19).
+// The case page, "Chapters" (owner's pick, 2026-12-19).
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
@@ -10,11 +15,26 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
-  return { title: p?.title ?? "Work", robots: { index: false } };
+  if (!p) return {};
+  return pageMeta(p.client.startsWith(p.title) ? p.client : `${p.title} for ${p.client}`, p.summary, `/work/${p.slug}`);
 }
 
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+async function Case({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!projects.some((p) => p.slug === slug)) notFound();
-  redirect(`/lab/case/${slug}`);
+  return <CaseA slug={slug} />;
+}
+
+export default function CasePage({ params }: { params: Promise<{ slug: string }> }) {
+  return (
+    <>
+      <NavB />
+      <main>
+        <Suspense>
+          <Case params={params} />
+        </Suspense>
+      </main>
+      <FooterA />
+    </>
+  );
 }

@@ -7,10 +7,10 @@ import { services } from "@/content/services";
 import { site } from "@/content/site";
 import type { ServiceSlug } from "@/content/types";
 
-export { site, services };
+export { site };
 
-export type Brief = { name: string; business: string; link: string; service: ServiceSlug | "not-sure" | ""; budget: string; message: string };
-export const empty: Brief = { name: "", business: "", link: "", service: "", budget: "", message: "" };
+export type Brief = { name: string; reach: string; business: string; link: string; service: ServiceSlug | "not-sure" | ""; budget: string; message: string };
+export const empty: Brief = { name: "", reach: "", business: "", link: "", service: "", budget: "", message: "" };
 export type Field = keyof Brief;
 export type Errors = Partial<Record<Field, string>>;
 
@@ -32,6 +32,10 @@ export const budgetsMock = true;
 export function validate(b: Brief): Errors {
   const e: Errors = {};
   if (!b.name.trim()) e.name = "Tell me your name, so I know who to reply to.";
+  const r = b.reach.trim();
+  if (!r) e.reach = "Add a WhatsApp number or an email, so I can reply.";
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r) && (r.replace(/\D/g, "").length < 7 || /[^\d\s+()-]/.test(r)))
+    e.reach = "That isn't a number or an email I can reply to. For a number, include the country code.";
   if (!b.business.trim() && !b.link.trim()) e.business = "Add your business name, or a link to your page below.";
   if (b.link.trim() && !/^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(b.link.trim()) && !/^@[\w.]+$/.test(b.link.trim()))
     e.link = "That doesn't look like a link. Paste the page address, or your @handle.";
@@ -50,6 +54,7 @@ export function compose(b: Brief, caseTitle?: string) {
     b.service && `I'm interested in: ${serviceLabel(b.service)}.`,
     b.budget && `Budget: ${budgetLabel(b.budget)}.`,
     b.link.trim() && `My page: ${b.link.trim()}`,
+    b.reach.trim() && `Reply to: ${b.reach.trim()}`,
     b.message.trim() && `\n${b.message.trim()}`,
   ].filter(Boolean).join("\n");
 }
@@ -83,9 +88,9 @@ export function fromQuery(q: URLSearchParams): { service: Brief["service"]; case
   };
 }
 
-/** What happens next. Facts from content/process.ts; the reply time is not in the repo (slot). */
+/** What happens next. Facts from content/process.ts and the form itself. TODO: add the reply time once Samra confirms it. */
 export const next = [
-  { k: "I reply", t: null as string | null, slot: "Reply time (for example within a working day): to confirm with Samra." },
+  { k: "I reply", t: "I read every brief myself and reply on the WhatsApp number or email you give.", slot: null as string | null },
   { k: "We talk", t: process[0].text, slot: null },
   { k: "You get an answer", t: `${process[0].get} Then, if we go ahead, ${process[1].get.charAt(0).toLowerCase()}${process[1].get.slice(1)}`, slot: null },
 ];

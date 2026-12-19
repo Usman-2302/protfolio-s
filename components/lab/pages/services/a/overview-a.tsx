@@ -23,7 +23,7 @@ function Row({ i, slug }: { i: number; slug: (typeof services)[number]["slug"] }
   const price = priceFor(slug);
   const tools = toolsFor(slug);
   const router = useRouter();
-  const href = `/lab/services/${slug}`;
+  const href = `/services/${slug}`;
   // phone: the pieces are a swipe row above the row link, so a tap on a piece (not its play chip) opens the service
   const open = (e: React.MouseEvent) => { if (!(e.target as Element).closest("button")) router.push(href); };
 
