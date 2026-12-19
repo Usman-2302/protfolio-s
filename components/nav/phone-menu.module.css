@@ -33,13 +33,13 @@
 .pm::backdrop { background: transparent; }
 .pm :focus-visible { outline: 2px solid var(--color-cut-on-ink); outline-offset: 2px; }
 .scrim { position: absolute; inset: 0; background: var(--color-ink-scrim); opacity: 0; transition: opacity var(--dur-menu-close) var(--ease-surface); }
-.pm[data-state="in"] .scrim { opacity: 1; transition-duration: var(--dur-menu-open); }
+.pm[data-state="in"] .scrim { opacity: 1; transition-duration: var(--dur-menu-open); transition-timing-function: var(--ease-sheet); }
 .sheet {
   position: absolute; left: 0; right: 0; bottom: 0; top: max(10px, env(safe-area-inset-top));
   display: flex; flex-direction: column; background: var(--color-ink); border-radius: var(--radius-panel) var(--radius-panel) 0 0;
   transform: translateY(100%); transition: transform var(--dur-menu-close) var(--ease-surface); will-change: transform;
 }
-.pm[data-state="in"] .sheet { transform: none; transition-duration: var(--dur-menu-open); }
+.pm[data-state="in"] .sheet { transform: none; transition-duration: var(--dur-menu-open); transition-timing-function: var(--ease-sheet); }
 
 .grip { flex: none; padding: 8px 20px 0; touch-action: none; }
 .handle { display: block; width: 36px; height: 4px; margin: 0 auto; border-radius: 2px; background: var(--color-ink-line); }
@@ -54,8 +54,8 @@
 .body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; padding: 0 20px max(20px, env(safe-area-inset-bottom)); }
 
 /* contents arrive bottom up, 30ms apart; on close they all leave at once, quickly */
-.in { opacity: 0; transform: translateY(20px); transition: opacity 120ms var(--ease-in), transform 120ms var(--ease-in); }
-.pm[data-state="in"] .in { opacity: 1; transform: none; transition: opacity 400ms var(--ease-out), transform 520ms var(--ease-out); transition-delay: calc(160ms + var(--i) * 30ms); }
+.in { opacity: 0; transform: translateY(16px); transition: opacity 180ms var(--ease-in), transform 180ms var(--ease-in); }
+.pm[data-state="in"] .in { opacity: 1; transform: none; transition: opacity 560ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: calc(200ms + var(--i) * 40ms); }
 
 .strip { list-style: none; margin: 8px -20px 0; padding: 8px 20px 4px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
 .strip li { flex: none; scroll-snap-align: start; }

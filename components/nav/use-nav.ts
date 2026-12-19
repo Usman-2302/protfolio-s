@@ -215,6 +215,10 @@ export function useMenu(openMs = 520, closeMs = 380) {
       d.removeEventListener("cancel", onCancel);
       wide.removeEventListener("change", onWide);
       clearTimeout(timer.current);
+      // leaving the page (a menu link) cancels the close timer above: close now, or the modal dialog stays in the
+      // top layer and the next page is inert to every tap (bug, 2026-12-19)
+      if (d.open) d.close();
+      busy.current = false;
       lock(false);
     };
   }, [closeMenu]);

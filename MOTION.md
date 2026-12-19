@@ -29,7 +29,7 @@ CSS first: transitions, keyframes, `clip-path`, scroll-driven animations where s
 | A section's big move | 1100–1300 |
 | Carousel step (hover only, slide rhythm) | 1100 |
 | Page transition (cut wipe) | 700 out-and-in total; content readable by 450 |
-| Phone menu | 520 open, 380 close |
+| Phone menu | 640 open on the sheet curve `cubic-bezier(.32,.72,0,1)`, 440 close on surface (owner, 2026-12-19: "very snappy, ease and smooth it"; was 520 and 380, both on surface). Contents rise 40 apart after 200 |
 | Mark intro (first visit) | ≤ 1600 total: mark drawn + line in 700, hold 300, line fades + mark travels to its hero place 600, title and flanks reveal as it lands (P, owner 2026-12-15) |
 Rules: anything the visitor repeats finishes within ~300ms; close is shorter than open.
 

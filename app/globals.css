@@ -71,6 +71,7 @@
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-cut: cubic-bezier(0.7, 0, 0.2, 1);
   --ease-surface: cubic-bezier(0.7, 0, 0.3, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1); /* the phone menu opening: the iOS sheet curve, gentle start, long settle (owner 2026-12-19: "ease and smooth it") */
 }
 
 :root {
@@ -86,8 +87,8 @@
   --dur-heading: 800ms;
   --dur-move: 1200ms;
   --dur-page: 700ms;
-  --dur-menu-open: 520ms;
-  --dur-menu-close: 380ms;
+  --dur-menu-open: 640ms; /* owner 2026-12-19: "very snappy, ease and smooth it" (was 520) */
+  --dur-menu-close: 440ms;
   --stagger-words: 45ms; /* heading words */
   --stagger-list: 30ms; /* rows and items in a list or menu */
   --stagger-cards: 60ms; /* cards entering once */

@@ -17,7 +17,7 @@ import { useMenu, useTapStates, type Tone } from "./use-nav";
 import s from "./phone-menu.module.css";
 
 export function PhoneMenu({ tone, isCurrent }: { tone: Tone; isCurrent: (href: string) => boolean }) {
-  const { dialog, opener, state, openMenu, closeMenu } = useMenu(520, 380);
+  const { dialog, opener, state, openMenu, closeMenu } = useMenu(640, 440);
   const sheet = useRef<HTMLDivElement>(null);
   const scrim = useRef<HTMLDivElement>(null);
   const grip = useRef<HTMLDivElement>(null);
