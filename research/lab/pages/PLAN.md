@@ -21,7 +21,7 @@ Owner: "strat planning next pages ... use agenst to satrt working on them, make 
 | 1 | Work index (filter + grid) | /lab/work | agent W | ready for verdict (A case strips, B contact sheet; agent recommends A) |
 | 2 | Case page (6 cases, one template, client look) | /lab/case/[slug] | agent C | ready for verdict (A chapters, B the edit; agent recommends B) |
 | 3 | Services overview + service page (5) | /lab/services, /lab/services/[slug] | agent W | ready for verdict (A index + spec, B channel + timeline; agent recommends A) |
-| 4 | Pricing page | /lab/pricing | agent C | ready for verdict (A the table, B your month; agent recommends B) |
+| 4 | Pricing page | /lab/pricing | agent C | picked A (owner): fix pass, then major improvement round, then commit |
 | 5 | About | /lab/about | agent W | ready for verdict (A the sentence, B the letter; agent recommends A) |
 | 6 | Contact (form, honest success state) | /lab/contact | agent W | ready for verdict (A the brief, B the chat; agent recommends B). Delivery not wired: sendBrief() seam |
 | 7 | 404, Privacy, share card | /lab/404, /lab/privacy | lead | ready for verdict: 404 (A split mark, B missing clip), Privacy (one document, two slots to confirm). Share card: after the page picks |

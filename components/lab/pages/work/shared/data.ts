@@ -38,10 +38,5 @@ export const page = {
   closeLead: "Tell me about your page and what a good month looks like. WhatsApp is the quickest way to reach me.",
 };
 
-export const counts = {
-  reels: pieces.filter((p) => p.media.kind === "video").length,
-  designs: pieces.filter((p) => p.media.kind !== "video").length,
-};
-
 /** Preview clips for muted hover loops (public/media/preview); the full file plays with sound. */
 export const preview = (file: string) => file.replace("/media/", "/media/preview/");

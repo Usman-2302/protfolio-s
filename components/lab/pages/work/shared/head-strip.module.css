@@ -1,5 +1,5 @@
-/* Work header strip. LAB ONLY. Frames deal in from the right (enter, 60ms apart, first ten). Hover: frame rises
-   4px and its cut corner opens wider on the brand angle, cut red behind (polite, cut curve). Press .97. */
+/* Work header strip. LAB ONLY. Frames deal in from the right (enter, 60ms apart, first ten). Hover: the frame lifts
+   4px onto the raise shadow (polite); no diagonal over media (owner, 2026-12-19). Press .97. */
 .strip { position: relative; min-width: 0; margin-right: calc((100vw - min(var(--container), 100vw - var(--gutter) * 2)) / -2); }
 .track {
   --h: clamp(220px, 19vw, 280px);
@@ -15,26 +15,21 @@
 :global([data-armed]:not([data-in])) .item { opacity: 0; transform: translateX(24px); }
 
 .frame {
-  --c: 9px; /* the cut corner: 9 across, 16 down = 29.36deg */
   position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: var(--radius-card);
-  background: var(--color-cut);
-  transition: transform var(--dur-polite) var(--ease-out);
+  background: var(--color-paper-deep);
+  transition: transform var(--dur-polite) var(--ease-out), box-shadow var(--dur-polite) var(--ease-out);
 }
 .frame > img, .frame > video {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: var(--color-paper-deep);
-  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% calc(var(--c) * 16 / 9), 100% 100%, 0 100%);
-  transition: clip-path var(--dur-polite) var(--ease-cut);
 }
 .tag {
   position: absolute; left: 8px; bottom: 8px; padding: 4px 7px; border-radius: var(--radius-input);
   background: var(--color-chip); color: var(--color-ink); font: 500 var(--text-xs) / 1 var(--font-mono);
 }
 @media (hover: hover) and (pointer: fine) {
-  .frame:hover { transform: translateY(-4px); }
-  .frame:hover > img, .frame:hover > video { --c: 27px; }
+  .frame:hover { transform: translateY(-4px); box-shadow: var(--shadow-raise); }
 }
 .frame:focus-visible { outline: 2px solid var(--color-cut); outline-offset: 3px; }
-.frame:focus-visible > img, .frame:focus-visible > video { --c: 27px; }
 .frame:active { transform: scale(0.97); }
 
 @media (max-width: 767px) {
@@ -42,5 +37,6 @@
   .track { --h: 168px; padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .item, .frame, .frame > img, .frame > video { transition: none; }
+  .item, .frame { transition: none; }
+  .frame:hover { transform: none; }
 }

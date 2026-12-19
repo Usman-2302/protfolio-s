@@ -39,7 +39,7 @@ Level: **rich, leaning cinematic** (owner: "i wan rich and cnematic , but rick m
 | Page transitions | The 29.4° cut wipe between pages |
 | Scroll-driven | Only where a section is a sequence (the process, a case's before → after, the reel strip) |
 | Entrance | One family site-wide: masked rise for headings, short rise for content |
-| Hover + tap | Every control; work cards split on the cut; links underline from the cut |
+| Hover + tap | Every control; work media lifts and plays with a red playhead along its foot (owner, 2026-12-19: no diagonal line over video, use the diagonal least); links underline from the cut |
 | Micro | Buttons, filters, toggles, form fields, menu, copy-to-clipboard: each state animated |
 | Effects / visual elements | The cut (29.4°) and a drawn glyph set (custom animated icons), no glows or blobs |
 

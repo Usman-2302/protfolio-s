@@ -56,7 +56,7 @@ Global finish: antialiased, `text-wrap: balance` on headings, `pretty` on paragr
 | Primary button | ink fill, paper text, r8, h48 (44 on phone) | Hover: red fill arrives on the 29.4° cut · press .97 · focus ring | Proposed |
 | Secondary button | 1px ink line | Hover: ink fill on the cut | Proposed |
 | Text link | ink, no underline | Underline arrives slanted from the cut | Proposed |
-| Work card | white surface r10, media + title + mono meta | Media splits on the cut; reel plays muted (desktop); tap = open | Proposed |
+| Work card | white surface r10, media + title + mono meta | Frame lifts 4px with the raise shadow, reel plays muted (desktop) with a red playhead line along its foot; no diagonal over media (owner, 2026-12-19); tap = open | Owner rule |
 | Reel frame | 9:16 r10, poster | Hover-play desktop; phone: swipe row + tap-play with sound; scrubber in cut red | Proposed |
 | Filter chips | line border r6 | Selected: cut-tint + ink; count updates | Proposed |
 | Navbar | paper, 64–72px, mark + wordmark, links, Services dropdown, CTA | Hides on scroll down, returns on up; dropdown panel with one shadow tier | Proposed |

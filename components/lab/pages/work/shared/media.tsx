@@ -2,7 +2,8 @@
 
 // LAB ONLY. One piece of her work, as it should be seen: a reel keeps 9:16 and always has a poster; a design is
 // shown whole at its real ratio; a carousel shows its slide count and steps through its slides on hover.
-// Desktop: a reel plays its preview clip muted after a 120ms intent delay and stops on leave. Touch and
+// Desktop: hovering lifts the frame and a reel plays its preview clip muted after a 120ms intent delay, a red
+// playhead running along its foot; it stops on leave. Touch and
 // keyboard: the play chip plays the full reel with sound. One video plays at a time; a video that leaves the
 // screen pauses; nothing loads before it is asked to play (preload="none").
 import { useEffect, useRef, useState, type CSSProperties } from "react";
@@ -29,6 +30,17 @@ export function Media({ media, className, hover, sizes }: { media: M; className?
   const t = useRef<number | undefined>(undefined);
   const [state, setState] = useState<"rest" | "preview" | "sound">("rest");
   const [slide, setSlide] = useState(0);
+  const bar = useRef<HTMLSpanElement>(null);
+
+  // the playhead follows the clip's time while it plays
+  useEffect(() => {
+    const el = v.current, b = bar.current;
+    if (!el || !b || state === "rest") return;
+    let id = 0;
+    const tick = () => { if (el.duration) b.style.setProperty("--p", String(el.currentTime / el.duration)); id = requestAnimationFrame(tick); };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, [state]);
   const style = { aspectRatio: ratio[media.format] } as CSSProperties;
 
   // a parent card's hover (or this frame's own) starts the preview; leaving stops it
@@ -102,6 +114,7 @@ export function Media({ media, className, hover, sizes }: { media: M; className?
         aria-label={media.title}
         onPause={() => setState("rest")}
       />
+      <span ref={bar} className={s.bar} aria-hidden />
       <button type="button" className={s.play} onClick={toggle} aria-label={state === "sound" ? `Pause ${media.title}` : `Play ${media.title} with sound`}>
         <span className={s.icon} data-on={state === "sound" || undefined} aria-hidden />
       </button>

@@ -1,16 +1,20 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
-import { PageLab } from "@/components/lab/page-lab";
+import { NavB } from "@/components/lab/nav/nav-b";
+import { FooterA } from "@/components/lab/footer/footer-a";
 import { WorkA } from "@/components/lab/pages/work/a/work-a";
-import { WorkB } from "@/components/lab/pages/work/b/work-b";
 
 export const metadata: Metadata = { title: "Work (lab)", robots: { index: false } };
 
-// LAB ONLY: the Work index, two directions for the owner's pick.
+// LAB ONLY: the Work index, "Case strips", picked by the owner 2026-12-19 (the switcher and direction B are gone;
+// B lives in git history).
 export default function LabWork() {
   return (
-    <Suspense>
-      <PageLab label="Work" a={{ name: "Case strips", page: <WorkA /> }} b={{ name: "Contact sheet", page: <WorkB /> }} />
-    </Suspense>
+    <>
+      <NavB />
+      <main>
+        <WorkA />
+      </main>
+      <FooterA />
+    </>
   );
 }

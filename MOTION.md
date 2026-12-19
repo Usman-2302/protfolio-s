@@ -34,7 +34,7 @@ CSS first: transitions, keyframes, `clip-path`, scroll-driven animations where s
 Rules: anything the visitor repeats finishes within ~300ms; close is shorter than open.
 
 ## Distances and scales
-Content rises 16px. Heading words rise from 105% inside a clip. Press .97 (cards .985). Small object hover 1.05 or 2–3px. Card hover: no lift; media splits 6px / 10px along the cut. Arrow nudge 4px. Halves slip 2.2 units at rest, 5.5 on hover.
+Content rises 16px. Heading words rise from 105% inside a clip. Press .97 (cards .985). Small object hover 1.05 or 2–3px. Card hover (owner, 2026-12-19, replaces the split on the cut): media lifts 4px with the raise shadow, the preview plays, a 2px red playhead runs along its foot with the clip's time. No diagonal line or split over media; the diagonal is used least (mark, button slot, link underline). Arrow nudge 4px. Halves slip 2.2 units at rest, 5.5 on hover.
 
 ## Staggers
 Words 45 · cards entering 60 · menu links 40 · list items 60. Never more than 60 between things entering once.
