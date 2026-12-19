@@ -74,3 +74,6 @@
 @media (prefers-reduced-motion: reduce) {
   .flood, .ch { transition-duration: 1ms; }
 }
+
+/* the label's real text: read by screen readers, not drawn (the roll copies above are aria-hidden) */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

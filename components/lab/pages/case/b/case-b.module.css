@@ -76,10 +76,11 @@
 }
 .reel:not([data-pinned]) .track { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; scroll-padding-inline: max(var(--gutter), (100% - var(--container)) / 2); }
 .reel:not([data-pinned]) .track::-webkit-scrollbar { display: none; }
-.item { flex: none; width: calc(var(--h) * var(--ar)); display: grid; gap: 12px; scroll-snap-align: start; opacity: 0.5; transition: opacity var(--dur-state) var(--ease-out); }
-.item[data-on], .item:focus-within { opacity: 1; }
-@media (hover: hover) and (pointer: fine) { .item:hover { opacity: 1; } }
-.frame { width: 100%; }
+.item { flex: none; width: calc(var(--h) * var(--ar)); display: grid; gap: 12px; scroll-snap-align: start; }
+/* only the picture dims off the playhead: captions keep full contrast */
+.frame { width: 100%; opacity: 0.5; transition: opacity var(--dur-state) var(--ease-out); }
+.item[data-on] .frame, .item:focus-within .frame { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .item:hover .frame { opacity: 1; } }
 .cap { margin: 0; max-width: 34ch; font-size: var(--text-small); line-height: var(--text-small--line-height); color: var(--color-ink-muted); }
 .cap span { display: block; color: var(--color-paper); font-weight: 600; }
 
@@ -153,7 +154,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero, .item, .step, .next, .nextPic img, .nextTitle span { transition: none; }
+  .hero, .frame, .step, .next, .nextPic img, .nextTitle span { transition: none; }
   .title[data-armed]:not([data-in]) .hero { clip-path: inset(0 round var(--radius-panel)); }
   .next:hover .halfA, .next:hover .halfB { transform: none; }
 }

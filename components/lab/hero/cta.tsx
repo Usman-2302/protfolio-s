@@ -12,11 +12,15 @@ function Label({ children }: { children: string }) {
     [...children].map((c, i) => (
       <span key={key + i} className={s.ch} style={{ transitionDelay: `${i * 12}ms` }}>{c === " " ? "\u00a0" : c}</span>
     ));
+  // The label is read once, from the hidden real text; both letter-roll copies are visual only.
   return (
-    <span className={s.roll} aria-label={children}>
-      <span className={s.rollA} aria-hidden>{letters("a")}</span>
-      <span className={s.rollB} aria-hidden>{letters("b")}</span>
-    </span>
+    <>
+      <span className={s.sr}>{children}</span>
+      <span className={s.roll} aria-hidden>
+        <span className={s.rollA}>{letters("a")}</span>
+        <span className={s.rollB}>{letters("b")}</span>
+      </span>
+    </>
   );
 }
 

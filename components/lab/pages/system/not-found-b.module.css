@@ -9,7 +9,7 @@
 }
 .head { display: grid; gap: 18px; max-width: 760px; }
 .tc { font: 400 var(--text-small) / 1 var(--font-mono); color: var(--color-muted); }
-.tc span { color: var(--color-cut); margin-right: 10px; font-variant-numeric: tabular-nums; }
+.tc span { color: var(--color-ink); margin-right: 10px; font-variant-numeric: tabular-nums; }
 .title { font-family: var(--font-display); font-weight: 600; font-size: clamp(44px, 3.2vw + 20px, 88px); line-height: 1; letter-spacing: -0.01em; color: var(--color-ink); text-wrap: balance; }
 .lead { font: 400 var(--text-lead) / 1.45 var(--font-sans); color: var(--color-muted); max-width: var(--measure); }
 

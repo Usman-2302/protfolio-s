@@ -57,10 +57,14 @@ export function useBar(bar: RefObject<HTMLElement | null>, keep: RefObject<boole
       if (!raf) raf = requestAnimationFrame(read);
     };
     on();
+    // keyboard focus arriving in a hidden bar (Tab wrapping from the page end) brings it back
+    const el = bar.current;
+    el?.addEventListener("focusin", on);
     window.addEventListener("scroll", on, { passive: true });
     window.addEventListener("resize", on);
     return () => {
       cancelAnimationFrame(raf);
+      el?.removeEventListener("focusin", on);
       window.removeEventListener("scroll", on);
       window.removeEventListener("resize", on);
     };

@@ -2,7 +2,7 @@
    focus or tap = the frame lifts, its cut widens and a card opens above the line on the cut (state, cut curve),
    playing the preview; Escape, leaving or a tap elsewhere closes it. Press .94. Links: underline from the cut. */
 
-.head { padding-top: calc(var(--section-y) + 40px); padding-bottom: var(--section-y-tight); }
+.head { padding-top: calc(var(--section-y) + 40px); padding-bottom: var(--section-y-tight); overflow-x: clip; }
 .headIn { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); row-gap: clamp(24px, 3vw, 40px); align-items: end; }
 .headIn .name { grid-column: 1 / -1; }
 .headIn .sentence { grid-column: 1 / 10; }
@@ -40,10 +40,11 @@
   font: 400 var(--text-small) / 1.3 var(--font-sans); letter-spacing: 0;
   transform: translateX(calc(-50% + var(--shift, 0px))); opacity: 0; pointer-events: none;
   clip-path: polygon(0 100%, 0 100%, -56.25% 100%, -56.25% 100%);
-  transition: clip-path var(--dur-state) var(--ease-cut), opacity var(--dur-hover) var(--ease-out);
+  transition: clip-path var(--dur-state) var(--ease-cut), opacity var(--dur-hover) var(--ease-out), visibility 0s linear var(--dur-state);
+  visibility: hidden; /* a closed card must not widen the page at 320px (sweep, 2026-12-19) */
 }
 .glyph[data-below] .card { bottom: auto; top: calc(100% + 12px); clip-path: polygon(0 0, 0 0, -56.25% 100%, -56.25% 100%); }
-.glyph[data-open] .card { opacity: 1; pointer-events: auto; clip-path: polygon(0 0, 156.25% 0, 100% 100%, -56.25% 100%); }
+.glyph[data-open] .card { visibility: visible; transition-delay: 0s; opacity: 1; pointer-events: auto; clip-path: polygon(0 0, 156.25% 0, 100% 100%, -56.25% 100%); }
 .cardMedia { width: 100%; }
 .cardCap { display: grid; gap: 4px; }
 .cardT { font-weight: 600; color: var(--color-ink); }
