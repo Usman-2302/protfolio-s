@@ -1,16 +1,19 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
-import { PageLab } from "@/components/lab/page-lab";
+import { NavB } from "@/components/lab/nav/nav-b";
+import { FooterA } from "@/components/lab/footer/footer-a";
 import { AboutA } from "@/components/lab/pages/about/a/about-a";
-import { AboutB } from "@/components/lab/pages/about/b/about-b";
 
 export const metadata: Metadata = { title: "About (lab)", robots: { index: false } };
 
-// LAB ONLY: About, two directions for the owner's pick.
+// LAB ONLY: the About page, direction A "The sentence", picked by the owner 2026-12-19 (B "The letter" is in git history).
 export default function LabAbout() {
   return (
-    <Suspense>
-      <PageLab label="About" a={{ name: "The sentence", page: <AboutA /> }} b={{ name: "The letter", page: <AboutB /> }} />
-    </Suspense>
+    <>
+      <NavB />
+      <main>
+        <AboutA />
+      </main>
+      <FooterA />
+    </>
   );
 }

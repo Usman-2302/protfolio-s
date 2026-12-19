@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
-import { Placeholder } from "@/components/placeholder/placeholder";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "About", robots: { index: false } };
-
+// Until the real page is rewritten from the lab pick, About lands on the lab page (owner's pick, 2026-12-19).
 export default function Page() {
-  return <Placeholder title="About" line="Who makes the reels, writes the words and runs the ads, and how she works with you." />;
+  redirect("/lab/about");
 }

@@ -11,7 +11,7 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } f
 import type { Format } from "@/content/types";
 import { Media } from "../../work/shared/media";
 import { experience, facts, intro, isSlot, type Piece, principles, services, still, story, tools } from "../shared/data";
-import { Close, Mark, SlotNote, Words, parts, useReveal } from "../shared/parts";
+import { Mark, SlotNote, Words, parts, useReveal } from "../shared/parts";
 import s from "./about-a.module.css";
 
 const ratio: Record<Format, number> = { "9:16": 9 / 16, "4:5": 4 / 5, "1:1": 1, "5:7": 5 / 7, "6:5": 6 / 5 };
@@ -69,11 +69,11 @@ function Glyph({ p, label, open, onOpen, onClose, i }: { p: Piece; label: string
   );
 }
 
-function Section({ id, title, children, className }: { id: string; title: string; children: React.ReactNode; className?: string }) {
+function Section({ id, title, children, className, stack }: { id: string; title: string; children: React.ReactNode; className?: string; stack?: boolean }) {
   const ref = useRef<HTMLElement>(null);
   useReveal(ref);
   return (
-    <section ref={ref} className={`${s.sec} ${className ?? ""}`} aria-labelledby={id}>
+    <section ref={ref} className={`${s.sec} ${className ?? ""}`} data-stack={stack || undefined} aria-labelledby={id}>
       <div className={`${parts.wrap} ${s.secIn}`}>
         <h2 id={id} className={s.secH}><Words text={title} /></h2>
         <div className={s.secBody}>{children}</div>
@@ -131,17 +131,19 @@ export function AboutA() {
 
       <Section id="story" title="My story">
         <div className={s.story}>
-          {story.map((x, i) =>
-            isSlot(x) ? <SlotNote key={i} text={x.slot} className={parts.rise} style={{ "--r": i } as CSSProperties} /> : <p key={i} className={`${s.storyP} ${parts.rise}`} style={{ "--r": i } as CSSProperties}>{x}</p>,
-          )}
+          {story.filter((x): x is string => !isSlot(x)).map((x, i) => (
+            <p key={i} className={`${s.storyP} ${parts.rise}`} style={{ "--r": i } as CSSProperties}>{x}</p>
+          ))}
+          <SlotNote items={story.filter(isSlot).map((x) => x.slot)} className={parts.rise} style={{ "--r": 1 } as CSSProperties} />
         </div>
       </Section>
 
-      <Section id="how" title="How I work">
+      <Section id="how" title="How I work" stack>
         <ol className={s.rules}>
           {principles.map((r, i) => (
             <li key={r.k} className={`${s.rule} ${parts.rise}`} style={{ "--r": i } as CSSProperties}>
               <span className={s.ruleSlot} aria-hidden />
+              <span className={s.ruleN} aria-hidden>{String(i + 1).padStart(2, "0")}</span>
               <h3 className={s.ruleK}>{r.k}</h3>
               <p className={s.ruleT}>{r.t}</p>
             </li>
@@ -179,7 +181,11 @@ export function AboutA() {
               {experience.clients.map((c, i) => (
                 <li key={c.slug} className={parts.rise} style={{ "--r": 2 + i } as CSSProperties}>
                   <Link href={`/work/${c.slug}`} className={s.client}>
-                    <span>{c.client}</span>
+                    <span className={s.clientThumb} aria-hidden>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={still(c.media)} alt="" loading="lazy" />
+                    </span>
+                    <span className={s.clientName}>{c.client}</span>
                     <span className={s.clientCase}>{c.title}</span>
                   </Link>
                 </li>
@@ -189,8 +195,6 @@ export function AboutA() {
           </div>
         </div>
       </Section>
-
-      <Close title="Tell me about your business." lead="What you sell, who buys it and what a good month looks like. I'll give you a straight answer on whether I can help." />
     </>
   );
 }

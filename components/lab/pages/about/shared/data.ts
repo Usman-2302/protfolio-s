@@ -69,8 +69,8 @@ export const steps = process;
 
 /** The experience block: only what the repo says. */
 export const experience = {
-  line: `${site.experienceYears} years of client work across Pakistan, the Gulf, the UK and the US.`, // home.ts fact
-  clients: projects.map((p) => ({ slug: p.slug, client: p.client, title: p.title })),
+  line: "Client work across Pakistan, the Gulf, the UK and the US.", // home.ts fact
+  clients: projects.map((p) => ({ slug: p.slug, client: p.client, title: p.title, media: p.media[0] })),
   slot: { slot: "Earlier roles, courses or certifications (for example Meta Blueprint), if any. To confirm with Samra." } as Slot,
 };
 

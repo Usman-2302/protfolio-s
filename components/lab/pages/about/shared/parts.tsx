@@ -11,11 +11,21 @@ import s from "./parts.module.css";
 export { Close, Words, parts, useReveal };
 
 /** A part of her story the repo cannot tell: visible in the lab as a marked slot, never filled with invention. */
-export function SlotNote({ text, className, style }: { text: string; className?: string; style?: CSSProperties }) {
+const clean = (t: string) => t.replace(/ To (write|confirm) with Samra\.$/, "");
+
+export function SlotNote({ text, items, className, style }: { text?: string; items?: string[]; className?: string; style?: CSSProperties }) {
+  if (items) {
+    return (
+      <div className={`${s.slot} ${className ?? ""}`} style={style} data-slot>
+        <span className={s.slotK}>To write with Samra</span>
+        <ol className={s.slotList}>{items.map((x) => <li key={x}>{clean(x)}</li>)}</ol>
+      </div>
+    );
+  }
   return (
     <p className={`${s.slot} ${className ?? ""}`} style={style} data-slot>
       <span className={s.slotK}>To write with Samra</span>
-      {text.replace(/ To (write|confirm) with Samra\.$/, "")}
+      {clean(text ?? "")}
     </p>
   );
 }
