@@ -1,0 +1,27 @@
+
+== locomotive-agency · scroll · 1440x900
+page 7613px tall · 1 pinned element(s)
+  pin: div.c-about-figure_inner at page y 0, stays for 510px (0.57 screens), top 0px
+stack: lenis, canvas=3 · strings in bundles: gsap, lenis, three, barba
+files: locomotive-agency-scroll.json, -sheet.jpg
+
+== metalab-services · scroll · 1440x900
+page 900px tall · 0 pinned element(s)
+stack: lenis, next · strings in bundles: gsap, lenis, lottie
+files: metalab-services-scroll.json, -sheet.jpg
+
+== instrument-services · scroll · 1440x900
+page 5262px tall · 1 pinned element(s)
+  pin: header.global-header at page y 0, stays for 5212px (5.79 screens), top 0px
+stack: nuxt · strings in bundles: gsap, three
+files: instrument-services-scroll.json, -sheet.jpg
+
+== basic-capabilities · scroll · 1440x900
+page 1790px tall · 0 pinned element(s)
+stack: next
+files: basic-capabilities-scroll.json, -sheet.jpg
+
+== ramotion-video · scroll · 1440x900
+page 900px tall · 0 pinned element(s)
+stack: 
+files: ramotion-video-scroll.json, -sheet.jpg

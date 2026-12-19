@@ -1,0 +1,37 @@
+{
+ "name": "metalab-services",
+ "url": "https://www.metalab.com/services",
+ "action": "scroll",
+ "at": "2026-12-19T00:34:40.294Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 404,
+ "docHeight": 900,
+ "sticky": [],
+ "endScrollY": 0,
+ "stack": {
+  "gsap": false,
+  "lenis": true,
+  "locomotive": false,
+  "next": true,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": [
+   "gsap",
+   "lenis",
+   "lottie"
+  ]
+ }
+}

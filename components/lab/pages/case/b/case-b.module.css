@@ -1,0 +1,159 @@
+/* Case B, "The edit". LAB ONLY. Client colours: --c-deep (the timeline chapter), --c-accent (ruler marks only).
+   Big move: the hero piece cuts in out of the mark's slot (clip-path, move 1200, cut curve), after the title words.
+   Timeline: scroll-tied (no easing on the strip); the current piece brightens 330 (state); controls 150/220.
+   Next clip: the poster's halves part 6px / 10px along the cut (polite 380); title underline from the cut. */
+
+.wrap, .title, .cue, .end, .close { width: min(100% - var(--gutter) * 2, var(--container)); margin-inline: auto; }
+
+/* 1. title card */
+.title {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); row-gap: clamp(28px, 1.5rem + 1.5vw, 48px);
+  padding-top: clamp(120px, 5rem + 4vw, 168px); padding-bottom: var(--section-y-tight); align-items: end;
+}
+.titleText { grid-column: 1 / 8; grid-row: 1; display: grid; gap: 24px; }
+.meta { margin: 0; font: 400 var(--text-meta) / 1.4 var(--font-mono); color: var(--color-muted); }
+.meta span { color: var(--color-ink); margin-right: 8px; }
+.h1 { margin: 0; font: 400 var(--text-display) / var(--text-display--line-height) var(--font-display); letter-spacing: var(--text-display--letter-spacing); max-width: 11ch; text-wrap: balance; }
+.lead { margin: 0; font-size: var(--text-lead); line-height: var(--text-lead--line-height); color: var(--color-graphite); max-width: 44ch; }
+.heroWrap { grid-column: 9 / 13; grid-row: 1; justify-self: end; width: min(100%, 360px); }
+.hero { width: 100%; max-height: 72vh; margin-inline: auto; box-shadow: var(--shadow-raise); clip-path: inset(0 round var(--radius-panel)); transition: clip-path var(--dur-move) var(--ease-cut) 240ms; }
+/* the cut-in: before it plays, the piece shows only through a small slot at the brand angle */
+.title[data-armed]:not([data-in]) .hero { clip-path: polygon(46% 42%, 58% 42%, 54% 58%, 42% 58%); }
+.spec { grid-column: 1 / -1; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--grid-gap); padding-top: 20px; border-top: 1px solid var(--color-ink); }
+.spec dt { font: 400 var(--text-meta) / 1.4 var(--font-mono); color: var(--color-muted); }
+.spec dd { margin: 4px 0 0; font-size: var(--text-small); line-height: var(--text-small--line-height); color: var(--color-ink); }
+
+/* 2. cue sheet */
+.cue { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); padding-block: var(--section-y-tight) var(--section-y); }
+.cue > :first-child { grid-column: 1 / 6; }
+.cue > :last-child { grid-column: 7 / 13; }
+.h2 { margin: 0 0 clamp(20px, 1rem + 1vw, 28px); font: 400 var(--text-h2) / var(--text-h2--line-height) var(--font-display); letter-spacing: var(--text-h2--letter-spacing); }
+.brief { margin: 0; font-size: var(--text-lead); line-height: var(--text-lead--line-height); color: var(--color-graphite); max-width: 36ch; }
+.scope { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-ink); counter-reset: s; }
+.scope li { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; min-height: 60px; border-bottom: 1px solid var(--color-line); font: 600 var(--text-h4) / var(--text-h4--line-height) var(--font-sans); }
+.no { font: 400 var(--text-meta) / 1 var(--font-mono); color: var(--color-muted); }
+
+/* 3. the timeline: the page's one dark chapter, in the client's deep colour */
+.reel { --h: clamp(320px, 52vh, 560px); position: relative; background: var(--c-deep); color: var(--color-paper); }
+.reel[data-pinned] { height: calc(100vh + var(--dist, 0px)); }
+.stick { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 20px; padding-block: var(--section-y-tight); overflow: hidden; }
+.reel[data-pinned] .stick { position: sticky; top: 0; height: 100vh; padding-block: 88px 32px; }
+.reelHead { width: min(100% - var(--gutter) * 2, var(--container)); margin-inline: auto; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; column-gap: 32px; }
+.reelHead .h2 { margin: 0; }
+.now { display: flex; align-items: baseline; gap: 16px; min-width: 0; padding-bottom: 8px; font: 400 var(--text-meta) / 1.4 var(--font-mono); color: var(--color-ink-muted); }
+.counter { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.counter b { font-weight: 500; color: var(--color-paper); }
+.nowTitle { color: var(--color-paper); font: 600 var(--text-ui) / 1.3 var(--font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.nowKind { white-space: nowrap; }
+.steps { display: flex; gap: 8px; }
+.step {
+  display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--radius-btn); background: transparent; color: var(--color-paper);
+  box-shadow: inset 0 0 0 1px var(--color-ink-line); cursor: pointer;
+  transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+.step svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.75; }
+.step:active, .step.tapped { transform: scale(0.97); }
+.step:focus-visible { outline: 2px solid var(--color-cut-on-ink); outline-offset: 2px; }
+.step:disabled { color: var(--color-ink-muted); opacity: 0.5; cursor: default; transform: none; }
+@media (hover: hover) and (pointer: fine) { .step:not(:disabled):hover { background: var(--color-paper); color: var(--c-deep); } }
+
+/* the ruler: ticks every 16px, a long mark every 80px in the client's accent; it runs with the strip */
+.ruler {
+  --pad: max(var(--gutter), (100% - var(--container)) / 2);
+  position: relative; height: 24px; margin-bottom: -4px;
+  background:
+    repeating-linear-gradient(90deg, var(--c-accent) 0 1.5px, transparent 1.5px 80px) var(--x, 0) 0 / auto 14px repeat-x,
+    repeating-linear-gradient(90deg, var(--color-ink-line) 0 1px, transparent 1px 16px) var(--x, 0) 0 / auto 8px repeat-x;
+  background-position-x: calc(var(--pad) + var(--x, 0px)), calc(var(--pad) + var(--x, 0px));
+}
+/* the playhead: the cut-red event, a line with the mark's slot as its cap */
+.head { position: absolute; top: 0; left: max(var(--gutter), (100% - var(--container)) / 2); width: 2px; height: calc(var(--h) + 40px); background: var(--color-cut-on-ink); z-index: 3; pointer-events: none; }
+.head::before { content: ""; position: absolute; top: -2px; left: -5px; width: 12px; height: 10px; background: var(--color-cut-on-ink); clip-path: polygon(5.6px 0, 12px 0, 6.4px 10px, 0 10px); }
+
+.track {
+  position: relative; list-style: none; margin: 0; display: flex; align-items: start; gap: clamp(16px, 1rem + 1vw, 32px);
+  padding: 16px max(var(--gutter), (100% - var(--container)) / 2) 4px; will-change: transform;
+}
+.reel:not([data-pinned]) .track { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; scroll-padding-inline: max(var(--gutter), (100% - var(--container)) / 2); }
+.reel:not([data-pinned]) .track::-webkit-scrollbar { display: none; }
+.item { flex: none; width: calc(var(--h) * var(--ar)); display: grid; gap: 12px; scroll-snap-align: start; opacity: 0.5; transition: opacity var(--dur-state) var(--ease-out); }
+.item[data-on], .item:focus-within { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .item:hover { opacity: 1; } }
+.frame { width: 100%; }
+.cap { margin: 0; max-width: 34ch; font-size: var(--text-small); line-height: var(--text-small--line-height); color: var(--color-ink-muted); }
+.cap span { display: block; color: var(--color-paper); font-weight: 600; }
+
+/* 4. end card */
+.end { padding-block: var(--section-y); }
+.results { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); border-top: 1px solid var(--color-ink); }
+.results li { display: grid; gap: 8px; padding-top: 24px; align-content: start; }
+.value { font: 400 clamp(3.5rem, 2rem + 4.5vw, 7rem) / 1 var(--font-display); color: var(--c-deep); }
+.label { font-size: var(--text-small); line-height: var(--text-small--line-height); color: var(--color-muted); max-width: 24ch; }
+.credits { margin: clamp(40px, 2rem + 2vw, 72px) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
+.credits div { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--color-line); }
+.credits dt { font: 400 var(--text-meta) / 1.4 var(--font-mono); color: var(--color-muted); }
+.credits dd { margin: 0; font-size: var(--text-small); line-height: var(--text-small--line-height); }
+
+/* 5. close + next clip */
+.close { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); row-gap: 40px; align-items: end; padding-block: var(--section-y-tight) var(--section-y); border-top: 1px solid var(--color-line); }
+.closeText { grid-column: 1 / 7; display: grid; gap: 28px; justify-items: start; }
+.closeH { margin: 0; font: 400 var(--text-h2) / var(--text-h2--line-height) var(--font-display); letter-spacing: var(--text-h2--letter-spacing); max-width: 16ch; }
+.closeCtas { display: flex; flex-wrap: wrap; gap: 12px; }
+.next {
+  grid-column: 8 / 13; display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: end; gap: 24px; padding: 16px; border-radius: var(--radius-panel);
+  background: var(--color-white); color: var(--color-ink); text-decoration: none; transition: transform var(--dur-press) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out);
+}
+.nextPic { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: var(--radius-card); overflow: hidden; background: var(--c-deep); }
+.nextPic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-polite) var(--ease-out); }
+/* the two halves meet on the frame's 9:16 diagonal, which is the brand's 29.4° cut */
+.halfA { clip-path: polygon(0 0, 100% 0, 0 100%); }
+.halfB { clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.nextText { display: grid; gap: 8px; padding-bottom: 4px; }
+.nextKicker { font: 400 var(--text-meta) / 1.4 var(--font-mono); color: var(--color-muted); }
+.nextTitle { font: 400 var(--text-h2) / var(--text-h2--line-height) var(--font-display); }
+.nextTitle span { background: linear-gradient(currentColor, currentColor) left bottom / 0 1.5px no-repeat; padding-bottom: 2px; transition: background-size var(--dur-polite) var(--ease-cut); }
+.nextClient { font-size: var(--text-small); color: var(--color-muted); }
+.next:active, .next.tapped { transform: scale(0.985); }
+.next:focus-visible { outline: 2px solid var(--color-cut); outline-offset: 3px; }
+.next:focus-visible .nextTitle span, .next.tapped .nextTitle span { background-size: 100% 1.5px; }
+.next.tapped .halfA, .next:focus-visible .halfA { transform: translate(-3px, -5px); }
+.next.tapped .halfB, .next:focus-visible .halfB { transform: translate(3px, 5px); }
+@media (hover: hover) and (pointer: fine) {
+  .next:hover { box-shadow: var(--shadow-raise); }
+  .next:hover .nextTitle span { background-size: 100% 1.5px; }
+  .next:hover .halfA { transform: translate(-3px, -5px); }
+  .next:hover .halfB { transform: translate(3px, 5px); }
+}
+
+/* phone and tablet */
+@media (max-width: 959px) {
+  .title { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .titleText { display: contents; }
+  .meta, .h1, .lead, .heroWrap, .spec { grid-column: 1 / -1; grid-row: auto; }
+  .meta { order: 0; } .h1 { order: 1; } .heroWrap { order: 2; } .lead { order: 3; } .spec { order: 4; }
+  .heroWrap { justify-self: start; width: min(62%, 260px); }
+  .spec { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
+  .cue { grid-template-columns: minmax(0, 1fr); row-gap: 56px; }
+  .cue > :first-child, .cue > :last-child { grid-column: 1 / -1; }
+  .reel { --h: min(52vh, 400px); }
+  .reelHead { grid-template-columns: minmax(0, 1fr) auto; row-gap: 12px; }
+  .reelHead .h2 { grid-column: 1 / -1; }
+  .now { flex-wrap: wrap; row-gap: 2px; column-gap: 12px; padding: 0; }
+  .nowTitle { flex-basis: 100%; order: 2; white-space: normal; }
+  .nowKind { order: 1; }
+  .item { max-width: calc(100vw - var(--gutter) * 2 - 24px); }
+  .results { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .results li { padding-block: 20px; border-bottom: 1px solid var(--color-line); }
+  .credits { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .credits div { padding-block: 16px; }
+  .close { grid-template-columns: minmax(0, 1fr); }
+  .closeText, .next { grid-column: 1 / -1; }
+  .next { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 12px; }
+  .nextTitle { font-size: var(--text-h3); line-height: var(--text-h3--line-height); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero, .item, .step, .next, .nextPic img, .nextTitle span { transition: none; }
+  .title[data-armed]:not([data-in]) .hero { clip-path: inset(0 round var(--radius-panel)); }
+  .next:hover .halfA, .next:hover .halfB { transform: none; }
+}

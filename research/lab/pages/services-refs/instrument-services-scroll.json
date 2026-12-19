@@ -1,0 +1,48 @@
+{
+ "name": "instrument-services",
+ "url": "https://www.instrument.com/services",
+ "action": "scroll",
+ "at": "2026-12-19T00:34:54.210Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 5262,
+ "sticky": [
+  {
+   "el": "header.global-header",
+   "top": "0px",
+   "size": [
+    1440,
+    50
+   ],
+   "pageY": 0,
+   "travelPx": 5212,
+   "travelScreens": 5.79
+  }
+ ],
+ "endScrollY": 4362,
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": true,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": [
+   "gsap",
+   "three"
+  ]
+ }
+}
