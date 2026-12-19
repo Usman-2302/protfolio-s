@@ -1,0 +1,72 @@
+/* Work page shared parts. Entrance: words rise from 105% in a clip (heading, 45ms apart); content
+   rises 16px (enter). Filter chips: hover fill on the cut (hover), pressed state = cut-tint fill + ink + the
+   mark's slot (state), press .97. */
+
+.wrap { width: min(var(--container), 100% - var(--gutter) * 2); margin-inline: auto; }
+.wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.w { display: inline-block; transition: transform var(--dur-heading) var(--ease-out); transition-delay: calc(var(--i, 0) * var(--stagger-words)); }
+[data-armed]:not([data-in]) .w { transform: translateY(105%); }
+.rise { transition: opacity var(--dur-enter) var(--ease-out), transform var(--dur-enter) var(--ease-out); transition-delay: calc(var(--r, 2) * var(--stagger-cards)); }
+[data-armed]:not([data-in]) .rise { opacity: 0; transform: translateY(16px); }
+
+/* ---- filter ---- */
+.filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  position: relative; isolation: isolate; overflow: hidden; flex: none;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px 0 16px;
+  border: 0; border-radius: var(--radius-btn); background: var(--color-white); box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  font: 600 var(--text-ui) / 1 var(--font-sans); color: var(--color-graphite); cursor: pointer;
+  transition: color var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+.chip:active { transform: scale(0.97); }
+.chip:focus-visible { outline: 2px solid var(--color-cut); outline-offset: 2px; }
+.chip:disabled { opacity: 0.45; cursor: default; }
+.chipFill {
+  position: absolute; inset: 0 -30%; z-index: -1; background: var(--color-ink);
+  transform: translateX(-102%) skewX(calc(var(--angle-cut) * -1)); transition: transform var(--dur-state) var(--ease-cut);
+}
+.chipN { font: 500 var(--text-xs) / 1 var(--font-mono); color: var(--color-muted); min-width: 1.5ch; text-align: right; transition: color var(--dur-hover) var(--ease-out); }
+.chip[aria-pressed="true"] { color: var(--color-paper); box-shadow: inset 0 0 0 1px var(--color-ink); transition: color var(--dur-state) var(--ease-cut), box-shadow var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out); }
+.chip[aria-pressed="true"] .chipFill { transform: translateX(0) skewX(calc(var(--angle-cut) * -1)); }
+.chip[aria-pressed="true"] .chipN { color: var(--color-ink-muted); }
+@media (hover: hover) and (pointer: fine) {
+  .chip:not(:disabled):not([aria-pressed="true"]):hover { color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-ink); }
+}
+.showing { margin: 0; font: 400 var(--text-meta) / 1.4 var(--font-mono); color: var(--color-muted); }
+
+/* phone: one swipe row, edge to edge, snapping */
+@media (max-width: 767px) {
+  .filter {
+    flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .filter::-webkit-scrollbar { display: none; }
+  .chip { scroll-snap-align: start; }
+}
+
+/* ---- closing call to action ---- */
+.close { padding-block: var(--section-y); border-top: 1px solid var(--color-line); }
+.close .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); row-gap: 28px; align-items: end; }
+.closeH { grid-column: 1 / 8; margin: 0; font: 600 var(--text-h2) / var(--text-h2--line-height) var(--font-display); letter-spacing: var(--text-h2--letter-spacing); max-width: 16ch; }
+.closeSide { grid-column: 8 / 13; display: grid; gap: 24px; }
+.closeLead { margin: 0; color: var(--color-muted); font-size: var(--text-body); line-height: var(--text-body--line-height); max-width: 40ch; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 959px) {
+  .closeH, .closeSide { grid-column: 1 / -1; }
+}
+@media (max-width: 479px) {
+  .btns > * { flex: 1 1 100%; }
+}
+
+/* ---- phone: the filter floats at the bottom, in thumb reach (enter 380 cut, leave faster) ---- */
+.dock { display: none; }
+@media (max-width: 767px) {
+  .dock {
+    display: block; position: fixed; z-index: var(--z-nav); left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom));
+    padding: 6px 0; border-radius: var(--radius-panel); background: color-mix(in srgb, var(--color-paper) 94%, transparent); box-shadow: var(--shadow-float);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    transform: translateY(calc(100% + 24px)); transition: transform var(--dur-menu-close) var(--ease-in);
+  }
+  .dock[data-show] { transform: none; transition: transform var(--dur-polite) var(--ease-cut); }
+  .dock .filter { margin: 0; padding: 0 6px; scroll-padding-inline: 6px; }
+}

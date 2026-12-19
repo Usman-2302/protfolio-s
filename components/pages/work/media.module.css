@@ -1,0 +1,45 @@
+/* Work media frame. Hover (a parent sets [data-split] or :hover): the frame lifts 4px onto the raise
+   shadow (polite) and the preview plays; while a reel plays, a 2px cut-red playhead runs along the frame's foot,
+   tracking the clip's time (owner, 2026-12-19: no diagonal over media). Play chip: hover 220, press 150. */
+.frame {
+  position: relative; overflow: hidden; isolation: isolate; width: 100%;
+  border-radius: var(--radius-card); background: var(--color-paper-deep);
+  transition: transform var(--dur-polite) var(--ease-out), box-shadow var(--dur-polite) var(--ease-out);
+}
+.frame > video, .frame > img, .slides {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; background: var(--color-ink);
+}
+.design > img, .design .slides { background: var(--color-paper-deep); }
+:global([data-split]) .frame, .frame:hover { transform: translateY(-4px); box-shadow: var(--shadow-raise); }
+.bar { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 2px; background: var(--color-cut); transform: scaleX(var(--p, 0)); transform-origin: left; opacity: 0; transition: opacity var(--dur-hover) var(--ease-out); pointer-events: none; }
+.frame[data-state="preview"] .bar, .frame[data-state="sound"] .bar { opacity: 1; }
+
+/* carousels: slides step sideways */
+.slides { display: flex; background: var(--color-paper-deep); }
+.slides img { flex: none; width: 100%; height: 100%; object-fit: cover; transform: translateX(calc(var(--n) * -100%)); transition: transform var(--dur-polite) var(--ease-cut); }
+.count {
+  position: absolute; z-index: 2; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 10px; border-radius: var(--radius-input); background: var(--color-chip); color: var(--color-ink);
+  font: 500 var(--text-xs) / 1 var(--font-mono);
+}
+.dots { display: inline-flex; gap: 3px; }
+.dots i { width: 6px; height: 2px; border-radius: 1px; background: var(--color-line-strong); transition: background-color var(--dur-hover) var(--ease-out), width var(--dur-hover) var(--ease-out); }
+.dots i[data-on] { width: 12px; background: var(--color-cut); }
+
+/* play chip: 44px, above any card link */
+.play {
+  position: absolute; z-index: 3; right: 10px; bottom: 10px; width: 44px; height: 44px; padding: 0; border: 0; cursor: pointer;
+  display: grid; place-items: center; border-radius: var(--radius-btn); background: var(--color-chip); box-shadow: var(--shadow-raise);
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-hover) var(--ease-out), opacity var(--dur-hover) var(--ease-out);
+}
+.play:hover { background: var(--color-white); }
+.play:active { transform: scale(0.92); }
+.play:focus-visible { outline: 2px solid var(--color-cut); outline-offset: 2px; }
+.icon { width: 12px; height: 14px; background: var(--color-ink); clip-path: polygon(0 0, 100% 50%, 0 100%); translate: 1px 0; transition: clip-path var(--dur-state) var(--ease-cut); }
+.icon[data-on] { clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0); translate: 0 0; }
+.frame[data-state="preview"] .play { opacity: 0.8; }
+
+@media (prefers-reduced-motion: reduce) {
+  .frame, .slides img { transition: none; }
+  :global([data-split]) .frame, .frame:hover { transform: none; }
+}

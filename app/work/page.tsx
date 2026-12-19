@@ -1,6 +1,6 @@
-import { NavB } from "@/components/lab/nav/nav-b";
-import { FooterA } from "@/components/lab/footer/footer-a";
-import { WorkA } from "@/components/lab/pages/work/a/work-a";
+import { Navbar } from "@/components/nav/navbar";
+import { Footer } from "@/components/footer/footer";
+import { WorkPage } from "@/components/pages/work/work";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("Work", "Reels, Meta ads and designs Samra Arshad made for real businesses, as cases you can filter by service.", "/work");
@@ -9,11 +9,11 @@ export const metadata = pageMeta("Work", "Reels, Meta ads and designs Samra Arsh
 export default function Work() {
   return (
     <>
-      <NavB />
+      <Navbar />
       <main>
-        <WorkA />
+        <WorkPage />
       </main>
-      <FooterA />
+      <Footer />
     </>
   );
 }

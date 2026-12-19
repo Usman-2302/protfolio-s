@@ -1,0 +1,133 @@
+/* Pricing A, "One sheet" (refined). Hover 220, state 330, press 150, list stagger 30 (MOTION.md tokens). */
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(7, auto);
+  margin-block: 16px;
+  background: var(--color-white);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-ring);
+}
+.col {
+  position: relative;
+  display: grid;
+  grid-row: 1 / span 7;
+  grid-template-rows: subgrid;
+  padding: 32px clamp(24px, 1rem + 1.4vw, 40px) 32px;
+  border-left: 1px solid var(--color-line);
+}
+.col:first-child { border-left: 0; }
+.col[data-featured] + .col { border-left-color: transparent; }
+
+/* the recommended package stands up out of the sheet: one ring of ink, the raise shadow, an ink tab; its button
+   carries the section's one red (the main action) */
+.col[data-featured] {
+  z-index: 1;
+  margin-block: -16px;
+  padding-block: 48px;
+  border-left-color: transparent;
+  border-radius: var(--radius-panel);
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 1.5px var(--color-ink), var(--shadow-raise);
+}
+
+/* a small ink tab over the recommended package (straight: the angle is kept for the mark, owner 2026-12-19) */
+.tab, .tabGap { grid-row: 1; height: 24px; margin-bottom: 20px; }
+.tab {
+  justify-self: start; display: inline-flex; align-items: center;
+  padding: 0 12px; border-radius: var(--radius-input);
+  font: 500 var(--text-xs) / 1 var(--font-mono);
+  color: var(--color-paper);
+  background: var(--color-ink);
+}
+.name { grid-row: 2; margin: 0; font: 600 var(--text-h3) / var(--text-h3--line-height) var(--font-display); letter-spacing: -0.005em; }
+.for { grid-row: 3; margin: 8px 0 0; font-size: var(--text-small); line-height: var(--text-small--line-height); color: var(--color-muted); max-width: 30ch; }
+
+.price { grid-row: 4; display: flex; align-items: baseline; gap: 12px; margin: 24px 0 0; }
+.amount { font: 600 clamp(3rem, 2.3rem + 2vw, 4.5rem) / 0.95 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+.period { font: 400 var(--text-meta) / 1 var(--font-mono); color: var(--color-muted); }
+
+/* the month in two figures: the row that compares at a glance across the sheet */
+.counts { grid-row: 5; display: grid; grid-template-columns: 1fr 1fr; margin: 28px 0 0; border-block: 1px solid var(--color-line); }
+.figure { display: flex; flex-direction: column-reverse; gap: 4px; padding: 16px 0; }
+.figure + .figure { padding-left: 20px; border-left: 1px solid var(--color-line); }
+.num { margin: 0; font: 600 2rem / 1 var(--font-display); }
+.unit { font: 400 var(--text-meta) / 1.2 var(--font-mono); color: var(--color-muted); text-transform: none; }
+.unit::first-letter { text-transform: uppercase; }
+
+.list { grid-row: 6; list-style: none; margin: 0; padding: 20px 0 28px; display: grid; gap: 12px; align-content: start; }
+.list li { display: flex; align-items: flex-start; gap: 12px; font-size: var(--text-body); line-height: 1.4; color: var(--color-graphite); }
+.tick {
+  flex: none; width: 14px; height: 14px; margin-top: 0.2em;
+  fill: none; stroke: var(--color-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  transition: stroke var(--dur-state) var(--ease-out), transform var(--dur-state) var(--ease-out);
+  transition-delay: calc(var(--j, 0) * var(--stagger-list));
+}
+.cta { grid-row: 7; align-self: end; }
+
+/* reading a package answers: its ticks turn cut red down the list */
+@media (hover: hover) and (pointer: fine) {
+  .col:hover .tick { stroke: var(--color-cut); transform: translateY(-1px); }
+}
+.col:focus-within .tick { stroke: var(--color-cut); }
+
+/* the note under the sheet */
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; margin-top: 24px; padding-top: 16px; }
+.note { display: flex; align-items: center; gap: 12px; margin: 0; font: 400 var(--text-meta) / 1.5 var(--font-mono); color: var(--color-graphite); }
+.noteGlyph { flex: none; width: 16px; height: 16px; fill: var(--color-ink); }
+
+/* phone index: hidden at desktop, where all three sit side by side already */
+.index { display: none; }
+
+@media (max-width: 860px) {
+  .index {
+    position: sticky; top: 80px; z-index: 2; /* clears the phone dock: 60px at top 8px */
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+    margin-bottom: 8px; padding: 4px;
+    background: var(--color-white); border-radius: var(--radius-card); box-shadow: var(--shadow-ring), var(--shadow-float);
+  }
+  .pick {
+    position: relative; display: grid; justify-items: start; align-content: space-between; gap: 4px; min-height: 56px; padding: 8px 12px 12px;
+    border: 0; border-radius: var(--radius-input); background: transparent; color: var(--color-ink); text-align: left; cursor: pointer;
+    transition: background-color var(--dur-state) var(--ease-out), transform var(--dur-press) var(--ease-out);
+  }
+  .pick::after {
+    content: ""; position: absolute; left: 12px; bottom: 6px; width: 20px; height: 3px; background: var(--color-ink);
+    border-radius: 2px;
+    transform: scaleX(0); transform-origin: left; transition: transform var(--dur-state) var(--ease-cut);
+  }
+  .pick[aria-pressed="true"] { background: var(--color-paper); }
+  .pick[aria-pressed="true"]::after { transform: none; }
+  .pick:active, .pick.tapped { transform: scale(0.97); background: var(--color-paper-deep); }
+  .pick:focus-visible { outline-offset: -2px; }
+  .pickName { font: 500 var(--text-xs) / 1.15 var(--font-mono); color: var(--color-muted); }
+  .pickPrice { font: 600 1.375rem / 1 var(--font-display); }
+
+  .sheet {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin: 0 calc(var(--gutter) * -1); padding: 16px var(--gutter) 16px; scroll-padding-inline: var(--gutter);
+    background: none; box-shadow: none; border-radius: 0; scrollbar-width: none;
+  }
+  .sheet::-webkit-scrollbar { display: none; }
+  .col, .col[data-featured] {
+    flex: 0 0 min(84%, 340px); scroll-snap-align: center;
+    display: flex; flex-direction: column; margin: 0; padding: 24px 20px 20px;
+    background: var(--color-white); border-left: 0; border-radius: var(--radius-card); box-shadow: var(--shadow-ring);
+  }
+  .col[data-featured] { box-shadow: inset 0 0 0 1.5px var(--color-ink), var(--shadow-raise); }
+  .tabGap { display: none; }
+  .tab { align-self: flex-start; margin-bottom: 16px; }
+  .price { margin-top: 20px; }
+  .counts { margin-top: 20px; }
+  .list { padding-bottom: 20px; }
+  .cta { margin-top: auto; align-self: flex-start; }
+  .foot { flex-direction: column; align-items: flex-start; }
+}
+@media (hover: hover) and (pointer: fine) and (max-width: 860px) {
+  .pick:hover { background: var(--color-paper); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tick, .pick, .pick::after { transition: none; }
+  .col:hover .tick { transform: none; }
+}

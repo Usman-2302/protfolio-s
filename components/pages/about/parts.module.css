@@ -1,0 +1,11 @@
+/* About shared parts. */
+.slot {
+  margin: 0; display: grid; gap: 6px; padding: 14px 16px; border: 1px dashed var(--color-line-strong); border-radius: var(--radius-input);
+  font: 400 var(--text-meta) / 1.55 var(--font-mono); color: var(--color-muted);
+}
+.slotK { color: var(--color-cut-press); }
+.slotList { margin: 4px 0 0; padding-left: 2.2ch; display: grid; gap: 6px; }
+.mark { display: inline-block; flex: none; background: var(--color-ink); mask: no-repeat center / contain; -webkit-mask: no-repeat center / contain; }
+.mark[data-tone="paper"] { background: var(--color-paper); }
+.markType { display: inline-flex; align-items: center; font: 700 var(--text-xs) / 1 var(--font-sans); letter-spacing: 0; color: var(--color-ink); white-space: nowrap; }
+.markType[data-tone="paper"] { color: var(--color-paper); }

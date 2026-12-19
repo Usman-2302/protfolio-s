@@ -1,0 +1,123 @@
+/* Results A, "Instruments", round 2. Count and drawing share one clock (--rd): the section's big move
+   (1200) on first view and on replay. Each part runs in its own window of the clock (--at, --len); the red part
+   gets one extra beat on replay. Figures are buttons: hover lifts the lead panel / tints the band cell (hover),
+   press .985 (press), focus ring. Reduced motion: the count never arms, so the finished state shows. */
+
+.head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: end; row-gap: 20px; }
+.head h2 { grid-column: 1 / 7; max-width: 12ch; }
+.side { grid-column: 8 / 13; display: grid; gap: 8px; justify-items: start; }
+.intro { margin: 0; font-size: var(--text-body); line-height: var(--text-body--line-height); color: var(--color-muted); max-width: 40ch; }
+
+/* figures are buttons: reset, then dress */
+.leadFig, .fig {
+  font: inherit; color: inherit; text-align: left; border: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-press) var(--ease-out), box-shadow var(--dur-polite) var(--ease-out), background-color var(--dur-hover) var(--ease-out),
+    opacity var(--dur-enter) var(--ease-out);
+}
+.leadFig:active, .fig:active { transform: scale(0.985); }
+.leadFig:focus-visible, .fig:focus-visible { outline: 2px solid var(--color-cut); outline-offset: 3px; }
+.words { display: grid; align-content: end; }
+
+/* the lead figure: a white panel, the number large, its drawing larger */
+.leadFig {
+  width: 100%; margin-top: clamp(40px, 5vw, 64px);
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "words stage"; gap: var(--grid-gap); align-items: center;
+  padding: clamp(20px, 3vw, 48px); border-radius: var(--radius-panel); background: var(--color-white); box-shadow: var(--shadow-ring);
+}
+.leadFig .words { grid-area: words; gap: 12px; }
+.leadFig .stage { grid-area: stage; }
+.numLead { font: 600 calc(var(--text-display) * 1.5) / 0.9 var(--font-display); letter-spacing: var(--text-display--letter-spacing); font-variant-numeric: tabular-nums lining-nums; }
+.lead { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* the band: three figures ruled by hairlines */
+.band {
+  margin-top: var(--grid-gap); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--color-line-strong); border-bottom: 1px solid var(--color-line);
+}
+.fig {
+  display: grid; gap: 20px; align-content: start; padding: clamp(24px, 2.4vw, 36px) clamp(16px, 2vw, 32px);
+  background: transparent; border-radius: 0;
+}
+.fig + .fig { box-shadow: inset 1px 0 0 var(--color-line); }
+.fig .words { gap: 8px; }
+.num { font: 600 var(--text-display) / 0.95 var(--font-display); letter-spacing: var(--text-display--letter-spacing); font-variant-numeric: tabular-nums lining-nums; }
+.draw { display: block; width: 100%; max-width: 280px; height: auto; overflow: visible; }
+
+.label { font: 600 var(--text-h4) / var(--text-h4--line-height) var(--font-sans); color: var(--color-ink); margin-top: 4px; }
+.mean { font-size: var(--text-small); line-height: var(--text-small--line-height); color: var(--color-muted); max-width: 34ch; }
+
+@media (hover: hover) and (pointer: fine) {
+  .leadFig:hover { box-shadow: var(--shadow-ring), var(--shadow-raise); }
+  .fig:hover { background: var(--color-white); }
+}
+
+/* ---- paint ---- */
+.ink { fill: none; stroke: var(--color-ink); stroke-width: 2; stroke-linejoin: round; }
+.soft { fill: none; stroke: var(--color-line-strong); stroke-width: 2; stroke-linecap: round; }
+.inkFill { fill: var(--color-ink); }
+.bar { fill: var(--color-line-strong); }
+.red { fill: var(--color-cut); }
+.redS { fill: none; stroke: var(--color-cut); stroke-width: 2; stroke-linecap: round; }
+.onRed { fill: var(--color-white); opacity: 0.9; }
+.dash { fill: none; stroke: var(--color-ink); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.dashBox { fill: none; stroke: var(--color-line-strong); stroke-width: 2; stroke-dasharray: 4 4; }
+.unit { fill: none; stroke: var(--color-white); stroke-width: 2; }
+.away { fill: var(--color-cut); opacity: 0; }
+.tag { font: 400 11px var(--font-mono); fill: var(--color-muted); }
+.chipText { font: 500 15px var(--font-mono); fill: var(--color-white); }
+rect.ink { fill: none; }
+.dr { stroke-dasharray: 1; }
+
+/* ---- the clock: parts animate only while running; at rest (server HTML, reduced motion) they are finished ---- */
+.pp, .sx, .sy { transform-box: fill-box; }
+.pp { transform-origin: 50% 100%; }
+.sx { transform-origin: 0 50%; }
+.sy { transform-origin: 50% 100%; }
+[data-phase="go"] :is(.pp, .sx, .sy, .dr, .fd, .away, .sweep) {
+  animation-duration: calc(var(--rd) * var(--len, 0.4));
+  animation-delay: calc(var(--rd) * var(--at, 0));
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: both;
+}
+[data-phase="go"] .pp { animation-name: pp; }
+[data-phase="go"] .sx { animation-name: sx; }
+[data-phase="go"] .sy { animation-name: sy; }
+[data-phase="go"] .dr { animation-name: dr; }
+[data-phase="go"] .fd { animation-name: fd; }
+[data-phase="go"] .away { animation-name: away; animation-timing-function: var(--ease-cut); }
+[data-phase="go"] .sweep { animation-name: sweep; animation-timing-function: var(--ease-in-out); }
+@keyframes pp { from { opacity: 0; transform: translateY(8px) scale(0.9); } }
+@keyframes sx { from { transform: scaleX(0); } }
+@keyframes sy { from { transform: scaleY(0); } }
+@keyframes dr { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fd { from { opacity: 0; } }
+/* the cut piece falls away along the cut (run 9 : rise 16 = the brand angle) */
+@keyframes away { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(9px, 16px); } }
+/* the playhead crosses the frames and leaves */
+.sweep { opacity: 0; }
+@keyframes sweep { 0% { opacity: 1; transform: translateX(0); } 90% { opacity: 1; transform: translateX(196px); } 100% { opacity: 0; transform: translateX(196px); } }
+
+/* the extra beat on replay: the red part lifts once after the run */
+[data-phase="go"][data-replay] .bump { animation-name: bumpBeat; animation-duration: var(--dur-polite); animation-delay: var(--rd); animation-timing-function: var(--ease-out); animation-fill-mode: none; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes bumpBeat { 50% { transform: translateY(-4px) scale(1.04); } }
+
+/* ---- tablet and phone ---- */
+@media (max-width: 959px) {
+  .head h2, .side { grid-column: 1 / -1; }
+  .leadFig { grid-template-columns: 1fr; grid-template-areas: "stage" "words"; gap: 20px; padding: 20px; }
+  .band { grid-template-columns: 1fr; border-bottom: 0; }
+  .fig { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "words stage"; align-items: center; gap: 16px; padding: 24px 4px; border-bottom: 1px solid var(--color-line); }
+  .fig + .fig { box-shadow: none; }
+  .fig .stage { grid-area: stage; }
+  .fig .words { grid-area: words; }
+  .fig:active { background: var(--color-white); }
+  .leadFig:active { box-shadow: var(--shadow-ring), var(--shadow-raise); }
+}
+@media (max-width: 479px) {
+  .fig { grid-template-columns: 1fr; grid-template-areas: "stage" "words"; }
+  .draw { max-width: 240px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-phase] :is(.pp, .sx, .sy, .dr, .fd, .away, .sweep, .bump) { animation: none !important; }
+}

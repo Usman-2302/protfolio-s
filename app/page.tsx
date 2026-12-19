@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { LabShell } from "@/components/lab/lab-shell";
+import { HomePage } from "@/components/home/home";
 import { site } from "@/content/site";
 import { services } from "@/content/services";
 
@@ -43,7 +43,7 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Suspense>
-        <LabShell />
+        <HomePage />
       </Suspense>
     </>
   );

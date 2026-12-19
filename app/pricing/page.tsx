@@ -1,6 +1,6 @@
-import { NavB } from "@/components/lab/nav/nav-b";
-import { FooterA } from "@/components/lab/footer/footer-a";
-import { PricingA } from "@/components/lab/pages/pricing/a/pricing-a";
+import { Navbar } from "@/components/nav/navbar";
+import { Footer } from "@/components/footer/footer";
+import { PricingPage } from "@/components/pages/pricing/pricing";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("Pricing", "Monthly packages for reels, posts and Meta ads, compared line by line, plus single pieces priced one by one.", "/pricing");
@@ -9,11 +9,11 @@ export const metadata = pageMeta("Pricing", "Monthly packages for reels, posts a
 export default function Pricing() {
   return (
     <>
-      <NavB />
+      <Navbar />
       <main>
-        <PricingA />
+        <PricingPage />
       </main>
-      <FooterA />
+      <Footer />
     </>
   );
 }

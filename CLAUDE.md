@@ -41,6 +41,7 @@ When files disagree: the owner's words and verdicts (`BRIEF.md`) → `GOAL.md` �
 
 ## Stack and where things live
 Next.js (App Router, TypeScript) · Tailwind CSS v4 (`@theme` tokens in `app/globals.css`) · Lenis · GSAP + ScrollTrigger · npm · Vercel. Latest stable versions at install. Motion: CSS first; GSAP only where CSS can't (`MOTION.md`).
+- Site components (moved out of the lab, 2026-12-19): `components/nav`, `components/footer`, `components/hero`, `components/home/<section>`, `components/pages/<page>`. Every page is at its real route in `app/`; `/lab/*` redirects. `components/lab` and `app/lab` hold only sketches (and `/lab/share-card`, the source of `public/og.png`).
 - Content: local TypeScript files in `content/` (projects, services, pricing, testimonials, results). No CMS.
 - Media: `public/media/` (from `_old-site/media/`, optimised). Brand files: `brand/` → `public/brand/`.
 - Lab sketches: **inside the Next app only** (owner, 2026-12-15: "never ever creata html always do at next app"): routes under `app/lab/`, components under `components/lab/`, with the A/B switcher at bottom left. No standalone HTML labs. `research/brand-lab/` is the brand round's archive. **The lab is a sketchbook: picks are rewritten by hand into the real pages, never generated from lab files.**

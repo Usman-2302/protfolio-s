@@ -1,6 +1,6 @@
-import { NavB } from "@/components/lab/nav/nav-b";
-import { FooterA } from "@/components/lab/footer/footer-a";
-import { ServicesOverviewA } from "@/components/lab/pages/services/a/overview-a";
+import { Navbar } from "@/components/nav/navbar";
+import { Footer } from "@/components/footer/footer";
+import { ServicesOverview } from "@/components/pages/services/overview";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("Services", "Meta ads, reel editing, content writing, social media management and graphic design: what each includes, the tools and the price.", "/services");
@@ -9,11 +9,11 @@ export const metadata = pageMeta("Services", "Meta ads, reel editing, content wr
 export default function Services() {
   return (
     <>
-      <NavB />
+      <Navbar />
       <main>
-        <ServicesOverviewA />
+        <ServicesOverview />
       </main>
-      <FooterA />
+      <Footer />
     </>
   );
 }

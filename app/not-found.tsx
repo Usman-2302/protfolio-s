@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { NavB } from "@/components/lab/nav/nav-b";
-import { FooterA } from "@/components/lab/footer/footer-a";
-import { NotFoundB } from "@/components/lab/pages/system/not-found-b";
+import { Navbar } from "@/components/nav/navbar";
+import { Footer } from "@/components/footer/footer";
+import { NotFoundPage } from "@/components/pages/system/not-found";
 
 export const metadata: Metadata = { title: "Page not found", robots: { index: false } };
 
@@ -9,11 +9,11 @@ export const metadata: Metadata = { title: "Page not found", robots: { index: fa
 export default function NotFound() {
   return (
     <>
-      <NavB />
+      <Navbar />
       <main>
-        <NotFoundB />
+        <NotFoundPage />
       </main>
-      <FooterA />
+      <Footer />
     </>
   );
 }

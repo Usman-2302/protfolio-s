@@ -2,9 +2,9 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { projects } from "@/content/projects";
-import { NavB } from "@/components/lab/nav/nav-b";
-import { FooterA } from "@/components/lab/footer/footer-a";
-import { CaseA } from "@/components/lab/pages/case/a/case-a";
+import { Navbar } from "@/components/nav/navbar";
+import { Footer } from "@/components/footer/footer";
+import { CasePage } from "@/components/pages/case/case";
 import { pageMeta } from "@/lib/seo";
 
 // The case page, "Chapters" (owner's pick, 2026-12-19).
@@ -22,19 +22,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 async function Case({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!projects.some((p) => p.slug === slug)) notFound();
-  return <CaseA slug={slug} />;
+  return <CasePage slug={slug} />;
 }
 
-export default function CasePage({ params }: { params: Promise<{ slug: string }> }) {
+export default function Page({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <>
-      <NavB />
+      <Navbar />
       <main>
         <Suspense>
           <Case params={params} />
         </Suspense>
       </main>
-      <FooterA />
+      <Footer />
     </>
   );
 }

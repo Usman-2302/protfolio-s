@@ -1,7 +1,7 @@
 import { Suspense } from "react";
-import { NavB } from "@/components/lab/nav/nav-b";
-import { FooterA } from "@/components/lab/footer/footer-a";
-import { ContactA } from "@/components/lab/pages/contact/a/contact-a";
+import { Navbar } from "@/components/nav/navbar";
+import { Footer } from "@/components/footer/footer";
+import { ContactPage } from "@/components/pages/contact/contact";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("Contact", "WhatsApp, email or a short brief: start a project with Samra Arshad.", "/contact");
@@ -11,13 +11,13 @@ export const metadata = pageMeta("Contact", "WhatsApp, email or a short brief: s
 export default function Contact() {
   return (
     <>
-      <NavB />
+      <Navbar />
       <main>
         <Suspense>
-          <ContactA />
+          <ContactPage />
         </Suspense>
       </main>
-      <FooterA quiet />
+      <Footer quiet />
     </>
   );
 }

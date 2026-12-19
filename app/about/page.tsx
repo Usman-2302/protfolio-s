@@ -1,6 +1,6 @@
-import { NavB } from "@/components/lab/nav/nav-b";
-import { FooterA } from "@/components/lab/footer/footer-a";
-import { AboutA } from "@/components/lab/pages/about/a/about-a";
+import { Navbar } from "@/components/nav/navbar";
+import { Footer } from "@/components/footer/footer";
+import { AboutPage } from "@/components/pages/about/about";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("About", "Samra Arshad edits the reels, writes the words and runs the Meta ads that turn attention into messages for businesses worldwide.", "/about");
@@ -9,11 +9,11 @@ export const metadata = pageMeta("About", "Samra Arshad edits the reels, writes 
 export default function About() {
   return (
     <>
-      <NavB />
+      <Navbar />
       <main>
-        <AboutA />
+        <AboutPage />
       </main>
-      <FooterA />
+      <Footer />
     </>
   );
 }
