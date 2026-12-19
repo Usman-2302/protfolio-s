@@ -59,14 +59,10 @@ export function ServicesOverviewB() {
 
   return (
     <>
-      <header ref={head} className={s.head}>
-        <div className={`${parts.wrap} ${s.headIn}`}>
+      <header ref={head} className={`${parts.wrap} ${s.channel}`}>
+        <div className={s.side}>
           <h1 className={s.title}><Words text={page.title} /></h1>
           <p className={`${s.lead} ${parts.rise}`} style={{ "--r": 3 } as CSSProperties}>{page.lead}</p>
-        </div>
-      </header>
-
-      <section className={`${parts.wrap} ${s.channel}`} aria-label="The five services">
         <div className={s.tabs} role="tablist" aria-orientation="vertical" aria-label="Services" onKeyDown={onKey} onPointerLeave={() => window.clearTimeout(timer.current)}>
           {services.map((x, i) => (
             <button
@@ -88,6 +84,7 @@ export function ServicesOverviewB() {
               <span className={s.tabBar} aria-hidden />
             </button>
           ))}
+        </div>
         </div>
 
         <div
@@ -124,7 +121,7 @@ export function ServicesOverviewB() {
           </div>
           <p className={s.hint} aria-hidden>{k + 1} of {services.length}. Swipe for the next</p>
         </div>
-      </section>
+      </header>
       <Close />
     </>
   );

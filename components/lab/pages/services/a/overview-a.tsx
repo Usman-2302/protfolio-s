@@ -7,6 +7,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type CSSProperties } from "react";
+import { HeadStrip } from "../../work/shared/head-strip";
+import { pieces as allPieces } from "../../work/shared/data";
 import { Media } from "../../work/shared/media";
 import { overviewPicks, page, priceFor, services, toolsFor } from "../shared/data";
 import { Close, Words, parts, useReveal } from "../shared/parts";
@@ -63,6 +65,10 @@ function Row({ i, slug }: { i: number; slug: (typeof services)[number]["slug"] }
   );
 }
 
+// the header strip: every piece the rows below do not show, so nothing appears twice
+const rowKeys = new Set(Object.values(overviewPicks).flat().map((x) => x.key));
+const rest = allPieces.filter((x) => !rowKeys.has(x.key));
+
 export function ServicesOverviewA() {
   const head = useRef<HTMLElement>(null);
   useReveal(head);
@@ -72,6 +78,9 @@ export function ServicesOverviewA() {
         <div className={`${parts.wrap} ${s.headIn}`}>
           <h1 className={s.title}><Words text={page.title} /></h1>
           <p className={`${s.lead} ${parts.rise}`} style={{ "--r": 3 } as CSSProperties}>{page.lead}</p>
+          <div className={s.headStrip}>
+            <HeadStrip items={rest} href={(x) => `/work/${x.project.slug}`} label="More of her work" />
+          </div>
         </div>
       </header>
       <ol className={s.rows}>

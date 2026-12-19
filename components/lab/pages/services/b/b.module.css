@@ -9,8 +9,11 @@
 .title { margin: 0; font: 600 calc(var(--text-display) * 1.4) / 0.9 var(--font-display); letter-spacing: var(--text-display--letter-spacing); }
 .lead { margin: 0; max-width: 44ch; font-size: var(--text-lead); line-height: var(--text-lead--line-height); color: var(--color-graphite); }
 
-.channel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); padding-bottom: var(--section-y); }
-.tabs { grid-column: 1 / 5; display: grid; align-content: start; border-top: 1px solid var(--color-line-strong); }
+.channel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: start; padding-top: calc(var(--section-y) + 32px); padding-bottom: var(--section-y); }
+.side { grid-column: 1 / 6; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.side .title { font-size: calc(var(--text-display) * 1.05); }
+.side .lead { font-size: var(--text-body); line-height: var(--text-body--line-height); max-width: 40ch; margin-bottom: 12px; }
+.tabs { display: grid; align-content: start; border-top: 1px solid var(--color-line-strong); }
 .tab {
   position: relative; display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 4px 12px; min-height: 76px; padding: 14px 0;
   border: 0; border-bottom: 1px solid var(--color-line); background: none; text-align: left; cursor: pointer; color: var(--color-muted);
@@ -31,7 +34,7 @@
 .tab[aria-selected="true"] .tabBar { transform: scaleX(1) skewX(calc(var(--angle-cut) * -1)); }
 @media (hover: hover) and (pointer: fine) { .tab:hover { color: var(--color-ink); } }
 
-.monitor { grid-column: 6 / 13; position: relative; padding: clamp(20px, 2.4vw, 36px); border-radius: var(--radius-panel); background: var(--color-white); box-shadow: var(--shadow-ring); overflow: hidden; touch-action: pan-y; }
+.monitor { grid-column: 6 / 13; align-self: start; position: sticky; top: 104px; position: relative; padding: clamp(20px, 2.4vw, 36px); border-radius: var(--radius-panel); background: var(--color-white); box-shadow: var(--shadow-ring); overflow: hidden; touch-action: pan-y; }
 .screen { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 2.4vw, 36px); align-items: start; animation: cutIn var(--dur-state) var(--ease-cut) both; }
 @keyframes cutIn { from { clip-path: polygon(0 0, 0 0, -56.25% 100%, -56.25% 100%); } to { clip-path: polygon(0 0, 156.25% 0, 100% 100%, -56.25% 100%); } }
 .reel { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; align-items: flex-end; }
@@ -165,8 +168,8 @@
 
 /* ================= tablet ================= */
 @media (max-width: 1099px) {
-  .tabs { grid-column: 1 / 6; }
-  .monitor { grid-column: 6 / 13; }
+  .side { grid-column: 1 / 6; }
+  .monitor { grid-column: 6 / 13; align-self: start; position: sticky; top: 104px; }
   .screen { grid-template-columns: 1fr; }
   .sText { grid-column: 1 / 8; }
   .sMon { grid-column: 8 / 13; }
@@ -178,9 +181,11 @@
   .head, .sHead { padding-top: calc(var(--section-y) + 12px); }
   .title { font-size: calc(var(--text-display) * 1.3); }
   .lead, .sLead { font-size: var(--text-body); line-height: var(--text-body--line-height); }
-  .channel { row-gap: 16px; }
+  .channel { row-gap: 16px; padding-top: calc(var(--section-y) + 12px); }
+  .side { grid-column: 1 / -1; min-width: 0; }
+  .side .title { font-size: calc(var(--text-display) * 1.3); }
   .tabs {
-    grid-column: 1 / -1; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; border-top: 0;
+    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; border-top: 0;
     margin-inline: calc(var(--gutter) * -1); padding: 2px var(--gutter);
   }
   .tabs::-webkit-scrollbar { display: none; }
@@ -193,7 +198,7 @@
   .tabName { font-size: var(--text-ui); white-space: nowrap; }
   .long, .tabSpec, .tabBar { display: none; }
   .short { display: inline; }
-  .monitor { grid-column: 1 / -1; padding: 16px; }
+  .monitor { grid-column: 1 / -1; padding: 16px; position: relative; top: auto; }
   .screen { grid-template-columns: 1fr; gap: 18px; }
   .promise { font-size: var(--text-h4); line-height: var(--text-h4--line-height); }
   .open { justify-self: stretch; justify-content: center; }

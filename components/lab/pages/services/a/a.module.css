@@ -4,7 +4,10 @@
 
 /* ================= overview ================= */
 .head { padding-top: calc(var(--section-y) + 40px); padding-bottom: clamp(32px, 4vw, 56px); }
-.headIn { display: grid; gap: 20px; }
+.headIn { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 1fr auto; column-gap: var(--grid-gap); row-gap: 20px; align-items: end; }
+.headIn .title { grid-column: 1 / 6; }
+.headIn .lead { grid-column: 1 / 6; align-self: start; max-width: 38ch; }
+.headStrip { grid-column: 6 / 13; grid-row: 1 / 3; min-width: 0; }
 .title { margin: 0; font: 600 calc(var(--text-display) * 1.4) / 0.9 var(--font-display); letter-spacing: var(--text-display--letter-spacing); }
 .lead { margin: 0; max-width: 44ch; font-size: var(--text-lead); line-height: var(--text-lead--line-height); color: var(--color-graphite); }
 
@@ -134,6 +137,10 @@
 /* ================= phone ================= */
 @media (max-width: 767px) {
   .head, .sHead { padding-top: calc(var(--section-y) + 12px); }
+  .headIn { grid-template-rows: none; row-gap: 16px; }
+  .headIn .title, .headIn .lead, .headStrip { grid-column: 1 / -1; grid-row: auto; }
+  .headStrip { order: 1; }
+  .headIn .lead { order: 2; }
   .title { font-size: calc(var(--text-display) * 1.3); }
   .lead, .sLead { font-size: var(--text-body); line-height: var(--text-body--line-height); }
   .rowIn { row-gap: 18px; }
