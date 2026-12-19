@@ -1,0 +1,33 @@
+
+== koto-work · scroll · 1440x900
+page 9361px tall · 1 pinned element(s)
+  pin: div.md:w-sidebar.w-full.shrink-0 at page y 0, stays for 8461px (9.4 screens), top 0px
+stack: next · strings in bundles: gsap, rive, three, motion
+files: koto-work-scroll.json, -sheet.jpg
+
+== locomotive-work · scroll · 1440x900
+page 3246px tall · 0 pinned element(s)
+stack: lenis · strings in bundles: gsap, lenis, three, barba
+files: locomotive-work-scroll.json, -sheet.jpg
+
+== collins-work · scroll · 1440x900
+page 11336px tall · 0 pinned element(s)
+stack: nuxt, canvas=2 · strings in bundles: lottie
+files: collins-work-scroll.json, -sheet.jpg
+
+== thelinestudio-work · scroll · 1440x900
+page 34167px tall · 1 pinned element(s)
+  pin: div.footer__sticky at page y 32574, stays for 692px (0.77 screens), top 0px
+stack: lenis, nuxt · strings in bundles: lenis, gsap
+files: thelinestudio-work-scroll.json, -sheet.jpg
+
+== instrument-work · scroll · 1440x900
+page 10055px tall · 1 pinned element(s)
+  pin: header.global-header.global-header--large.global-header--abacus at page y 0, stays for 10005px (11.12 screens), top 0px
+stack: nuxt · strings in bundles: gsap, three
+files: instrument-work-scroll.json, -sheet.jpg
+
+== pentagram-work · scroll · 1440x900
+page 11020px tall · 0 pinned element(s)
+stack: gsap, gsapVersion=3.12.7 · strings in bundles: gsap
+files: pentagram-work-scroll.json, -sheet.jpg

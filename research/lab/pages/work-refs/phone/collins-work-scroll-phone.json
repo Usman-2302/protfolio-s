@@ -1,0 +1,35 @@
+{
+ "name": "collins-work",
+ "url": "https://www.wearecollins.com/work",
+ "action": "scroll",
+ "at": "2026-12-18T20:55:28.264Z",
+ "viewport": [
+  390,
+  844
+ ],
+ "phone": true,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 7721,
+ "sticky": [],
+ "endScrollY": 6877,
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": true,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 2,
+  "inBundles": [
+   "lottie"
+  ]
+ }
+}

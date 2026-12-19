@@ -1,0 +1,102 @@
+/* Work A, "Case strips". LAB ONLY. Rows ruled by hairlines; each strip is a swipe/scroll row of pieces at a common
+   height. Piece hover: splits on the cut + preview (media.module.css). Case link: underline from the cut (hover),
+   press .97. Strip arrows: hover/press/disabled. Layout change on filter: FLIP in parts.tsx (polite). */
+
+.head { padding-top: calc(var(--section-y) + 48px); padding-bottom: clamp(32px, 4vw, 56px); }
+.head > div { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 1fr auto auto; column-gap: var(--grid-gap); row-gap: 20px; align-items: end; }
+.title { grid-column: 1 / 6; grid-row: 1; margin: 0; font: 600 calc(var(--text-display) * 1.4) / 0.9 var(--font-display); letter-spacing: var(--text-display--letter-spacing); }
+.intro { grid-column: 1 / -1; grid-row: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: clamp(16px, 2vw, 32px); }
+.lead { grid-column: 1 / 6; grid-row: 2; align-self: start; margin: 0; max-width: 38ch; font-size: var(--text-lead); line-height: var(--text-lead--line-height); color: var(--color-graphite); }
+
+.sup { margin-left: 0.12em; font: 400 var(--text-meta) / 1 var(--font-mono); letter-spacing: 0; color: var(--color-cut-press); vertical-align: top; position: relative; top: 0.6em; }
+.headStrip { grid-column: 6 / 13; grid-row: 1 / 3; align-self: end; min-width: 0; }
+.row, .tile { scroll-margin-top: 96px; }
+
+/* ---- rows ---- */
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-line-strong); overflow: hidden; }
+.row { border-bottom: 1px solid var(--color-line); }
+.rowIn { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); padding-block: clamp(32px, 4vw, 56px); }
+.meta { grid-column: 1 / 5; display: grid; align-content: start; gap: 10px; padding-right: 12px; }
+.num { font: 400 var(--text-meta) / 1.4 var(--font-mono); color: var(--color-muted); }
+.name { margin: 4px 0 0; font: 600 var(--text-h2) / var(--text-h2--line-height) var(--font-display); letter-spacing: var(--text-h2--letter-spacing); }
+.nameLink { color: inherit; text-decoration: none; background: linear-gradient(var(--color-cut), var(--color-cut)) 0 100% / 0 2px no-repeat; transition: background-size var(--dur-polite) var(--ease-cut); }
+.nameLink:hover, .nameLink:focus-visible { background-size: 100% 2px; }
+.nameLink:focus-visible { outline: 2px solid var(--color-cut); outline-offset: 4px; border-radius: 2px; }
+.client { margin: 0; font: 600 var(--text-small) / var(--text-small--line-height) var(--font-sans); color: var(--color-ink); }
+.summary { margin: 0; font-size: var(--text-small); line-height: var(--text-small--line-height); color: var(--color-muted); max-width: 40ch; }
+.tags { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.tags li {
+  padding: 5px 8px; border-radius: var(--radius-input); font: 400 var(--text-xs) / 1.2 var(--font-mono); color: var(--color-graphite);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong); transition: background-color var(--dur-state) var(--ease-out), box-shadow var(--dur-state) var(--ease-out);
+}
+.tags li[data-on] { background: var(--color-cut-tint); box-shadow: inset 0 0 0 1px var(--color-cut-tint); color: var(--color-ink); }
+
+/* the case link: underline arrives from the cut */
+.open {
+  position: relative; justify-self: start; display: inline-flex; align-items: baseline; gap: 10px; min-height: 44px; padding-top: 14px; margin-top: 4px;
+  font: 600 var(--text-ui) / 1 var(--font-sans); color: var(--color-ink); text-decoration: none; transition: transform var(--dur-press) var(--ease-out);
+}
+.open::after {
+  content: ""; position: absolute; left: 0; bottom: 10px; width: 9.5ch; height: 1.5px; background: var(--color-cut);
+  transform: scaleX(0) skewX(calc(var(--angle-cut) * -1)); transform-origin: right; transition: transform var(--dur-hover) var(--ease-cut);
+}
+.open:hover::after, .open:focus-visible::after { transform: scaleX(1) skewX(calc(var(--angle-cut) * -1)); transform-origin: left; }
+.open:active { transform: scale(0.97); }
+.open:focus-visible { outline: 2px solid var(--color-cut); outline-offset: 2px; border-radius: 2px; }
+.openMeta { font: 400 var(--text-meta) / 1 var(--font-mono); color: var(--color-muted); }
+
+/* ---- the strip: runs to the right edge of the screen ---- */
+.stripWrap { grid-column: 5 / 13; min-width: 0; margin-right: calc((100vw - min(var(--container), 100vw - var(--gutter) * 2)) / -2); }
+.strip {
+  --h: clamp(300px, 26vw, 400px);
+  list-style: none; margin: 0; padding: 0 var(--gutter) 4px 0; display: flex; gap: var(--grid-gap); align-items: flex-start;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.strip::-webkit-scrollbar { display: none; }
+.piece { flex: none; display: grid; gap: 10px; scroll-snap-align: start; }
+.piece .media { height: var(--h); width: auto; }
+.cap { margin: 0; display: grid; gap: 2px; max-width: 30ch; }
+.capTitle { font: 600 var(--text-small) / var(--text-small--line-height) var(--font-sans); color: var(--color-ink); }
+.capNote { font: 400 var(--text-meta) / 1.4 var(--font-mono); color: var(--color-muted); }
+
+.arrows { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; padding-right: var(--gutter); }
+.arrow {
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-btn); cursor: pointer; display: grid; place-items: center;
+  background: var(--color-white); box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  transition: box-shadow var(--dur-hover) var(--ease-out), opacity var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+.arrow:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--color-ink); }
+.arrow:active:not(:disabled) { transform: scale(0.94); }
+.arrow:disabled { opacity: 0.35; cursor: default; }
+.arrow:focus-visible { outline: 2px solid var(--color-cut); outline-offset: 2px; }
+/* a chevron whose arms sit on the brand angle */
+.chev { width: 8px; height: 14px; background: var(--color-ink); clip-path: polygon(0 0, 2.4px 0, 8px 7px, 2.4px 14px, 0 14px, 5.6px 7px); }
+.chev[data-dir="prev"] { transform: scaleX(-1); }
+
+/* ---- tablet ---- */
+@media (max-width: 1099px) {
+  .meta { grid-column: 1 / 6; }
+  .stripWrap { grid-column: 6 / 13; }
+}
+
+/* ---- phone: the meta above, the strip edge to edge below ---- */
+@media (max-width: 767px) {
+  .head { padding-top: calc(var(--section-y) + 12px); padding-bottom: 28px; }
+  .head > div { grid-template-rows: none; row-gap: 16px; }
+  .title, .lead, .intro, .headStrip { grid-column: 1 / -1; grid-row: auto; }
+  .headStrip { order: 1; }
+  .lead { order: 2; }
+  .intro { order: 3; }
+  .intro { margin-top: 0; display: grid; justify-content: stretch; }
+  .title { font-size: calc(var(--text-display) * 1.3); }
+  .lead { font-size: var(--text-body); line-height: var(--text-body--line-height); }
+  .meta, .stripWrap { grid-column: 1 / -1; }
+  .meta { padding: 0 0 20px; }
+  .name { font-size: var(--text-h3); line-height: var(--text-h3--line-height); }
+  .stripWrap { margin-inline: calc(var(--gutter) * -1); }
+  .strip { --h: min(96vw, 400px) ; padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); gap: 12px; }
+  .piece .media { height: auto; width: min(62vw, 260px); }
+  .piece:has([style*="9 / 16"]) .media { width: min(62vw, 240px); }
+  .arrows { display: none; }
+  .open { padding-top: 8px; }
+}

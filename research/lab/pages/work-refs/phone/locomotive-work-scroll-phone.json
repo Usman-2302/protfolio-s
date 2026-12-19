@@ -1,0 +1,38 @@
+{
+ "name": "locomotive-work",
+ "url": "https://locomotive.ca/en/work",
+ "action": "scroll",
+ "at": "2026-12-18T20:55:10.873Z",
+ "viewport": [
+  390,
+  844
+ ],
+ "phone": true,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 7347,
+ "sticky": [],
+ "endScrollY": 6503,
+ "stack": {
+  "gsap": false,
+  "lenis": true,
+  "locomotive": false,
+  "next": false,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": [
+   "gsap",
+   "lenis",
+   "three",
+   "barba"
+  ]
+ }
+}

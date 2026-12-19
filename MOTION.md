@@ -27,6 +27,7 @@ CSS first: transitions, keyframes, `clip-path`, scroll-driven animations where s
 | Heading words | 800 |
 | Count | 1200 first, 300 on replay |
 | A section's big move | 1100–1300 |
+| Carousel step (hover only, slide rhythm) | 1100 |
 | Page transition (cut wipe) | 700 out-and-in total; content readable by 450 |
 | Phone menu | 520 open, 380 close |
 | Mark intro (first visit) | ≤ 1600 total: mark drawn + line in 700, hold 300, line fades + mark travels to its hero place 600, title and flanks reveal as it lands (P, owner 2026-12-15) |

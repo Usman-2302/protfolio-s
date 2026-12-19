@@ -18,9 +18,9 @@ Owner: "strat planning next pages ... use agenst to satrt working on them, make 
 ## Queue (two agents; the lead reviews, integrates, commits)
 | # | Page | Lab route | Agent | Status |
 |---|---|---|---|---|
-| 1 | Work index (filter + grid) | /lab/work | agent W | building |
+| 1 | Work index (filter + grid) | /lab/work | agent W | ready for verdict (A case strips, B contact sheet; agent recommends A) |
 | 2 | Case page (6 cases, one template, client look) | /lab/case/[slug] | agent C | building |
-| 3 | Services overview + service page (5) | /lab/services, /lab/services/[slug] | agent W | todo |
+| 3 | Services overview + service page (5) | /lab/services, /lab/services/[slug] | agent W | building |
 | 4 | Pricing page | /lab/pricing | agent C | todo |
 | 5 | About | /lab/about | agent W | todo |
 | 6 | Contact (form, honest success state) | /lab/contact | agent C | todo |

@@ -1,0 +1,48 @@
+{
+ "name": "instrument-work",
+ "url": "https://www.instrument.com/work",
+ "action": "scroll",
+ "at": "2026-12-18T20:52:56.040Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 10055,
+ "sticky": [
+  {
+   "el": "header.global-header.global-header--large.global-header--abacus",
+   "top": "0px",
+   "size": [
+    1440,
+    50
+   ],
+   "pageY": 0,
+   "travelPx": 10005,
+   "travelScreens": 11.12
+  }
+ ],
+ "endScrollY": 9155,
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": false,
+  "nuxt": true,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": [
+   "gsap",
+   "three"
+  ]
+ }
+}

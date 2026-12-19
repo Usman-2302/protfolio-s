@@ -1,0 +1,41 @@
+{
+ "name": "koto-work",
+ "url": "https://koto.studio/work/",
+ "action": "scroll",
+ "at": "2026-12-18T20:54:25.187Z",
+ "viewport": [
+  390,
+  844
+ ],
+ "phone": true,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "cookies": [
+  "#CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll"
+ ],
+ "docHeight": 13539,
+ "sticky": [],
+ "endScrollY": 12695,
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": true,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": [
+   "gsap",
+   "rive",
+   "three",
+   "motion"
+  ]
+ }
+}

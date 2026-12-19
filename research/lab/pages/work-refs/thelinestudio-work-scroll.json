@@ -1,0 +1,48 @@
+{
+ "name": "thelinestudio-work",
+ "url": "https://www.thelinestudio.com/work",
+ "action": "scroll",
+ "at": "2026-12-18T20:52:09.166Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 34167,
+ "sticky": [
+  {
+   "el": "div.footer__sticky",
+   "top": "0px",
+   "size": [
+    1440,
+    900
+   ],
+   "pageY": 32574,
+   "travelPx": 692,
+   "travelScreens": 0.77
+  }
+ ],
+ "endScrollY": 33267,
+ "stack": {
+  "gsap": false,
+  "lenis": true,
+  "locomotive": false,
+  "next": false,
+  "nuxt": true,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": [
+   "lenis",
+   "gsap"
+  ]
+ }
+}
