@@ -24,6 +24,6 @@ Owner: "strat planning next pages ... use agenst to satrt working on them, make 
 | 4 | Pricing page | /lab/pricing | agent C | building |
 | 5 | About | /lab/about | agent W | building |
 | 6 | Contact (form, honest success state) | /lab/contact | agent C | todo |
-| 7 | 404, Privacy, share card | /lab/404, /lab/privacy | lead | todo |
+| 7 | 404, Privacy, share card | /lab/404, /lab/privacy | lead | ready for verdict: 404 (A split mark, B missing clip), Privacy (one document, two slots to confirm). Share card: after the page picks |
 
 The lead updates Status here as each page lands, so a wakeup resumes from this table.

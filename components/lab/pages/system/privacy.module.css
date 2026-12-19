@@ -1,0 +1,35 @@
+.page {
+  max-width: calc(var(--measure) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: 140px var(--gutter) var(--section-y);
+  color: var(--color-ink);
+  font: 400 var(--text-body) / 1.65 var(--font-sans);
+}
+.head { display: grid; gap: 14px; padding-bottom: 40px; margin-bottom: 8px; border-bottom: 1px solid var(--color-line); }
+.title { font-family: var(--font-display); font-weight: 600; font-size: clamp(44px, 3.2vw + 20px, 88px); line-height: 1; letter-spacing: -0.01em; }
+.meta { font: 400 var(--text-small) / 1 var(--font-mono); color: var(--color-muted); }
+.lead { font: 400 var(--text-lead) / 1.45 var(--font-sans); color: var(--color-muted); }
+
+.block { display: grid; gap: 12px; padding: 32px 0; border-bottom: 1px solid var(--color-line); }
+.h { font: 600 var(--text-h4) / 1.25 var(--font-sans); }
+.block p { color: var(--color-muted); }
+.list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; color: var(--color-muted); }
+.list li { position: relative; padding-left: 22px; }
+.list li::before {
+  content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 11px; background: var(--color-subtle);
+  clip-path: polygon(6.2px 0, 100% 0, calc(100% - 6.2px) 100%, 0 100%);
+}
+.list strong { color: var(--color-ink); font-weight: 600; }
+/* a fact still to confirm with Samra: visible in the lab, never shipped as if decided */
+.slot { color: var(--color-subtle) !important; font-style: italic; }
+
+.link {
+  color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  transition: text-decoration-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out);
+}
+.link:hover { color: var(--color-cut); }
+.link:focus-visible { outline: 2px solid var(--color-cut); outline-offset: 2px; border-radius: 2px; }
+
+@media (max-width: 900px) {
+  .page { padding-top: 104px; }
+}
