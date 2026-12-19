@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
-import { Placeholder } from "@/components/placeholder/placeholder";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Pricing", robots: { index: false } };
-
+// Until the real page is rewritten from the lab pick, Pricing lands on the lab page (owner's pick, 2026-12-19).
 export default function Page() {
-  return <Placeholder title="Pricing" line="Packages side by side, with what each one includes, before you get in touch." />;
+  redirect("/lab/pricing");
 }

@@ -1,16 +1,19 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
-import { PageLab } from "@/components/lab/page-lab";
+import { NavB } from "@/components/lab/nav/nav-b";
+import { FooterA } from "@/components/lab/footer/footer-a";
 import { PricingA } from "@/components/lab/pages/pricing/a/pricing-a";
-import { PricingB } from "@/components/lab/pages/pricing/b/pricing-b";
 
 export const metadata: Metadata = { title: "Pricing (lab)", robots: { index: false } };
 
-// LAB ONLY: the Pricing page, two directions for the owner's pick.
+// LAB ONLY: the Pricing page, direction A "The table", picked by the owner 2026-12-19 (B "Your month" is in git history).
 export default function LabPricing() {
   return (
-    <Suspense>
-      <PageLab label="Pricing" a={{ name: "The table", page: <PricingA /> }} b={{ name: "Your month", page: <PricingB /> }} />
-    </Suspense>
+    <>
+      <NavB />
+      <main>
+        <PricingA />
+      </main>
+      <FooterA />
+    </>
   );
 }
