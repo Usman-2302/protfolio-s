@@ -1,0 +1,23 @@
+
+== locomotive-contact · scroll · 1440x900
+page 900px tall · 0 pinned element(s)
+stack: canvas=1 · strings in bundles: gsap, lenis, three, barba
+files: locomotive-contact-scroll.json, -sheet.jpg
+
+== koto-contact · scroll · 1440x900
+page 2443px tall · 1 pinned element(s)
+  pin: div.top-0.left-0.w-full at page y 0, stays for 1435px (1.59 screens), top 0px
+stack: next · strings in bundles: gsap, rive, motion
+files: koto-contact-scroll.json, -sheet.jpg
+
+== basement-contact · scroll · 1440x900
+page 900px tall · 0 pinned element(s)
+stack: next, canvas=1 · strings in bundles: three
+files: basement-contact-scroll.json, -sheet.jpg
+
+== thelinestudio-contact · scroll · 1440x900
+page 5750px tall · 2 pinned element(s)
+  pin: div.contact-hero__sticky.grid at page y 0, stays for 900px (1 screens), top 0px
+  pin: div.footer__sticky at page y 4158, stays for 692px (0.77 screens), top 0px
+stack: lenis, nuxt · strings in bundles: lenis, gsap
+files: thelinestudio-contact-scroll.json, -sheet.jpg

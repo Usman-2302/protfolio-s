@@ -1,0 +1,59 @@
+{
+ "name": "thelinestudio-contact",
+ "url": "https://thelinestudio.com/contact",
+ "action": "scroll",
+ "at": "2026-12-19T01:25:27.483Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "docHeight": 5750,
+ "sticky": [
+  {
+   "el": "div.contact-hero__sticky.grid",
+   "top": "0px",
+   "size": [
+    1440,
+    900
+   ],
+   "pageY": 0,
+   "travelPx": 900,
+   "travelScreens": 1
+  },
+  {
+   "el": "div.footer__sticky",
+   "top": "0px",
+   "size": [
+    1440,
+    900
+   ],
+   "pageY": 4158,
+   "travelPx": 692,
+   "travelScreens": 0.77
+  }
+ ],
+ "endScrollY": 4850,
+ "stack": {
+  "gsap": false,
+  "lenis": true,
+  "locomotive": false,
+  "next": false,
+  "nuxt": true,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": [
+   "lenis",
+   "gsap"
+  ]
+ }
+}

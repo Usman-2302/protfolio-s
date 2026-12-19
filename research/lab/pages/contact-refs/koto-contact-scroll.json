@@ -1,0 +1,52 @@
+{
+ "name": "koto-contact",
+ "url": "https://koto.studio/contact",
+ "action": "scroll",
+ "at": "2026-12-19T01:25:05.749Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "phone": false,
+ "reducedMotion": false,
+ "rate": 1,
+ "mode": "headless shell",
+ "notes": [
+  "a library name found in a bundle proves it is shipped, not that this move uses it"
+ ],
+ "status": 200,
+ "cookies": [
+  "#CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll"
+ ],
+ "docHeight": 2443,
+ "sticky": [
+  {
+   "el": "div.top-0.left-0.w-full",
+   "top": "0px",
+   "size": [
+    430,
+    900
+   ],
+   "pageY": 0,
+   "travelPx": 1435,
+   "travelScreens": 1.59
+  }
+ ],
+ "endScrollY": 1543,
+ "stack": {
+  "gsap": false,
+  "lenis": false,
+  "locomotive": false,
+  "next": true,
+  "nuxt": false,
+  "webflow": false,
+  "framerSite": false,
+  "three": false,
+  "canvas": 0,
+  "inBundles": [
+   "gsap",
+   "rive",
+   "motion"
+  ]
+ }
+}
