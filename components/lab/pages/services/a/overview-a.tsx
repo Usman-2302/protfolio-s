@@ -1,9 +1,9 @@
 "use client";
 
-// LAB ONLY. Services overview, direction A: "The index".
+// LAB ONLY. Services overview: "The index", picked by the owner 2026-12-19.
 // The five services as an editorial index, specialities first. Each row says the one job, shows three pieces of her
-// real work for it, the starting price and the tools, and opens the service page. Pointing at a row splits its
-// pieces on the cut and plays the first reel's preview; on the phone each row's pieces are a swipe row.
+// real work for it, the starting price and the tools, and opens the service page. Pointing at a row lifts its
+// pieces and plays the first reel's preview; on the phone each row's pieces are a swipe row.
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type CSSProperties } from "react";
@@ -23,7 +23,7 @@ function Row({ i, slug }: { i: number; slug: (typeof services)[number]["slug"] }
   const price = priceFor(slug);
   const tools = toolsFor(slug);
   const router = useRouter();
-  const href = `/lab/services/${slug}?v=a`;
+  const href = `/lab/services/${slug}`;
   // phone: the pieces are a swipe row above the row link, so a tap on a piece (not its play chip) opens the service
   const open = (e: React.MouseEvent) => { if (!(e.target as Element).closest("button")) router.push(href); };
 

@@ -1,18 +1,40 @@
 "use client";
 
-// LAB ONLY. Service page, direction A: "The spec".
+// LAB ONLY. Service page: "The spec", picked by the owner 2026-12-19.
 // Read like an editorial spec sheet for one service: the name and the job with her work for it moving beside it,
 // who it was made for (the real clients, each a way into the case), what's included as a ruled numbered list,
 // the work itself in one dark chapter where reels play, the tools and the starting price side by side, the FAQ,
 // then the next service and the call to action.
 import Link from "next/link";
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { ServiceSlug } from "@/content/types";
 import { HeadStrip } from "../../work/shared/head-strip";
 import { Media } from "../../work/shared/media";
 import { bySlug, closeTitle, casesFor, examples, nextOf } from "../shared/data";
 import { Close, Faq, Price, Tools, Words, parts, useReveal } from "../shared/parts";
 import s from "./a.module.css";
+
+const ar: Record<string, number> = { "9:16": 9 / 16, "4:5": 4 / 5, "1:1": 1, "5:7": 5 / 7, "6:5": 6 / 5 };
+
+/** Arrows for a sideways row, shown only when it overflows; disabled at either end. */
+function useRow() {
+  const track = useRef<HTMLUListElement>(null);
+  const [over, setOver] = useState(false);
+  const [edge, setEdge] = useState<"start" | "mid" | "end">("start");
+  useEffect(() => {
+    const t = track.current;
+    if (!t) return;
+    const ro = new ResizeObserver(() => setOver(t.scrollWidth > t.clientWidth + 2));
+    ro.observe(t);
+    return () => ro.disconnect();
+  }, []);
+  const onScroll = () => {
+    const t = track.current;
+    if (t) setEdge(t.scrollLeft < 8 ? "start" : t.scrollLeft + t.clientWidth > t.scrollWidth - 8 ? "end" : "mid");
+  };
+  const nudge = (dir: 1 | -1) => track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.8, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  return { track, over, edge, onScroll, nudge };
+}
 
 function Block({ id, title, children, className, tone }: { id: string; title: string; children: React.ReactNode; className?: string; tone?: "ink" }) {
   const ref = useRef<HTMLElement>(null);
@@ -37,12 +59,13 @@ export function ServiceA({ slug }: { slug: ServiceSlug }) {
   const cases = casesFor(slug);
   const next = nextOf(slug);
   const [hot, setHot] = useState<string | null>(null);
+  const { track: exTrack, over: exOver, edge: exEdge, onScroll: exScroll, nudge: exNudge } = useRow();
 
   return (
     <>
       <header ref={head} className={s.sHead}>
         <div className={`${parts.wrap} ${s.sHeadIn}`}>
-          <Link href="/lab/services?v=a" className={`${s.crumb} ${parts.rise}`} style={{ "--r": 0 } as CSSProperties}>Services</Link>
+          <Link href="/lab/services" className={`${s.crumb} ${parts.rise}`} style={{ "--r": 0 } as CSSProperties}>Services</Link>
           <h1 className={s.sTitle}><Words text={svc.name} /></h1>
           <p className={`${s.sLead} ${parts.rise}`} style={{ "--r": 3 } as CSSProperties}>{svc.promise}</p>
           <div className={s.sStrip}>
@@ -72,12 +95,29 @@ export function ServiceA({ slug }: { slug: ServiceSlug }) {
       </Block>
 
       <Block id="ex" title="The work" tone="ink" className={s.exBlock}>
-        <p className={`${s.exLead} ${parts.rise}`}>{all.length} pieces in all, from {cases.length} {cases.length === 1 ? "case" : "cases"}. Point at a reel to play it, or tap its play button for sound.</p>
-        <ul className={s.ex}>
+        <div className={s.exTop}>
+          <p className={`${s.exLead} ${parts.rise}`}>
+            {all.length} pieces in all, from {cases.length} {cases.length === 1 ? "case" : "cases"}.
+            <span className={s.fineOnly}> Point at a reel to preview it; its play button plays it with sound.</span>
+            <span className={s.touchOnly}> Swipe for more; tap a reel&apos;s play button for sound.</span>
+          </p>
+          {exOver && (
+            <div className={s.exArrows}>
+              <button type="button" className={s.exArrow} onClick={() => exNudge(-1)} disabled={exEdge === "start"} aria-label="Earlier pieces">
+                <span className={s.chev} data-dir="prev" aria-hidden />
+              </button>
+              <button type="button" className={s.exArrow} onClick={() => exNudge(1)} disabled={exEdge === "end"} aria-label="More pieces">
+                <span className={s.chev} aria-hidden />
+              </button>
+            </div>
+          )}
+        </div>
+        <ul ref={exTrack} className={s.ex} onScroll={exScroll}>
           {ex.map((p) => (
             <li
               key={p.key}
               className={s.exItem}
+              style={{ "--ar": ar[p.media.format] } as CSSProperties}
               data-split={hot === p.key || undefined}
               onPointerEnter={(e) => e.pointerType === "mouse" && setHot(p.key)}
               onPointerLeave={() => setHot(null)}
@@ -105,7 +145,7 @@ export function ServiceA({ slug }: { slug: ServiceSlug }) {
 
       <nav className={s.next} aria-label="Next service">
         <div className={parts.wrap}>
-          <Link href={`/lab/services/${next.slug}?v=a`} className={s.nextLink}>
+          <Link href={`/lab/services/${next.slug}`} className={s.nextLink}>
             <span className={s.nextK}>Next service</span>
             <span className={s.nextN}>{next.name}</span>
           </Link>

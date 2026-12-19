@@ -14,15 +14,6 @@ export type Faq = { q: string; a: string } | { q: string; slot: string };
 export { services };
 export const bySlug = (slug: string) => services.find((s) => s.slug === slug);
 
-/** Short names (the navbar's long names stay in content/services.ts). */
-export const short: Record<ServiceSlug, string> = {
-  "digital-marketing": "Meta ads",
-  "video-editing": "Reels and video",
-  "content-writing": "Content writing",
-  "social-media": "Social media",
-  "graphic-design": "Graphic design",
-};
-
 /** Which media kinds show a service best. */
 const kinds: Record<ServiceSlug, Media["kind"][]> = {
   "digital-marketing": ["video", "image"],
@@ -58,8 +49,6 @@ export const overviewPicks: Record<ServiceSlug, Piece[]> = (() => {
 })();
 
 export const casesFor = (slug: ServiceSlug) => projects.filter((p) => p.services.includes(slug));
-/** Who it's for, from the real clients of the cases tagged with the service. */
-export const clientsFor = (slug: ServiceSlug) => casesFor(slug).map((p) => p.client);
 
 export const toolsFor = (slug: ServiceSlug) => allTools.filter((t) => t.services.includes(slug));
 

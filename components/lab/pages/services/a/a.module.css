@@ -1,6 +1,7 @@
-/* Services A, "The index" + "The spec". LAB ONLY. Rows: hover lifts the name colour, the cut underline arrives,
-   pieces split on the cut and the first reel previews (media.module.css). The row is one link (the name's cover);
-   play chips sit above it. Included ticks draw on the cut as rows enter (state). */
+/* Services, "The index" + "The spec" (owner's pick, 2026-12-19). LAB ONLY. Rows: hover turns the row white, the
+   name underlines, the slot steps on, the pieces lift and the first reel previews with its playhead
+   (media.module.css; no diagonal over media, owner 2026-12-19). The row is one link (the name's cover); play
+   chips sit above it. Included ticks draw in as rows enter (state). */
 
 /* ================= overview ================= */
 .head { padding-top: calc(var(--section-y) + 40px); padding-bottom: clamp(32px, 4vw, 56px); }
@@ -18,8 +19,8 @@
 .idx { grid-column: 1; font: 400 var(--text-meta) / 2.4 var(--font-mono); color: var(--color-muted); }
 .what { grid-column: 2 / 7; display: grid; gap: 14px; align-content: start; }
 .name { margin: 0; display: flex; align-items: center; gap: 14px; font: 600 var(--text-h2) / var(--text-h2--line-height) var(--font-display); letter-spacing: var(--text-h2--letter-spacing); }
-.slot { flex: none; width: 16px; height: 22px; background: var(--color-cut); clip-path: polygon(12.4px 0, 16px 0, 3.6px 22px, 0 22px); transition: clip-path var(--dur-polite) var(--ease-cut); }
-.row[data-hot] .slot { clip-path: polygon(8px 0, 16px 0, 8px 22px, 0 22px); }
+.slot { flex: none; width: 14px; height: 20px; background: var(--color-cut); clip-path: polygon(8.3px 0, 14px 0, 5.7px 20px, 0 20px); transition: transform var(--dur-polite) var(--ease-out); }
+.row[data-hot] .slot { transform: translateX(4px); }
 .nameLink {
   color: var(--color-ink); text-decoration: none;
   background: linear-gradient(var(--color-cut), var(--color-cut)) 0 100% / 0 2px no-repeat; transition: background-size var(--dur-polite) var(--ease-cut);
@@ -74,26 +75,43 @@
 .inc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--grid-gap); counter-reset: inc; }
 .incRow { display: grid; grid-template-columns: 40px 22px 1fr; align-items: center; gap: 12px; min-height: 72px; border-top: 1px solid var(--color-line-strong); }
 .incN { font: 400 var(--text-meta) / 1 var(--font-mono); color: var(--color-muted); }
-/* a tick drawn from two strokes, the long one on the brand angle */
+/* a plain tick drawn from two strokes */
 .incTick { position: relative; width: 18px; height: 16px; }
 .incTick::before, .incTick::after { content: ""; position: absolute; background: var(--color-ink); height: 2px; border-radius: 1px; transform-origin: left center; transition: transform var(--dur-state) var(--ease-cut); }
-.incTick::before { left: 1px; top: 9px; width: 6px; transform: rotate(45deg) scaleX(0); }
-.incTick::after { left: 5px; top: 13px; width: 15px; transform: rotate(-60.64deg) scaleX(0); transition-delay: calc(var(--dur-press) / 1.5); }
+.incTick::before { left: 1px; top: 8px; width: 7px; transform: rotate(45deg) scaleX(0); }
+.incTick::after { left: 5px; top: 13px; width: 14px; transform: rotate(-45deg) scaleX(0); transition-delay: calc(var(--dur-press) / 1.5); }
 [data-in] .incTick::before { transform: rotate(45deg) scaleX(1); transition-delay: calc(var(--r, 0) * var(--stagger-cards) + var(--dur-enter) / 2); }
-[data-in] .incTick::after { transform: rotate(-60.64deg) scaleX(1); transition-delay: calc(var(--r, 0) * var(--stagger-cards) + var(--dur-enter) / 2 + var(--dur-press)); }
+[data-in] .incTick::after { transform: rotate(-45deg) scaleX(1); transition-delay: calc(var(--r, 0) * var(--stagger-cards) + var(--dur-enter) / 2 + var(--dur-press)); }
 .incT { font: 600 var(--text-h4) / var(--text-h4--line-height) var(--font-sans); color: var(--color-ink); }
 
 /* the one dark chapter: where the work plays */
 .exBlock { background: var(--color-ink); color: var(--color-paper); }
 .exBlock .blockH { margin-bottom: 12px; }
-.exLead { margin: 0 0 clamp(28px, 3vw, 44px); color: var(--color-ink-muted); font-size: var(--text-small); line-height: var(--text-small--line-height); max-width: 52ch; }
+.exTop { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; margin-bottom: clamp(28px, 3vw, 44px); }
+.exLead { margin: 0; color: var(--color-ink-muted); font-size: var(--text-small); line-height: var(--text-small--line-height); max-width: 52ch; }
 .ex {
   list-style: none; margin: 0 calc((100vw - min(var(--container), 100vw - var(--gutter) * 2)) / -2) 0 0; padding: 0 var(--gutter) 6px 0;
-  display: flex; gap: var(--grid-gap); align-items: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  --h: clamp(320px, 30vw, 440px);
+  display: flex; gap: var(--grid-gap); align-items: flex-start; overflow-x: auto; padding-top: 6px; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
 }
 .ex::-webkit-scrollbar { display: none; }
-.exItem { flex: none; display: grid; gap: 10px; scroll-snap-align: start; scroll-margin-top: 96px; }
-.exMedia { height: clamp(320px, 30vw, 440px); width: auto; }
+.exItem { flex: none; width: calc(var(--h) * var(--ar)); display: grid; gap: 10px; scroll-snap-align: start; scroll-margin-top: 96px; }
+.exMedia { height: var(--h); width: 100%; }
+.fineOnly { display: none; }
+.touchOnly { display: inline; }
+@media (hover: hover) and (pointer: fine) { .fineOnly { display: inline; } .touchOnly { display: none; } }
+.exArrows { display: flex; gap: 8px; }
+.exArrow {
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-btn); cursor: pointer; display: grid; place-items: center;
+  background: transparent; box-shadow: inset 0 0 0 1px var(--color-ink-line);
+  transition: box-shadow var(--dur-hover) var(--ease-out), background-color var(--dur-hover) var(--ease-out), opacity var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+.exArrow:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--color-paper); background: var(--color-ink-raise); }
+.exArrow:active:not(:disabled) { transform: scale(0.94); }
+.exArrow:disabled { opacity: 0.35; cursor: default; }
+.exArrow:focus-visible { outline: 2px solid var(--color-cut-on-ink); outline-offset: 2px; }
+.chev { width: 8px; height: 14px; background: var(--color-paper); clip-path: polygon(0 0, 2.4px 0, 8px 7px, 2.4px 14px, 0 14px, 5.6px 7px); }
+.chev[data-dir="prev"] { transform: scaleX(-1); }
 .exCap { margin: 0; display: grid; gap: 2px; }
 .exT { font: 600 var(--text-small) / 1.3 var(--font-sans); }
 .exCase {
@@ -159,7 +177,8 @@
   .incRow { min-height: 60px; }
   .incT { font-size: var(--text-ui); }
   .ex { margin-right: calc(var(--gutter) * -1); padding-left: 0; }
-  .exMedia { height: auto; width: min(62vw, 260px); }
+  .ex { --h: min(100vw, 400px); }
+  .exArrows { display: none; }
   .tpTools { grid-template-columns: 1fr; }
   .tpPrice { grid-column: 1 / -1; padding: 22px; }
   .faqBlock .blockH, .faq { grid-column: 1 / -1; }
@@ -168,4 +187,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .incTick::before, .incTick::after { transition: none; }
+  .slot { transition: none; }
 }

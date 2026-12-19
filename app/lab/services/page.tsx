@@ -1,16 +1,19 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
-import { PageLab } from "@/components/lab/page-lab";
+import { NavB } from "@/components/lab/nav/nav-b";
+import { FooterA } from "@/components/lab/footer/footer-a";
 import { ServicesOverviewA } from "@/components/lab/pages/services/a/overview-a";
-import { ServicesOverviewB } from "@/components/lab/pages/services/b/overview-b";
 
 export const metadata: Metadata = { title: "Services (lab)", robots: { index: false } };
 
-// LAB ONLY: the Services overview, two directions for the owner's pick.
+// LAB ONLY: the Services overview, "The index", picked by the owner 2026-12-19 (direction B lives in git history).
 export default function LabServices() {
   return (
-    <Suspense>
-      <PageLab label="Services" a={{ name: "The index", page: <ServicesOverviewA /> }} b={{ name: "The channel", page: <ServicesOverviewB /> }} />
-    </Suspense>
+    <>
+      <NavB />
+      <main>
+        <ServicesOverviewA />
+      </main>
+      <FooterA />
+    </>
   );
 }
