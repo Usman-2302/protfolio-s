@@ -1,6 +1,6 @@
 "use client";
 
-// LAB ONLY. What both case directions share: the case data, a piece of work in any form (reel, design, carousel),
+// LAB ONLY. The case page's parts (pricing borrows the entrance helpers): the case data, a piece of work in any form (reel, design, carousel),
 // a design opened large in a dialog, and the hero reel that loops a silent preview while it is on screen.
 // Video rules (owner): posters always, preload="none", muted loops on the 4s preview clip, sound on the full file,
 // one video at a time page-wide (kit's playOnly), paused off screen.
@@ -125,7 +125,7 @@ export function Piece({ m, sizes, className }: { m: Media; sizes: string; classN
  * The case's opening piece. A reel loops its silent preview while it is on screen (not under reduced motion);
  * its button plays the full reel with sound, and pauses. A design is shown whole.
  */
-export function HeroPiece({ m, className, tone: t = "ink" }: { m: Media; className?: string; tone?: "ink" | "paper" }) {
+export function HeroPiece({ m, className }: { m: Media; className?: string }) {
   const v = useRef<HTMLVideoElement>(null);
   const [mode, setMode] = useState<"rest" | "muted" | "sound">("rest");
   const sound = useRef(false);
@@ -161,7 +161,7 @@ export function HeroPiece({ m, className, tone: t = "ink" }: { m: Media; classNa
 
   if (m.kind !== "video") {
     return (
-      <div className={`${s.hero} ${className ?? ""}`} data-tone={t} style={{ aspectRatio: ratio(m) }}>
+      <div className={`${s.hero} ${className ?? ""}`} style={{ aspectRatio: ratio(m) }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className={s.heroImg} src={poster(m)} alt={m.title} />
       </div>
@@ -181,7 +181,7 @@ export function HeroPiece({ m, className, tone: t = "ink" }: { m: Media; classNa
     playOnly(el, false).then(() => setMode("sound"), () => setMode("rest"));
   };
   return (
-    <div className={`${s.hero} ${className ?? ""}`} data-tone={t} data-mode={mode} style={{ aspectRatio: ratio(m) }}>
+    <div className={`${s.hero} ${className ?? ""}`} data-mode={mode} style={{ aspectRatio: ratio(m) }}>
       <video ref={v} className={s.heroVideo} poster={poster(m)} muted loop playsInline preload="none" aria-label={m.title} />
       <button type="button" className={s.sound} onClick={toggle} aria-label={mode === "sound" ? `Pause ${m.title}` : `Play ${m.title} with sound`} data-tap>
         <svg viewBox="0 0 12 12" aria-hidden>{mode === "sound" ? <path d="M3 2h2v8H3zM7 2h2v8H7z" /> : <path d="M3 1.8 10 6l-7 4.2z" />}</svg>

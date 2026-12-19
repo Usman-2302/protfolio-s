@@ -4,10 +4,10 @@
 // betterment"; refinement pass).
 // An editorial list of the five services (Collins' hovered-row list, Locomotive's type lists): each row names the
 // service, says what it gets a business, and opens the service page. Desktop: the row you point at fills white
-// along the cut, the mark's red slot slides in (the section's one red), "See the service" turns ink and
-// underlines from the cut, and the large 9:16 frame beside the list
-// cuts to her real piece for that service and plays it muted while a row is pointed at; its button plays it
-// with sound.
+// (a straight wipe), the mark's red slot slides in (the section's one red), "See the service" turns ink and
+// underlines, and the large 9:16 frame beside the list lifts and crossfades to her real piece for that service,
+// playing it muted with the red playhead along its foot while a row is pointed at; its button plays it with sound.
+// Owner, 2026-12-19: no diagonal line over video on hover.
 // Phone: each row carries its own piece beside it; a tap on the piece plays it with sound, a tap on the words opens
 // the service. The row nearest the middle of the screen is lit, as hover is on desktop.
 // Video cost (owner's worry): every video is preload="none" with a poster and loads only when asked to play;
@@ -78,7 +78,10 @@ function StageReel({ media, active }: { media: Media; active: boolean }) {
       setMode("rest");
     };
     const paused = () => el.paused && setMode("rest"); // another video took the page's one slot
+    // the playhead follows the clip without re-rendering
+    const tick = () => el.parentElement?.style.setProperty("--t", el.duration ? (el.currentTime / el.duration).toFixed(3) : "0");
     el.addEventListener("pause", paused);
+    el.addEventListener("timeupdate", tick);
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting && !el.paused) {
         el.pause();
@@ -89,6 +92,7 @@ function StageReel({ media, active }: { media: Media; active: boolean }) {
     window.addEventListener(SOUND, other);
     return () => {
       el.removeEventListener("pause", paused);
+      el.removeEventListener("timeupdate", tick);
       io.disconnect();
       window.removeEventListener(SOUND, other);
     };
@@ -115,6 +119,7 @@ function StageReel({ media, active }: { media: Media; active: boolean }) {
   return (
     <>
       <video ref={v} className={s.video} src={preview(media.src)} poster={media.poster} muted loop playsInline preload="none" aria-label={media.title} />
+      <span className={s.head} data-on={mode !== "rest" || undefined} aria-hidden />
       <button type="button" className={s.sound} data-mode={mode} onClick={toggle} aria-label={mode === "sound" ? `Mute ${media.title}` : `Play ${media.title} with sound`}>
         <svg viewBox="0 0 12 12" aria-hidden>
           {mode === "sound" ? <path d="M3 2h2v8H3zM7 2h2v8H7z" /> : <path d="M3 1.8 10 6l-7 4.2z" />}

@@ -1,24 +1,26 @@
 /* Case A, "Chapters". LAB ONLY. Client colours arrive as --c-deep / --c-accent (sampled from the case's posters).
-   Big move: the plate floods in along the cut (move 1200, cut curve), then words (heading 800) and the piece rise.
-   Rail marker 330 (state). Hand-off: the next plate fills with scroll (--p), its title rises; hover 220 / polite 380. */
+   Big move: the plate wipes in from the left (move 1200, cut curve), then words (heading 800) and the piece rise.
+   Owner, 2026-12-19: no diagonal over media and no cut wipes; the angle stays only in the rail's slot marker.
+   Rail marker 330 (state). Scope lights its pieces (state 330). Hand-off: the next chapter fills with scroll (--p), its
+   words rise; hover parts the poster on the cut (polite 380, cut curve). Hover 220, press 150. */
 
 .page { --top: clamp(120px, 5rem + 4vw, 168px); }
 
 /* 1. title plate: full width, the client's deep colour, one of the page's two dark chapters */
-.plate { --wbase: 360ms; --rbase: 520ms; position: relative; isolation: isolate; overflow: hidden; color: var(--color-paper); padding: var(--top) var(--gutter) clamp(48px, 2rem + 3vw, 96px); }
+.plate { --wbase: 360ms; --rbase: 520ms; position: relative; isolation: isolate; overflow: hidden; color: var(--color-paper); padding: var(--top) var(--gutter) clamp(48px, 2rem + 3vw, 80px); }
 .plate::before {
-  content: ""; position: absolute; inset: 0 -100lvh; z-index: -1; background: var(--c-deep);
-  transform: skewX(calc(var(--angle-cut) * -1)); transition: transform var(--dur-move) var(--ease-cut);
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--c-deep);
+  transition: transform var(--dur-move) var(--ease-cut);
 }
-.plate[data-armed]:not([data-in])::before { transform: translateX(-112%) skewX(calc(var(--angle-cut) * -1)); }
-/* the client's accent: one slanted band at the plate's foot, the case's own colour signature */
+.plate[data-armed]:not([data-in])::before { transform: translateX(-101%); }
+/* the client's accent: one band at the plate's foot, the case's own colour signature */
 .plate::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--c-accent);
   transform-origin: left; transition: transform var(--dur-move) var(--ease-cut) 300ms;
 }
 .plate[data-armed]:not([data-in])::after { transform: scaleX(0); }
 
-.plateIn { width: min(100%, var(--container)); margin-inline: auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: end; }
+.plateIn { width: min(100%, var(--container)); margin-inline: auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: center; }
 .titleCol { grid-column: 1 / 8; display: grid; gap: 24px; padding-bottom: 8px; }
 .client { margin: 0; font: 400 var(--text-meta) / 1.4 var(--font-mono); color: var(--color-ink-muted); }
 .h1 { margin: 0; font: 400 var(--text-display) / var(--text-display--line-height) var(--font-display); letter-spacing: var(--text-display--letter-spacing); max-width: 11ch; text-wrap: balance; }
@@ -27,8 +29,9 @@
 .facts dt { font: 400 var(--text-meta) / 1.4 var(--font-mono); color: var(--color-ink-muted); }
 .facts dd { margin: 4px 0 0; font-size: var(--text-small); line-height: var(--text-small--line-height); }
 .heroCol { grid-column: 9 / 13; display: grid; gap: 12px; justify-items: end; }
-.hero { width: min(100%, 360px); max-height: 70vh; box-shadow: var(--shadow-float); }
-.heroCap { margin: 0; width: min(100%, 360px); font: 400 var(--text-meta) / 1.5 var(--font-mono); color: var(--color-ink-muted); }
+/* the plate fits its content: the reel is held to the screen so the title sits in the upper half, not at the foot */
+.hero { width: min(100%, 340px, 36vh); box-shadow: var(--shadow-float); }
+.heroCap { margin: 0; width: min(100%, 340px, 36vh); font: 400 var(--text-meta) / 1.5 var(--font-mono); color: var(--color-ink-muted); }
 .heroCap span { color: var(--color-paper); }
 
 /* 2. the body: rail + chapters */
@@ -61,10 +64,43 @@
 .brief { margin: 0; font-size: var(--text-lead); line-height: var(--text-lead--line-height); color: var(--color-graphite); max-width: 40ch; }
 
 .scope { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-ink); }
-.scope li { display: grid; grid-template-columns: 40px 24px minmax(0, 1fr); align-items: center; min-height: 64px; border-bottom: 1px solid var(--color-line); font: 600 var(--text-h4) / var(--text-h4--line-height) var(--font-sans); }
+.item { position: relative; display: grid; grid-template-columns: 40px 24px minmax(0, 1fr) auto; align-items: center; column-gap: 0; min-height: 76px; border-bottom: 1px solid var(--color-line); }
+/* the lit row: a white surface wipes in from the left, behind the words */
+.item::before {
+  content: ""; position: absolute; inset: 0 0 0 -16px; z-index: -1; background: var(--color-white);
+  clip-path: inset(0 100% 0 0); transition: clip-path var(--dur-state) var(--ease-cut);
+}
+.item[data-lit]::before { clip-path: inset(0); }
+.scope { isolation: isolate; }
 .no { font: 400 var(--text-meta) / 1 var(--font-mono); color: var(--color-muted); }
-/* the client's accent as a short slot on the cut, one per line */
-.bar { width: 12px; height: 12px; background: var(--c-accent); clip-path: polygon(5.8px 0, 12px 0, 6.2px 12px, 0 12px); }
+/* the client's accent as a short dash, one per line; it grows on the lit row */
+.bar { width: 12px; height: 3px; background: var(--c-accent); transform-origin: left; transition: transform var(--dur-state) var(--ease-cut); }
+.item[data-lit] .bar { transform: scaleX(1.5); }
+.scopeLink { display: grid; gap: 2px; padding-block: 12px; min-height: 44px; align-content: center; color: var(--color-ink); text-decoration: none; border-radius: var(--radius-input); }
+.scopeName { font: 600 var(--text-h4) / var(--text-h4--line-height) var(--font-sans); justify-self: start; background: linear-gradient(currentColor, currentColor) left bottom / 0 1.5px no-repeat; transition: background-size var(--dur-hover) var(--ease-cut); }
+.scopeSvc { font: 400 var(--text-meta) / 1.4 var(--font-mono); color: var(--color-muted); }
+.scopeLink:focus-visible { outline: 2px solid var(--color-cut); outline-offset: 2px; }
+.scopeLink:focus-visible .scopeName, .scopeLink.tapped .scopeName { background-size: 100% 1.5px; }
+.scopeLink:active { opacity: 0.7; }
+.made, .madeOff { justify-self: end; font: 400 var(--text-meta) / 1 var(--font-mono); color: var(--color-muted); white-space: nowrap; }
+.made {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; margin-left: 12px; border: 0; border-radius: var(--radius-btn); background: none; cursor: pointer;
+  transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+.made svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform var(--dur-hover) var(--ease-out); }
+.item[data-lit] .made { color: var(--color-ink); }
+.made:active, .made.tapped { transform: scale(0.97); }
+.made:focus-visible { outline: 2px solid var(--color-cut); outline-offset: 2px; }
+.madeOff { margin-left: 12px; padding-right: 12px; }
+@media (hover: hover) and (pointer: fine) {
+  .scopeLink:hover .scopeName { background-size: 100% 1.5px; }
+  .made:hover { background: var(--color-paper-deep); color: var(--color-ink); }
+  .made:hover svg { transform: translateY(2px); }
+}
+/* the pieces that scope item made stay; the rest step back (pictures only: captions keep their contrast) */
+.chapter[data-lit] .cell > :first-child, .chapter[data-lit] .dcell > :first-child { transition: opacity var(--dur-state) var(--ease-out), filter var(--dur-state) var(--ease-out); }
+.chapter[data-lit] .cell:not([data-on]) > :first-child, .chapter[data-lit] .dcell:not([data-on]) > :first-child { opacity: 0.25; filter: grayscale(1); }
+.chapter[data-lit] .cell:not([data-on]) .cap span, .chapter[data-lit] .dcell:not([data-on]) .cap span { color: var(--color-muted); }
 
 .piecesHead { display: grid; gap: 4px; margin-bottom: 28px; }
 .piecesHead .h2 { margin-bottom: 8px; }
@@ -82,36 +118,47 @@
 .results li { display: grid; gap: 8px; padding-top: 24px; align-content: start; }
 .value { font: 400 clamp(3rem, 2rem + 3vw, 5rem) / 1 var(--font-display); color: var(--c-deep); font-variant-numeric: tabular-nums; }
 .label { font-size: var(--text-small); line-height: var(--text-small--line-height); color: var(--color-muted); max-width: 22ch; }
+/* one quiet way on from the numbers; the footer's end card is the page's call to action */
+.more { margin: 40px 0 0; }
+.moreLink { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--color-ink); text-decoration: none; font: 500 var(--text-ui) / 1.2 var(--font-sans); }
+.moreLink::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1.5px; background: currentColor; clip-path: polygon(0 0, 30% 0, calc(30% - 2.6px) 100%, 0 100%); transition: clip-path var(--dur-hover) var(--ease-cut); }
+.moreLink:focus-visible { outline: 2px solid var(--color-cut); outline-offset: 2px; border-radius: var(--radius-input); }
+.moreLink:focus-visible::after, .moreLink.tapped::after { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.moreLink:active { opacity: 0.7; }
+@media (hover: hover) and (pointer: fine) { .moreLink:hover::after { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } }
 
-/* 3. close + hand-off */
-.close { width: min(100% - var(--gutter) * 2, var(--container)); margin-inline: auto; padding: 0 0 var(--section-y); display: grid; gap: 28px; justify-items: start; border-top: 1px solid var(--color-line); padding-top: var(--section-y-tight); }
-.closeH { margin: 0; font: 400 var(--text-h2) / var(--text-h2--line-height) var(--font-display); letter-spacing: var(--text-h2--letter-spacing); max-width: 18ch; }
-.closeCtas { display: flex; flex-wrap: wrap; gap: 12px; }
-
+/* 3. the hand-off: the next client's chapter */
 .next {
-  --p: 0; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: end;
-  min-height: min(88vh, 760px); padding: clamp(40px, 2rem + 3vw, 96px) max(var(--gutter), (100% - var(--container)) / 2); color: var(--color-paper); text-decoration: none;
+  --p: 0; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: center;
+  padding: var(--section-y) max(var(--gutter), (100% - var(--container)) / 2); color: var(--color-paper); text-decoration: none;
 }
-/* the next client's colour fills up from a slanted edge as the plate scrolls in */
-.nextFill {
-  position: absolute; inset: -20% 0 0; z-index: -1; background: var(--c-deep);
-  clip-path: polygon(0 calc(100% - var(--p) * 100% - 0%), 100% calc(100% - var(--p) * 100% + 56vw * 0.5625 * (1 - var(--p))), 100% 100%, 0 100%);
+/* the next client's colour rises from the foot as the chapter scrolls in */
+.nextFill { position: absolute; inset: 0; z-index: -1; background: var(--c-deep); clip-path: inset(calc((1 - var(--p)) * 100%) 0 0 0); }
+.nextIn { grid-column: 1 / 8; display: grid; gap: 16px; justify-items: start; transform: translateY(calc((1 - var(--p)) * 48px)); opacity: clamp(0, calc(var(--p) * 2 - 0.6), 1); }
+.nextKicker { display: flex; gap: 16px; font: 400 var(--text-meta) / 1 var(--font-mono); color: var(--color-ink-muted); }
+.nextKicker span { color: var(--color-paper); }
+.nextTitle { font: 400 var(--text-display) / var(--text-display--line-height) var(--font-display); letter-spacing: var(--text-display--letter-spacing); max-width: 12ch; text-wrap: balance; }
+.nextClient { font: 400 var(--text-meta) / 1.4 var(--font-mono); color: var(--color-ink-muted); }
+.nextLine { max-width: 44ch; font-size: var(--text-lead); line-height: var(--text-lead--line-height); color: var(--color-ink-muted); }
+.nextGo { margin-top: 12px; display: inline-flex; align-items: center; min-height: 44px; font: 500 var(--text-ui) / 1.2 var(--font-sans); }
+.nextGo span { padding-bottom: 4px; background: linear-gradient(var(--c-accent), var(--c-accent)) left bottom / 32% 2px no-repeat; transition: background-size var(--dur-polite) var(--ease-cut); }
+/* the next case's opening piece: on hover it lifts 4px and, if a reel, plays its preview with the red playhead */
+.nextPic {
+  grid-column: 9 / 13; justify-self: end; position: relative; width: min(100%, 340px); max-height: 72vh; border-radius: var(--radius-card); overflow: hidden; background: var(--color-ink);
+  box-shadow: var(--shadow-float); transform: translateY(calc((1 - var(--p)) * 96px));
 }
-.nextIn { grid-column: 1 / 8; display: grid; gap: 16px; transform: translateY(calc((1 - var(--p)) * 48px)); opacity: calc(var(--p) * 1.6 - 0.3); }
-.nextKicker { font: 400 var(--text-meta) / 1 var(--font-mono); color: var(--color-ink-muted); }
-.nextTitle { font: 400 var(--text-display) / var(--text-display--line-height) var(--font-display); letter-spacing: var(--text-display--letter-spacing); }
-.nextTitle span { background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat; transition: background-size var(--dur-polite) var(--ease-cut); padding-bottom: 4px; }
-.nextClient { font-size: var(--text-body); color: var(--color-ink-muted); }
-.nextImg {
-  grid-column: 9 / 13; justify-self: end; width: min(100%, 300px); aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--radius-card);
-  transform: translateY(calc((1 - var(--p)) * 96px)); box-shadow: var(--shadow-float); transition: translate var(--dur-polite) var(--ease-out);
-}
+.nextPic img, .nextPic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nextPic video { opacity: 0; transition: opacity var(--dur-hover) var(--ease-out); }
+.nextPic[data-play] video { opacity: 1; }
+.nextHead { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--color-cut-on-ink); transform: scaleX(var(--t, 0)); transform-origin: left; opacity: 0; transition: opacity var(--dur-hover) var(--ease-out); }
+.nextPic[data-play] .nextHead { opacity: 1; }
+.nextPic { transition: translate var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out); }
 .next:focus-visible { outline: 2px solid var(--color-cut-on-ink); outline-offset: -6px; }
-.next:focus-visible .nextTitle span, .next.tapped .nextTitle span { background-size: 100% 2px; }
-.next:active .nextImg, .next.tapped .nextImg { translate: 0 -3px; }
+.next:focus-visible .nextGo span, .next.tapped .nextGo span { background-size: 100% 2px; }
+.next:focus-visible .nextPic, .next.tapped .nextPic { translate: 0 -4px; box-shadow: var(--shadow-raise), var(--shadow-float); }
 @media (hover: hover) and (pointer: fine) {
-  .next:hover .nextTitle span { background-size: 100% 2px; }
-  .next:hover .nextImg { translate: 0 -3px; }
+  .next:hover .nextGo span { background-size: 100% 2px; }
+  .next:hover .nextPic { translate: 0 -4px; box-shadow: var(--shadow-raise), var(--shadow-float); }
 }
 
 /* phone and tablet */
@@ -129,7 +176,8 @@
   .body { display: flex; flex-direction: column; }
   .main { order: 1; min-width: 0; width: 100%; grid-template-columns: minmax(0, 1fr); }
   /* the rail becomes a chapter bar held at the foot of the screen, at thumb height */
-  .rail { order: 2; position: sticky; top: auto; bottom: 12px; z-index: 20; padding: 0; margin: 0 auto 12px; gap: 0; max-width: 100%; }
+  /* it rests inside the last chapter's foot space (negative top margin), so no empty band before the hand-off */
+  .rail { order: 2; position: sticky; top: auto; bottom: 12px; z-index: 20; padding: 0; margin: -64px auto 12px; gap: 0; max-width: 100%; }
   .railName, .railCta { display: none; }
   .index { display: flex; gap: 0; padding: 4px; overflow-x: auto; scrollbar-width: none; border: 0; border-radius: var(--radius-panel); background: var(--color-white); box-shadow: var(--shadow-float); }
   .index li { border: 0; }
@@ -150,9 +198,19 @@
   .dcell { margin-bottom: 20px; }
   .results { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .results li { grid-template-columns: minmax(0, 1fr); padding-block: 20px; border-bottom: 1px solid var(--color-line); }
-  .next { grid-template-columns: minmax(0, 1fr); row-gap: 28px; align-content: end; min-height: 0; padding-block: 72px 56px; }
-  .nextIn, .nextImg { grid-column: 1 / -1; }
-  .nextImg { justify-self: start; width: min(56%, 220px); order: -1; }
+  /* the hand-off, compact: words above, the poster beside the line */
+  .next { grid-template-columns: minmax(0, 1fr) minmax(0, 38%); column-gap: 16px; row-gap: 0; align-items: end; padding-block: 64px 56px; }
+  .nextIn { grid-column: 1 / -1; display: contents; }
+  .nextKicker { grid-column: 1 / -1; margin-bottom: 16px; }
+  .nextTitle { grid-column: 1 / -1; margin-bottom: 8px; font-size: var(--text-h1, clamp(2.5rem, 2rem + 2vw, 3.5rem)); }
+  .nextClient { grid-column: 1 / -1; margin-bottom: 24px; }
+  .nextLine { grid-column: 1; grid-row: 4; align-self: start; font-size: var(--text-body); line-height: 1.5; }
+  .nextGo { grid-column: 1; grid-row: 5; margin-top: 8px; }
+  .nextPic { grid-column: 2; grid-row: 4 / 6; justify-self: end; width: 100%; max-height: none; }
+  .nextKicker, .nextTitle, .nextClient, .nextLine, .nextGo { transform: translateY(calc((1 - var(--p)) * 32px)); opacity: clamp(0, calc(var(--p) * 2 - 0.6), 1); }
+  .item { grid-template-columns: 32px 20px minmax(0, 1fr) auto; }
+  .made { padding: 0 8px; margin-left: 8px; }
+  .madeOff { display: none; }
 }
 
 /* the narrowest phones: the four chips fit without scrolling */
@@ -162,8 +220,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .plate::before, .plate::after, .mark, .indexLink, .nextTitle span, .nextImg { transition: none; }
-  .plate[data-armed]:not([data-in])::before { transform: skewX(calc(var(--angle-cut) * -1)); }
+  .plate::before, .plate::after, .mark, .indexLink, .nextGo span, .nextPic, .nextPic video, .item::before, .bar, .made, .made svg, .scopeName, .moreLink::after { transition: none; }
+  .plate[data-armed]:not([data-in])::before { transform: none; }
   .plate[data-armed]:not([data-in])::after { transform: none; }
-  .nextIn, .nextImg { transform: none; opacity: 1; }
+  .nextIn, .nextPic, .nextKicker, .nextTitle, .nextClient, .nextLine, .nextGo { transform: none; opacity: 1; }
 }

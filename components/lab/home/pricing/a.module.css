@@ -31,15 +31,14 @@
   box-shadow: inset 0 0 0 1.5px var(--color-ink), var(--shadow-raise);
 }
 
-/* a tab whose end is cut at the brand angle, like the mark's slot (24px tall: 24 × tan 29.36° ≈ 13.5px) */
+/* a small ink tab over the recommended package (straight: the angle is kept for the mark, owner 2026-12-19) */
 .tab, .tabGap { grid-row: 1; height: 24px; margin-bottom: 20px; }
 .tab {
   justify-self: start; display: inline-flex; align-items: center;
-  padding: 0 24px 0 12px;
+  padding: 0 12px; border-radius: var(--radius-input);
   font: 500 var(--text-xs) / 1 var(--font-mono);
   color: var(--color-paper);
   background: var(--color-ink);
-  clip-path: polygon(0 0, 100% 0, calc(100% - 13.5px) 100%, 0 100%);
 }
 .name { grid-row: 2; margin: 0; font: 600 var(--text-h3) / var(--text-h3--line-height) var(--font-display); letter-spacing: -0.005em; }
 .for { grid-row: 3; margin: 8px 0 0; font-size: var(--text-small); line-height: var(--text-small--line-height); color: var(--color-muted); max-width: 30ch; }
@@ -94,7 +93,7 @@
   }
   .pick::after {
     content: ""; position: absolute; left: 12px; bottom: 6px; width: 20px; height: 3px; background: var(--color-ink);
-    clip-path: polygon(1.7px 0, 100% 0, calc(100% - 1.7px) 100%, 0 100%);
+    border-radius: 2px;
     transform: scaleX(0); transform-origin: left; transition: transform var(--dur-state) var(--ease-cut);
   }
   .pick[aria-pressed="true"] { background: var(--color-paper); }

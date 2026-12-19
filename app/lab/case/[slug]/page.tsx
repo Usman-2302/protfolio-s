@@ -2,11 +2,11 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { projects } from "@/content/projects";
-import { PageLab } from "@/components/lab/page-lab";
+import { NavB } from "@/components/lab/nav/nav-b";
+import { FooterA } from "@/components/lab/footer/footer-a";
 import { CaseA } from "@/components/lab/pages/case/a/case-a";
-import { CaseB } from "@/components/lab/pages/case/b/case-b";
 
-// LAB ONLY: the case page, two directions for the owner's pick, for each of the six cases.
+// LAB ONLY: the case page, direction A "Chapters", picked by the owner 2026-12-19 (B "The edit" is in git history).
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
@@ -20,13 +20,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 async function Case({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!projects.some((p) => p.slug === slug)) notFound();
-  return <PageLab label="Case page" a={{ name: "Chapters", page: <CaseA slug={slug} /> }} b={{ name: "The edit", page: <CaseB slug={slug} /> }} />;
+  return <CaseA slug={slug} />;
 }
 
 export default function LabCase({ params }: { params: Promise<{ slug: string }> }) {
   return (
-    <Suspense>
-      <Case params={params} />
-    </Suspense>
+    <>
+      <NavB />
+      <main>
+        <Suspense>
+          <Case params={params} />
+        </Suspense>
+      </main>
+      <FooterA />
+    </>
   );
 }

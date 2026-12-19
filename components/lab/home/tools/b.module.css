@@ -39,12 +39,12 @@
 }
 .top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; }
 .tile { position: relative; overflow: hidden; display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--radius-card); background: var(--color-paper); }
-.flood { position: absolute; inset: 0 -40%; background: var(--color-ink); transform: translateX(-110%) skewX(calc(var(--angle-cut) * -1)); transition: transform var(--dur-polite) var(--ease-cut); }
+.flood { position: absolute; inset: 0; background: var(--color-ink); transform: translateY(101%); transition: transform var(--dur-polite) var(--ease-cut); }
 .logo { position: relative; display: block; width: 28px; height: 28px; color: var(--color-ink); transition: color var(--dur-polite) var(--ease-out), transform var(--dur-polite) var(--ease-out); }
 .logo[data-word] { width: 52px; }
 
-/* lit by a filter: a slot cut at the brand angle arrives in the corner (ink: the chosen chip already marks the choice) */
-.slot { width: 8px; height: 16px; margin-top: 4px; background: var(--color-ink); clip-path: polygon(5px 0, 8px 0, 3px 100%, 0 100%); transform: scaleY(0); transform-origin: top; transition: transform var(--dur-state) var(--ease-cut); }
+/* lit by a filter: a short ink bar arrives in the corner (ink: the chosen chip already marks the choice) */
+.slot { width: 3px; height: 16px; margin-top: 4px; background: var(--color-ink); border-radius: 2px; transform: scaleY(0); transform-origin: top; transition: transform var(--dur-state) var(--ease-cut); }
 .card[data-hit] .slot { transform: none; }
 .card[data-off] { opacity: 0.32; }
 
@@ -63,12 +63,12 @@
 .card:active, .card.tapped { transform: scale(0.985); box-shadow: var(--shadow-ring), var(--shadow-raise); }
 @media (hover: hover) and (pointer: fine) {
   .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-ring), var(--shadow-raise); }
-  .card:hover .flood { transform: translateX(0) skewX(calc(var(--angle-cut) * -1)); }
+  .card:hover .flood { transform: none; }
   .card:hover .logo { color: var(--color-paper); transform: scale(1.06); }
   .card:hover .footA { transform: translateY(-110%); }
   .card:hover .footB { transform: none; }
 }
-.card:focus-visible .flood, .card:active .flood, .card.tapped .flood { transform: translateX(0) skewX(calc(var(--angle-cut) * -1)); }
+.card:focus-visible .flood, .card:active .flood, .card.tapped .flood { transform: none; }
 .card:focus-visible .logo, .card:active .logo, .card.tapped .logo { color: var(--color-paper); }
 .card:focus-visible .footA, .card:active .footA, .card.tapped .footA { transform: translateY(-110%); }
 .card:focus-visible .footB, .card:active .footB, .card.tapped .footB { transform: none; }
