@@ -2,7 +2,7 @@
 
 // LAB ONLY. About, direction A: "The sentence".
 // Samra is faceless, so her work is her portrait: the page opens on her name and one sentence in her voice where
-// the nouns are her real pieces, set into the line as small frames (glyphs inside text, cut on the brand angle).
+// the nouns are her real pieces, set into the line as small frames (glyphs inside text).
 // Pointing at one, focusing it or tapping it opens it above the line, playing; it links to its case. Then her story
 // (with marked slots where it is still to be written), how she works, the tools as a ruled spec table, two years of
 // experience with the businesses behind them, and the call to action.

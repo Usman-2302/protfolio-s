@@ -2,7 +2,7 @@
 
 // LAB ONLY. About, direction B: "The letter".
 // A faceless About told as a letter from Samra, in her own words, with her work as the pictures. As you read, a
-// frame beside the letter shows the piece each paragraph is about, changing on the brand angle; on the phone the
+// frame beside the letter shows the piece each paragraph is about, wiping in straight from the left; on the phone the
 // frame becomes a small picture-in-picture at the top corner while you read. Then what you can expect (her
 // principles as large lines), the tools as a film's end credits (what for, who did it), two years of experience
 // in one line with the businesses behind it, and the call to action.
@@ -26,17 +26,24 @@ const beats = [
 
 function Frame({ at }: { at: number }) {
   const vids = useRef<(HTMLVideoElement | null)[]>([]);
+  const bar = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const v = vids.current[at];
     vids.current.forEach((x, i) => { if (x && i !== at) x.pause(); });
     if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // start once the shot has cut in: while its clip is closed the browser counts it as off screen
+    // start once the shot has wiped in: while its clip is closed the browser counts it as off screen
     const ms = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dur-state")) || 0;
     const t = window.setTimeout(() => playOnly(v).catch(() => {}), ms + 30);
-    return () => window.clearTimeout(t);
+    // the playhead follows the playing reel
+    const b = bar.current;
+    let id = 0;
+    const tick = () => { b?.style.setProperty("--p", v.duration ? String(v.currentTime / v.duration) : "0"); id = requestAnimationFrame(tick); };
+    id = requestAnimationFrame(tick);
+    return () => { window.clearTimeout(t); cancelAnimationFrame(id); b?.style.setProperty("--p", "0"); };
   }, [at]);
   return (
     <div className={s.frame} aria-hidden>
+      <span ref={bar} className={s.bar} />
       {beats.map((b, i) => {
         const m = b.piece.media;
         return (
