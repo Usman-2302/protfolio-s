@@ -82,6 +82,7 @@ Results figures, testimonials, pricing packages. Each lives in one data file fla
 | Time For Quran case results | `content/projects.ts` |
 | Case results for Property reels, Product and food ads, The Dopamine Trap, Product design, Service design | `content/cases.ts` (`mock: true` each, 2026-12-19) |
 | Service page starting prices (matched from the mock packages) | `components/lab/pages/services/shared/data.ts` (`data-mock`) |
+| Pricing page comparison values and six add-ons with prices | `content/pricing.ts` (`mock: true` each, 2026-12-19) |
 
 ## 3. Material
 
